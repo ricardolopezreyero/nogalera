@@ -23,6 +23,10 @@
     esc = indice.filter(function (e) { return e.id === id; })[0] || indice[0];
     estado.textContent = "Cargando " + esc.titulo + "…";
     fetch("/datos/escenas/" + esc.id + ".json").then(function (x) { return x.json(); }).then(function (d) {
+      if (!d.partes) return d;                                                  // escenas grandes: vienen en partes
+      return Promise.all(d.partes.map(function (f) { return fetch("/datos/escenas/" + f).then(function (r) { return r.json(); }); })).then(function (ps) {
+        ps.forEach(function (q) { for (var k in q) d[k] = (d[k] || []).concat(q[k]); }); return d; });
+    }).then(function (d) {
       d.id = esc.id; d.contornos = d.contornos === undefined ? 0.6 : d.contornos;
       if (hora) d.hora = hora;
       r = new Render3D(cv, d, { escalaRapida: d.prismas.length > 50000 ? 0.25 : d.prismas.length > 4000 ? 0.5 : 1 });

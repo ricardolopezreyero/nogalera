@@ -458,9 +458,29 @@ def girar(pts, rot, px, py, tx=0.0, ty=0.0):
     c, s = math.cos(rot), math.sin(rot)
     return [(round(px + (x - px) * c - (y - py) * s + tx, 3), round(py + (x - px) * s + (y - py) * c + ty, 3)) for x, y in pts]
 
+PARTE_MAX = 9_000_000      # bytes por archivo: Cloudflare no publica archivos de más de 25 MiB, y partes chicas cargan en paralelo
+def escribir_escena(nombre, d):
+    """Escribe la escena; si pesa más de PARTE_MAX, reparte prismas, ramas y copas en archivos <nombre>.pN.json y deja la lista en `partes`."""
+    import glob
+    for viejo in glob.glob(os.path.join(OUT, nombre + ".p*.json")): os.remove(viejo)
+    txt = json.dumps(d, separators=(",", ":"), ensure_ascii=False)
+    if len(txt.encode("utf-8")) <= PARTE_MAX:
+        open(os.path.join(OUT, nombre + ".json"), "w", encoding="utf-8").write(txt); return 0
+    partes = []; base = {k: v for k, v in d.items() if k not in ("prismas", "ramas", "copas")}
+    for clave in ("prismas", "ramas", "copas"):
+        lista = d.get(clave) or []; i = 0
+        while i < len(lista):
+            trozo = []; peso = 0
+            while i < len(lista) and peso < PARTE_MAX:
+                trozo.append(lista[i]); peso += len(json.dumps(lista[i], separators=(",", ":"))) + 1; i += 1
+            f = f"{nombre}.p{len(partes) + 1}.json"; partes.append(f)
+            json.dump({clave: trozo}, open(os.path.join(OUT, f), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    base.update(prismas=[], ramas=[], copas=[], partes=partes)
+    json.dump(base, open(os.path.join(OUT, nombre + ".json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    return len(partes)
 def guardar(E, meta):
     d = dict(prismas=E.P, luces=E.luces, ramas=E.ramas, copas=E.copas, **meta)
-    json.dump(d, open(os.path.join(OUT, E.nombre + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+    escribir_escena(E.nombre, d)
     return dict(id=E.nombre, prismas=len(E.P), **{k: v for k, v in meta.items() if k != "vistas"}, vistas=meta.get("vistas", {}))
 
 INDICE = []
