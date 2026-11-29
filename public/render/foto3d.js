@@ -266,7 +266,7 @@ function centroRadio(pts) {
 
 /* ---------- clasificación de materiales ---------- */
 const MAT_EXPL = { aplanado: "aplanado", ladrillo: "ladrillo", ladrillo_liso: "ladrillo_liso", cantera: "cantera", concreto_liso: "concreto_liso", metal: "metal", acero: "acero", madera: "madera",
-  vidrio: "vidrio", vidrio_lejos: "vidrio_lejos", luz: "luz", int: "interior", tela: "tela", piso: "piso", luz_int: "luz_int", azotea: "azotea", plastico: "plastico", panel: "panel", tierra: "tierra", adoquin: "adoquin", teja: "teja" };
+  vidrio: "vidrio", vidrio_lejos: "vidrio_lejos", luz: "luz", int: "interior", tela: "tela", piso: "piso", luz_int: "luz_int", azotea: "azotea", plastico: "plastico", panel: "panel", tierra: "tierra", adoquin: "adoquin", teja: "teja", lona: "lona" };
 const SUELOS = new Set(["pasto", "asfalto", "tierra", "adoquin", "concreto", "grava", "azotea", "piso"]);
 function clase(p) {
   const [pts, z, h, c, g, mat] = p;
@@ -369,6 +369,7 @@ export class Foto3D {
       case "interior": m = inyectar(std({ roughness: 0.95, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.interior = 1; break;
       case "tela": m = inyectar(std({ roughness: 1, side: THREE.DoubleSide, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.interior = 0.6; break;
       case "mueble": m = std({ roughness: 0.8 }); m.userData.dentro = true; break;
+      case "lona": m = std({ roughness: 1, side: THREE.DoubleSide, transparent: true, opacity: 0.93 }); break;
       case "luz_int": m = inyectar(new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, emissive: 0xffe2b0, emissiveIntensity: 0, roughness: 0.6 }), "emite"); m.userData.luzInt = true; break;
       case "metal": m = std({ roughness: 0.45, metalness: 0.6 }); break;
       case "acero": m = std({ roughness: 0.35, metalness: 0.8 }); break;
@@ -729,7 +730,7 @@ export class Foto3D {
     for (let i = 0; i < nL; i++) { const pl = new THREE.PointLight(0xffd9a0, 0, 20, 2); L.add(pl); this.pool.push(pl); }
     this._pl = H.pl; this._luces = H.luces;
     { const [ex, ey] = this.ojo(cam), d = Math.max(0.01, cam.dist), k = Math.min(1, 30 / d); this.acomodaLuces(ex + (cam.cx - ex) * k, ey + (cam.cy - ey) * k); }
-    for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior || u.dentro) m.color.setScalar(0.42 + 0.58 * H.luces);
+    for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior || u.dentro) m.color.setScalar(0.6 + 0.4 * H.luces);
       if (u.interior) m.emissiveIntensity = 0.95 * u.interior * H.luces; else if (u.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (u.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (u.luz) m.emissiveIntensity = H.emis * H.luces; }
     this.nocheMez = H.luces; this._lodPos = null;
     const distRef = modo === "rt" || cam.fov ? Math.max(60, (cam.cz || 0) * 1.5) : Math.max(1, cam.dist);

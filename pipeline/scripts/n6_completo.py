@@ -417,7 +417,7 @@ VC = dict(
     calle_nogales=ojo((hcu - 70, hvc - 1.2, 1.7), (hcu + 40, hvc, 3.2), 56),
     cuadra_dron=ojo((hcu - 46, hvc - 44, 24), (hcu + 14, hv0 + 14, 3), 55),
     casa_interior=ojo((hx + 1.4, hy + 7.9, 1.55), (hx + 4.6, hy + 13.6, 1.25), 74),
-    casa_patio=ojo((hx + 7.6, hy + 22.5, 1.65), (hx + 3.6, hy + 13.0, 2.6), 62),
+    casa_patio=ojo((hx + 7.4, hy + 19.3, 1.6), (hx + 3.6, hy + 13.2, 2.5), 66),
 )
 ES.INDICE.append(guardar(E, dict(titulo="El fraccionamiento completo", porque="Todo el modelo con la geometría real: cada casa con su fachada, los nogales en su sitio, luminarias, parques, club, acceso y barda. Escena pesada: para el render fotorrealista.",
     hora="tarde", centro=[-40, -20, 0], dist=1500, suelo_z=-0.32, contornos=0.3, bruma=[900, 2400], cam=VC["completo"], vistas=VC)))

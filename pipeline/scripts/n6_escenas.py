@@ -324,7 +324,7 @@ class Escena:
         for k in range(filas): self.caja(x, y + k * 0.8, -0.32, largo, 0.8, 0.4 * (k + 1), "#c9c5bc", "mob", rot=rot, px=x, py=y)
     def malla_sombra(self, x, y, w, d, h=4.5):
         for dx, dy in ((0, 0), (w, 0), (0, d), (w, d)): self.cil(x + dx, y + dy, 0.06, -0.32, h, "#4a4a4a", "mob", n=6)
-        self.caja(x - 0.5, y - 0.5, h - 0.4, w + 1, d + 1, 0.05, "#2f4f3fa0", "mob")
+        self.caja(x - 0.5, y - 0.5, h - 0.4, w + 1, d + 1, 0.04, "#d9c9a8", "mob", "lona")       # lona tensada color arena
     def asta(self, x, y, h=9.0, bandera="#006847"): self.cil(x, y, 0.05, -0.32, h, "#b3bac1", "mob", n=6); self.caja(x, y - 0.01, h - 1.6, 1.4, 0.02, 0.9, bandera, "mob")
     def pajaros(self, x, y, z, n=5):
         for k in range(n): px, py = x + self.rnd.uniform(-6, 6), y + self.rnd.uniform(-4, 4); self.caja(px, py, z + self.rnd.uniform(-1, 1), 0.35, 0.05, 0.04, "#2a2a2a", "mob"); self.caja(px + 0.3, py - 0.15, z, 0.3, 0.05, 0.04, "#2a2a2a", "mob", rot=0.5, px=px + 0.3, py=py)
