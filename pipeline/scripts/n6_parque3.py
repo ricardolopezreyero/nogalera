@@ -57,7 +57,7 @@ for f in feats:
 cajones = []
 for f in [f for f in feats if f["properties"]["capa"] == "estacionamiento"]:
     u0, u1, v0, v1 = caja(f); n = int((u1 - u0) / BAHIA["cajon"]) * (2 if (v1 - v0) > 15 else 1); f["properties"]["cajones"] = n
-    cajones.append((("Acceso, antes de las plumas (visitas y súper)" if f["properties"]["nombre"] == "Visitas" else "Club"), n))
+    cajones.append((("Acceso, antes de las plumas (visitas y súper)" if f["properties"]["nombre"] == "Visitas" else ["Club social (salón y gimnasio)", "Club deportivo (canchas)"][min(1, sum(1 for c in cajones if c[0].startswith("Club")))]), n))
 for f in [f for f in feats if f["properties"]["capa"] == "parque"]:
     u0, u1, v0, v1 = caja(f); cu = (u0 + u1) / 2; n = int(BAHIA["largo"] / BAHIA["cajon"])
     for va, vb, lado in ((v0, v0 + BAHIA["fondo"], "sur"), (v1 - BAHIA["fondo"], v1, "norte")):

@@ -75,7 +75,7 @@ button, select { font: inherit; color: inherit; }
 <div id="abajo" class="panel" role="toolbar" aria-label="Altura y lugares">
   <button class="b" data-modo="pie">A pie</button><button class="b" data-modo="alto">10 m</button><button class="b" data-modo="dron">Dron</button><button class="b on" data-modo="aerea">Toma aérea</button>
   <span class="sep"></span><span class="t">Ir a</span>
-  <button class="b" data-lugar="entrada">Entrada</button><button class="b" data-lugar="bulevar">Bulevar</button><button class="b" data-lugar="casa">Una casa</button><button class="b" data-lugar="parque">Parque</button><button class="b" data-lugar="club">Club</button>
+  <button class="b" data-lugar="entrada">Entrada</button><button class="b" data-lugar="bulevar">Bulevar</button><button class="b" data-lugar="casa">Una casa</button><button class="b" data-lugar="sala">Su sala</button><button class="b" data-lugar="parque">Parque</button><button class="b" data-lugar="juegos">Juegos</button><button class="b" data-lugar="club">Club</button>
 </div>
 <div id="palanca"><i></i></div>
 <div id="carga"><div><p style="letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--oro2);margin:0 0 .8rem">Recorrido 3D</p><h1 class="serif">La Nogalera</h1><p>Más de mil casas entre nogales de cuarenta años. Entra, vuela y camina por todo el desarrollo.</p><div id="barra"><i></i></div><small id="paso">Descargando el modelo…</small></div></div>
@@ -104,6 +104,7 @@ async function iniciar() {
   if (x0 > x1) { x0 = -100; x1 = 100; y0 = -100; y1 = 100; }
   limites = [x0 - 40, y0 - 60, x1 + 40, y1 + 40]; centro = [(x0 + x1) / 2, (y0 + y1) / 2];
   const tam = Math.max(x1 - x0, y1 - y0); orbita = { activo: true, ang: -0.9, r: Math.max(80, tam * 0.44), h: Math.max(40, tam * 0.2), cx: centro[0], cy: centro[1] };
+  document.querySelectorAll("[data-lugar]").forEach(b => { if (!(esc.vistas || {})[LUGAR[b.dataset.lugar][0]]) b.hidden = true; });
   paso("Encendiendo el sol…", 0.9); await cede();
   ponHora(hora, true); tamano(); orbitar(0); F.rapido(camMotor(), cv.width, cv.height, false);
   dibujaPlano(); await cede();
@@ -140,10 +141,10 @@ function ponModo(m) {
 document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { ponModo(b.dataset.modo); cv.focus(); }));
 function ir(d, nombre) { viaje = { de: { ...C }, a: d, t: 0, dur: Math.min(2.4, 0.8 + Math.hypot(d.x - C.x, d.y - C.y, d.z - C.z) / 400) }; orbita.activo = false; if (nombre) $("lugar").textContent = nombre; }
 function ojoDe(v) { const sa = Math.sin(v.az), ca = Math.cos(v.az), ce = Math.cos(v.el), se = Math.sin(v.el); return { x: v.cx - sa * ce * v.dist, y: v.cy - ca * ce * v.dist, z: v.cz + se * v.dist, az: v.az, el: v.el }; }
-const LUGAR = { entrada: ["entrada", "La entrada"], bulevar: ["bulevar", "Bulevar Nogal"], casa: ["casa", "Una casa"], parque: ["parque", "Parque Garza"], club: ["club", "El club"] };
+const LUGAR = { entrada: ["entrada", "La entrada"], bulevar: ["bulevar", "Bulevar Nogal"], casa: ["casa", "Una casa"], sala: ["casa_interior", "La sala de la casa"], parque: ["parque", "Parque Garza"], juegos: ["parque_juegos", "Parque Quetzal · los juegos"], club: ["club", "El club"] };
 document.querySelectorAll("[data-lugar]").forEach(b => b.addEventListener("click", () => {
   const [v, nombre] = LUGAR[b.dataset.lugar], vista = (esc.vistas || {})[v]; if (!vista) return;
-  const o = ojoDe(vista); o.z = Math.max(1.7, o.z); ir(o, nombre); modo = o.z < 4 ? "pie" : o.z < 25 ? "alto" : "dron";
+  const o = ojoDe(vista); o.z = Math.max(1.4, o.z); ir(o, nombre); modo = o.z < 4 ? "pie" : o.z < 25 ? "alto" : "dron";
   document.querySelectorAll("[data-modo]").forEach(x => x.classList.toggle("on", x.dataset.modo === modo)); cv.focus();
 }));
 

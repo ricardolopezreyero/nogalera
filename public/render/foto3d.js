@@ -49,15 +49,15 @@ function lerpC(a, b, t) { return new THREE.Color(a).lerp(new THREE.Color(b), Mat
 export function luzSolar(hora, dia, aj) {
   aj = aj || {}; const p = sol(hora, dia), e = p.elev, sm = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
   const diaF = sm(-6, 4, e), bajo = 1 - sm(2, 28, e), noche = 1 - sm(-10, -3, e), crep = sm(-8, -1, e) * (1 - sm(-1, 6, e));
-  const colSol = lerpC(0xff8a3c, 0xfff4e6, sm(-2, 30, e)); const colCielo = lerpC(0x0a1226, lerpC(0xe8a070, 0xbfd8f2, sm(-2, 18, e)), sm(-9, -2, e));
+  const colSol = lerpC(0xff8a3c, 0xfff4e6, sm(-2, 30, e)); const colCielo = lerpC(0x1a2444, lerpC(0xe8a070, 0xbfd8f2, sm(-2, 18, e)), sm(-9, -2, e));
   const H = {
     sol: noche > 0.5 ? [-0.3, -0.4, 0.87] : p.S, elev: e, az: p.az, hora, dia, nocheF: noche,
     cieloSol: (() => { const el = Math.max(e, 0.6) * Math.PI / 180, azm = (p.az + GIRO) * Math.PI / 180; return [Math.sin(azm) * Math.cos(el), Math.cos(azm) * Math.cos(el), Math.sin(el)]; })(),
     cieloBrillo: e >= 0.6 ? 1 : Math.max(0.012, Math.exp((e - 0.6) * 0.3)),
-    int: (noche > 0.5 ? 0.6 * (1 - 0.5 * noche) : 4.2 * sm(-1, 14, e) * (0.75 + 0.25 * sm(10, 35, e))) * (aj.sol === undefined ? 1 : aj.sol),
-    colSol: noche > 0.5 ? 0x8aa0ff : colSol.getHex(), hemi: [colCielo.getHex(), lerpC(0x0c0f16, 0x8a7a5a, diaF).getHex(), 0.3 + 0.35 * diaF],
+    int: (noche > 0.5 ? 0.95 * (1 - 0.4 * noche) : 4.2 * sm(-1, 9, e) * (0.75 + 0.25 * sm(10, 35, e))) * (aj.sol === undefined ? 1 : aj.sol),
+    colSol: noche > 0.5 ? 0x8aa0ff : colSol.getHex(), hemi: [colCielo.getHex(), lerpC(0x161a26, 0x8a7a5a, diaF).getHex(), 0.42 + 0.23 * diaF],
     turb: 2 + 7 * bajo * diaF + 1.5 * (1 - diaF), ray: 0.9 + 2.2 * bajo, mie: 0.0025 + 0.02 * bajo * diaF, mieG: 0.78 + 0.14 * bajo,
-    expo: (0.72 + 0.42 * bajo * diaF + 0.55 * noche + 1.2 * sm(0, 6, -e) * (1 - noche)) * (aj.expo === undefined ? 1 : aj.expo), env: 0.06 + 0.1 * noche,   // en el crepúsculo la cámara abre más (como el ojo)
+    expo: (0.72 + 0.6 * bajo * diaF + 0.6 * noche + 1.2 * sm(0, 6, -e) * (1 - noche)) * (aj.expo === undefined ? 1 : aj.expo), env: 0.06 + 0.1 * noche,   // en el crepúsculo la cámara abre más (como el ojo)
     bloom: [0.05 + 0.1 * bajo + 0.2 * noche, 0.4 + 0.2 * noche, 1.0 - 0.1 * bajo - 0.2 * noche], bruma: (0.0012 + 0.001 * bajo + 0.0012 * noche) * (aj.bruma === undefined ? 1 : aj.bruma),
     noche: noche > 0.5, luces: Math.max(noche, crep * 0.8, aj.luces || 0), pl: 2.4, emis: 0.8, crep, nubesCol: noche > 0.5 ? 0x24304a : lerpC(0xffb088, 0xffffff, sm(-1, 14, e)).getHex(), nubesOp: 0.95 - 0.45 * noche,
     sierrasCol: lerpC(0x141a28, lerpC(0x8a7a8c, 0x6b7689, sm(0, 15, e)), sm(-8, -2, e)).getHex(), nieblaCol: lerpC(0x0a1226, lerpC(0xe8c9a8, 0xdbe6f0, sm(0, 15, e)), sm(-8, -2, e)).getHex()
@@ -332,7 +332,7 @@ export class Foto3D {
     this.tiempo = { value: 0 };                 // reloj del viento (hojas)
     /* radios de detalle (m) en tiempo real; `calidad` los escala. En foto se usan los de FOTO. */
     this.RT = { casa: 80, det: 115, ramas: 100, hojasA: 40, hojasB: 125, lejos: 260, mata: 62, pasto: 24, luces: 12, sombra: 105 };
-    this.FOTO = { casa: 230, det: 420, ramas: 420, hojasA: 0, hojasB: 0, hojas: 260, lejos: 900, pasto: 0, luces: 48, sombra: 0 };
+    this.FOTO = { casa: 230, det: 420, ramas: 420, hojasA: 0, hojasB: 0, hojas: 260, lejos: 900, pasto: 0, luces: 64, sombra: 0 };
     this.calidad = 1;
   }
   /* materiales: uno por clase; el color va en los vértices */
@@ -362,20 +362,20 @@ export class Foto3D {
       case "ladrillo": m = inyectar(std(Object.assign(t("ladrillo"), { roughness: 0.95 })), "muro"); break;
       case "ladrillo_liso": case "teja": m = inyectar(std(Object.assign(t("aplanado"), { roughness: 0.95 })), "muro"); break;
       case "cantera": m = inyectar(std(Object.assign(t("cantera"), { roughness: 0.9 })), "muro"); break;
-      case "madera": case "piso": m = std(Object.assign(t("madera"), { roughness: k === "piso" ? 0.45 : 0.6 })); break;
+      case "madera": case "piso": m = std(Object.assign(t("madera"), { roughness: k === "piso" ? 0.45 : 0.6 })); if (k === "piso") m.userData.dentro = true; break;
       case "corteza": m = std(Object.assign(t("corteza"), { roughness: 1 })); break;
       case "aplanado": m = inyectar(std(Object.assign(t("aplanado"), { roughness: 0.85 })), "muro"); break;
       case "concreto_liso": m = inyectar(std(Object.assign(t("aplanado"), { roughness: 0.7 })), "muro"); break;
       case "interior": m = inyectar(std({ roughness: 0.95, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.interior = 1; break;
       case "tela": m = inyectar(std({ roughness: 1, side: THREE.DoubleSide, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.interior = 0.6; break;
-      case "mueble": m = std({ roughness: 0.8 }); break;
+      case "mueble": m = std({ roughness: 0.8 }); m.userData.dentro = true; break;
       case "luz_int": m = inyectar(new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, emissive: 0xffe2b0, emissiveIntensity: 0, roughness: 0.6 }), "emite"); m.userData.luzInt = true; break;
       case "metal": m = std({ roughness: 0.45, metalness: 0.6 }); break;
       case "acero": m = std({ roughness: 0.35, metalness: 0.8 }); break;
       case "plastico": m = std({ roughness: 0.5 }); break;
       case "panel": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.12, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2 }); break;
       case "auto": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.25, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.08 }); break;
-      case "vidrio": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.03, metalness: 0.25, transparent: true, opacity: 0.4, envMapIntensity: 3.2, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02 }); m.userData.vidrio = true; break;
+      case "vidrio": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.03, metalness: 0.38, transparent: true, opacity: 0.5, envMapIntensity: 3.4, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02 }); m.userData.vidrio = true; break;
       case "vidrio_lejos": m = inyectar(new THREE.MeshPhysicalMaterial({ color: 0x4a6072, vertexColors: true, roughness: 0.05, metalness: 0.6, envMapIntensity: 2.6, clearcoat: 1, clearcoatRoughness: 0.02, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.vidrioLejos = true; break;
       case "luz": m = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, emissive: 0xfff1cc, emissiveIntensity: 1.4, roughness: 0.6 }); m.userData.luz = true; break;
       case "arbusto": case "copa": m = inyectar(std({ roughness: 1 }), "verde"); break;
@@ -727,8 +727,10 @@ export class Foto3D {
     // luces de la escena (noche y atardecer): una alberca fija de focos que se acomoda en los puntos de luz más cercanos a la cámara
     this._modoLuz = modo || "foto"; this.pool = []; const nL = H.luces > 0.05 ? (modo === "rt" ? this.RT.luces : this.FOTO.luces) : 0;
     for (let i = 0; i < nL; i++) { const pl = new THREE.PointLight(0xffd9a0, 0, 20, 2); L.add(pl); this.pool.push(pl); }
-    this._pl = H.pl; this._luces = H.luces; this.acomodaLuces(cam.cx, cam.cy);
-    for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior) m.emissiveIntensity = 0.95 * u.interior * H.luces; else if (u.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (u.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (u.luz) m.emissiveIntensity = H.emis * H.luces; }
+    this._pl = H.pl; this._luces = H.luces;
+    { const [ex, ey] = this.ojo(cam), d = Math.max(0.01, cam.dist), k = Math.min(1, 30 / d); this.acomodaLuces(ex + (cam.cx - ex) * k, ey + (cam.cy - ey) * k); }
+    for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior || u.dentro) m.color.setScalar(0.42 + 0.58 * H.luces);
+      if (u.interior) m.emissiveIntensity = 0.95 * u.interior * H.luces; else if (u.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (u.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (u.luz) m.emissiveIntensity = H.emis * H.luces; }
     this.nocheMez = H.luces; this._lodPos = null;
     const distRef = modo === "rt" || cam.fov ? Math.max(60, (cam.cz || 0) * 1.5) : Math.max(1, cam.dist);
     scene.fog = new THREE.FogExp2(H.nieblaCol, H.bruma * Math.min(1, 60 / distRef) * (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6)); this._brumaK = (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6);

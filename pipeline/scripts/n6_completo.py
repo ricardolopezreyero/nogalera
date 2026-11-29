@@ -395,6 +395,8 @@ PG = next(f for f in capa("parque") if "Garza" in f["properties"]["nombre"]); pu
 pv_calle = max([vc for vc in V_CALLE.values() if vc < pv0] or [pv0 - 6])
 casa_h = next(f for f in capa("lote") if f["properties"]["fachada"] == "Horizonte" and f["properties"]["frente"] == "calle" and abs(caja_de(poly(f))[2] - V_CALLE.get(f["properties"]["dir"].rsplit(" ", 1)[0], -999) - 6) < 2 and f["properties"]["ancho"] < 14)
 hu0, hu1, hv0, hv1 = caja_de(poly(casa_h)); hvc = V_CALLE[casa_h["properties"]["dir"].rsplit(" ", 1)[0]]; hcu = (hu0 + hu1) / 2
+PQ3 = next((f for f in capa("parque") if "Quetzal" in f["properties"]["nombre"]), PG); qu0, qu1, qv0, qv1 = caja_de(poly(PQ3)); qcu, qcv = (qu0 + qu1) / 2, (qv0 + qv1) / 2
+hx, hy = hu0 + (hu1 - hu0 - W) / 2, hv0 + FRENTE                                      # origen de la casa de las vistas
 VC = dict(
     entrada=ojo((U_ACC - 16, v_frente(U_ACC) - 34, 2.0), (U_ACC + 1, v_frente(U_ACC) + 30, 4.2), 56),
     entrada_frontal=ojo((U_ACC, v_frente(U_ACC) - 60, 2.0), (U_ACC, v_frente(U_ACC) + 30, 4), 44),
@@ -404,11 +406,18 @@ VC = dict(
     completo=cam(0.6, 0.58, -21, 1500, -40, -20, 0),
     completo_sur=ojo((U_ACC + 200, V_LIM - 700, 260), (0, 0, 0), 60),
     completo_bajo=ojo((umax + 500, vmin - 450, 120), (-100, 0, 0), 50),
-    parque=ojo((pcu - 7, pv_calle - 2.0, 1.7), (pcu + 3, pcv + 12, 3.0), 60),
+    parque=ojo((pcu - 22, pv0 + 9.5, 1.7), (pcu + 2, pcv + 9, 2.6), 62),
     parque_pergola=ojo((pcu + 16, pcv - 6, 1.6), (pcu - 2, pcv + 8, 2.2), 60),
     parque_alto=ojo((pcu - 70, pv0 - 60, 36), (pcu, pcv, 2), 55),
     club=ojo((-384, -205, 2.0), (-400, -160, 4), 60),
     bulevar=ojo((-500, 17, 1.7), (-380, 17, 3), 56),
+    parque_juegos=ojo((qu0 + 32, qv0 - 7, 1.7), (qu0 + 26, qv0 + 14, 1.6), 62),
+    parque_juegos_alto=ojo((qu0 - 20, qv0 - 46, 28), (qcu - 30, qcv - 4, 1.5), 55),
+    visitas=ojo((pcu + 44, pv0 - 6.5, 1.75), (pcu + 4, pv0 + 3.5, 0.9), 58),
+    calle_nogales=ojo((hcu - 70, hvc - 1.2, 1.7), (hcu + 40, hvc, 3.2), 56),
+    cuadra_dron=ojo((hcu - 46, hvc - 44, 24), (hcu + 14, hv0 + 14, 3), 55),
+    casa_interior=ojo((hx + 1.4, hy + 7.9, 1.55), (hx + 4.6, hy + 13.6, 1.25), 74),
+    casa_patio=ojo((hx + 7.6, hy + 22.5, 1.65), (hx + 3.6, hy + 13.0, 2.6), 62),
 )
 ES.INDICE.append(guardar(E, dict(titulo="El fraccionamiento completo", porque="Todo el modelo con la geometría real: cada casa con su fachada, los nogales en su sitio, luminarias, parques, club, acceso y barda. Escena pesada: para el render fotorrealista.",
     hora="tarde", centro=[-40, -20, 0], dist=1500, suelo_z=-0.32, contornos=0.3, bruma=[900, 2400], cam=VC["completo"], vistas=VC)))

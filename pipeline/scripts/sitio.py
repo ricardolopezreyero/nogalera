@@ -481,7 +481,7 @@ def calles():
 <h2 id="visitas">Dónde se estacionan las visitas</h2>
 <p><b>La regla:</b> cada casa guarda sus dos autos en su cochera; la calle es de las visitas. Hay tres lugares para dejar el auto, del más cercano al más lejano.</p>
 {tabla([("Frente a la casa que visitas", f"≈ {f0(VIS['calle'])}", "En la calle, de un solo lado (el arroyo de 7 m deja libre el paso). Entre cochera y cochera cabe un auto: uno por cada dos casas, pintado en la guarnición.")]
-       + [(e(n), f0(c), "En batería de 2.5 × 5 m, remetidos en el costado del parque: no estorban la calle." if "Parque" in n else "Para el salón, el gimnasio y las canchas." if n == "Club" else "Antes de las plumas: proveedores, visitas que esperan y clientes del súper.") for n, c in VIS["detalle"]],
+       + [(e(n), f0(c), "En batería de 2.5 × 5 m, remetidos en el costado del parque: no estorban la calle." if "Parque" in n else "Para el salón, el gimnasio y las canchas." if n.startswith("Club") else "Antes de las plumas: proveedores, visitas que esperan y clientes del súper.") for n, c in VIS["detalle"]],
        ["Dónde", "Cajones", "Cómo"], "spec", ("<b>Cajones marcados (sin contar la calle)</b>", f"<b>{f0(VIS['cajones'])}</b>", f"uno por cada {N / VIS['cajones']:.1f} casas; con la calle, {f0(VIS['cajones'] + VIS['calle'])}"))}
 <ul>
 <li><b>En el bulevar no se estaciona nadie:</b> es la calle de paso y lleva el camellón con el sendero.</li>
