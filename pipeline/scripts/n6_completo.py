@@ -58,10 +58,17 @@ for f in capa("pista"): E.prisma(poly(f), -0.36, 0.03, "#e2ded4", "suelo", "suel
 for f in capa("isla"): E.prisma(poly(f), -0.47, 0.3, COL["pasto"], "suelo", "suelo")
 for f in capa("plaza_acceso"): E.prisma(poly(f), -0.36, 0.05, COL["andador"], "suelo", "suelo")
 for f in capa("estacionamiento"):
-    pts = poly(f); E.prisma(pts, -0.38, 0.03, COL["cochera"], "suelo", "suelo"); u0, u1, v0, v1 = caja_de(pts)
-    for k in range(int((u1 - u0) / 2.6)): E.caja(u0 + 0.5 + k * 2.6, v0 + 0.5, -0.35, 0.1, 5.0, 0.005, "#f0f0f0", "suelo", "suelo")
-    for k in range(int((u1 - u0) / 2.6)):
-        if r.random() < 0.35: E.auto(u0 + 0.9 + k * 2.6, v0 + 0.8, math.pi / 2)
+    # cajones en batería de 2.5 × 5 m: piso, líneas, topes de concreto, un cajón azul, autos y letrero. Las bahías de los parques entran desde su calle.
+    pts = poly(f); E.prisma(pts, -0.38, 0.03, COL["cochera"], "suelo", "suelo"); u0, u1, v0, v1 = caja_de(pts); norte = f["properties"].get("lado") == "norte"
+    filas = [(v1 - 5.0, True)] if norte else ([(v0, False), (v1 - 5.0, True)] if (v1 - v0) > 15 else [(v0, False)])
+    for va, alreves in filas:
+        n = int((u1 - u0) / 2.5); x0 = (u0 + u1) / 2 - n * 1.25
+        for k in range(n + 1): E.caja(x0 + k * 2.5 - 0.05, va + 0.15, -0.35, 0.1, 4.7, 0.006, "#f4f4f0", "suelo", "suelo")
+        for k in range(n):
+            E.caja(x0 + k * 2.5 + 0.45, (va + 0.35) if alreves else (va + 4.45), -0.35, 1.6, 0.2, 0.12, "#b9b5ac", "mob", "concreto_liso")       # tope
+            if k == 0: E.caja(x0 + 0.15, va + 0.4, -0.349, 2.2, 4.2, 0.004, "#2f6fb3", "suelo", "suelo"); E.caja(x0 + 0.9, va + 1.6, -0.344, 0.7, 1.4, 0.003, "#f4f4f0", "suelo", "suelo")
+            elif r.random() < 0.3: E.auto(x0 + k * 2.5 + 0.33, (va + 4.75) if alreves else (va + 0.25), -math.pi / 2 if alreves else math.pi / 2)
+        E.caja(x0 - 0.9, va + 2.2, -0.32, 0.08, 0.08, 2.4, COL["poste"], "mob", "metal"); E.caja(x0 - 1.2, va + 2.17, 1.55, 0.68, 0.04, 0.55, "#1f5fa8", "mob", "metal"); E.caja(x0 - 1.02, va + 2.165, 1.65, 0.32, 0.02, 0.36, "#f4f4f0", "mob", "metal")
 ca, cb = _fa[0] - 400, _fb[0] + 400                                                        # la calzada José Vasconcelos, paralela al frente
 E.caja(ca, v_frente(ca) - 44, -0.52, cb - ca, 28, 0.02, COL["asfalto"], "suelo", "suelo", rot=ANG_FRENTE, px=ca, py=v_frente(ca))
 for k in range(int((cb - ca) / 4)): E.caja(ca + k * 4, v_frente(ca) - 30.1, -0.52, 2.0, 0.15, 0.005, "#f0f0f0", "suelo", "suelo", rot=ANG_FRENTE, px=ca, py=v_frente(ca))
@@ -92,7 +99,7 @@ for gi in range(int((umin - 260) / 12.62), int((umax + 260) / 12.62)):
     for gj in range(int((vmin - 200) / 12.62), int((vmax + 200) / 12.62)):
         x, y = gi * 12.62 + 3.0, gj * 12.62 + 1.0
         if dentro(x, y) or (v_frente(x) - 55 < y < v_frente(x) + 3) or (abs(x - U_ACC) < 70 and y < v_frente(x) + 3): continue
-        if r.random() < 0.74: E.nogal_simple(x, y, 9.0 + r.random() * 2.5)
+        if r.random() < 0.74: E.nogal(x, y, 0.85 + r.random() * 0.3, simple=True)
 
 # ---------- 4 · luminarias reales ----------
 TIPOS = LZ["tipos"]
@@ -136,7 +143,20 @@ for f in capa("parque"):
         t = math.radians(k * 45 + 20); E.banca(cu + (rr + 1.6) * math.cos(t), cv + (rr + 1.6) * math.sin(t), t + math.pi / 2)
     for k in range(4):
         t = math.radians(k * 90 + 65); E.cil(cu + (rr + 2.2) * math.cos(t), cv + (rr + 2.2) * math.sin(t), 0.3, -0.34, 0.9, "#4a4a4a", "mob", n=6)
-    E.juegos(u1 - 24, v0 + 6)                                                             # juegos de colores
+    nomb = f["properties"].get("nombre", "")
+    E.juegos(u1 - 24, v0 + 7)                                                             # juegos de colores
+    if "Quetzal" in nomb:                                                                 # el parque de los niños: tres juegos más bajo malla sombra, arenero, columpios y trampolín
+        E.juegos(u0 + 14, v0 + 8); E.juegos(u0 + 34, v0 + 8); E.juegos(u0 + 24, v1 - 20); E.malla_sombra(u0 + 9, v0 + 6.5, 36, 12, 4.8)
+        E.caja(u0 + 50, v0 + 8, -0.36, 9, 7, 0.14, "#b9b3a8", "suelo"); E.caja(u0 + 50.3, v0 + 8.3, -0.34, 8.4, 6.4, 0.14, COL["arena"], "suelo", "suelo")
+        for k in range(3): E.columpio_patio(u0 + 12 + k * 6, v1 - 12)
+        E.trampolin(u0 + 40, v1 - 14); E.trampolin(u0 + 46, v1 - 14)
+        for k in range(8): E.persona(u0 + 12 + r.random() * 44, v0 + 8 + r.random() * 9, r.choice([1.0, 1.1, 1.2, 1.3]), r.choice(["#ffd166", "#ef476f", "#118ab2", "#06d6a0"]))
+        for k in range(4): E.banca(u0 + 12 + k * 11, v0 + 21, 0.0)
+    elif "Loro" in nomb:                                                                  # el deportivo: segunda cancha, gimnasio al aire libre y ciclopista
+        E.cancha_basquet(u1 - 62, v0 + 8)
+        for k in range(6): E.aparato_ejercicio(u0 + 10 + k * 3.2, v0 + 9, 0.0)
+        E.caja(u0 + 8, v0 + 7, -0.35, 22, 5, 0.01, "#c96f4a", "suelo", "suelo")
+        for k in range(3): E.bicicleta(cu + 12 + k * 1.2, v0 + 7.5, 0.3); E.persona(u1 - 58 + k * 9, v0 + 12 + k * 3, 1.75)
     E.flores(cu - 6, cv + 12, 12, 1.2, 14); E.flores(cu - 6, cv + 4.2, 12, 1.0, 12)      # jardineras de flores junto a la pérgola
     for k in range(10): E.persona(u0 + 3 + r.random() * (u1 - u0 - 6), v0 + 3 + r.random() * (v1 - v0 - 6), r.choice([1.7, 1.75, 1.65, 1.2, 1.0]))
     for k in range(3): E.perro(u0 + 5 + r.random() * (u1 - u0 - 10), v0 + 5 + r.random() * (v1 - v0 - 10))

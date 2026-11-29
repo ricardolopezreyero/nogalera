@@ -12,7 +12,7 @@ const RAIZ = path.resolve(__dirname, "..", ".."), IMG = path.join(RAIZ, "public"
   const iC = args.indexOf("--control"); if (iC >= 0) { control = true; args.splice(iC, 1); }
   const trabajos = JSON.parse(fs.readFileSync(lista, "utf8")).filter(t => !args.length || args.includes(t[0]));
   fs.mkdirSync(IMG, { recursive: true }); if (control) fs.mkdirSync(CTL, { recursive: true });
-  const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (() => { const fs2 = require("fs"), base = "/opt/pw-browsers"; for (const d of fs2.readdirSync(base).filter(x => /^chromium-\d+$/.test(x)).sort().reverse()) for (const s of ["chrome-linux64", "chrome-linux"]) { const f = `${base}/${d}/${s}/chrome`; if (fs2.existsSync(f)) return f; } return undefined; })(), args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   p.on("pageerror", e => console.log("error:", String(e)));
   await p.goto("http://localhost:8787/renders/foto/", { waitUntil: "networkidle" }); await p.evaluate(() => window.FOTO.listo);

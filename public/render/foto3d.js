@@ -33,7 +33,7 @@ export function horasSol(dia) {
 /* presets de hora relativos al sol real de la fecha: "atardecer" siempre es justo antes de la puesta, en cualquier mes */
 export function horaPreset(nombre, dia) {
   if (typeof nombre === "number") return nombre; const h = horasSol(dia || 285);
-  const t = { amanecer: h.salida + 0.3, manana: h.salida + 3.2, dia: 13.0, mediodia: 13.0, tarde: h.puesta - 2.4, atardecer: h.puesta - 0.3, crepusculo: h.puesta + 0.45, noche: h.puesta + 3.0 }[nombre];
+  const t = { amanecer: h.salida + 0.3, manana: h.salida + 3.2, dia: 13.0, mediodia: 13.0, tarde: h.puesta - 2.4, atardecer: h.puesta - 0.6, crepusculo: h.puesta + 0.45, noche: h.puesta + 3.0 }[nombre];
   return t === undefined ? (HORA_PRESET[nombre] !== undefined ? HORA_PRESET[nombre] : 13) : Math.round(t * 60) / 60;
 }
 export function sol(hora, dia) {
@@ -57,7 +57,7 @@ export function luzSolar(hora, dia, aj) {
     int: (noche > 0.5 ? 0.6 * (1 - 0.5 * noche) : 4.2 * sm(-1, 14, e) * (0.75 + 0.25 * sm(10, 35, e))) * (aj.sol === undefined ? 1 : aj.sol),
     colSol: noche > 0.5 ? 0x8aa0ff : colSol.getHex(), hemi: [colCielo.getHex(), lerpC(0x0c0f16, 0x8a7a5a, diaF).getHex(), 0.3 + 0.35 * diaF],
     turb: 2 + 7 * bajo * diaF + 1.5 * (1 - diaF), ray: 0.9 + 2.2 * bajo, mie: 0.0025 + 0.02 * bajo * diaF, mieG: 0.78 + 0.14 * bajo,
-    expo: (0.72 + 0.16 * bajo + 0.55 * noche + 1.2 * sm(0, 6, -e) * (1 - noche)) * (aj.expo === undefined ? 1 : aj.expo), env: 0.06 + 0.1 * noche,   // en el crepúsculo la cámara abre más (como el ojo)
+    expo: (0.72 + 0.42 * bajo * diaF + 0.55 * noche + 1.2 * sm(0, 6, -e) * (1 - noche)) * (aj.expo === undefined ? 1 : aj.expo), env: 0.06 + 0.1 * noche,   // en el crepúsculo la cámara abre más (como el ojo)
     bloom: [0.05 + 0.1 * bajo + 0.2 * noche, 0.4 + 0.2 * noche, 1.0 - 0.1 * bajo - 0.2 * noche], bruma: (0.0012 + 0.001 * bajo + 0.0012 * noche) * (aj.bruma === undefined ? 1 : aj.bruma),
     noche: noche > 0.5, luces: Math.max(noche, crep * 0.8, aj.luces || 0), pl: 2.4, emis: 0.8, crep, nubesCol: noche > 0.5 ? 0x24304a : lerpC(0xffb088, 0xffffff, sm(-1, 14, e)).getHex(), nubesOp: 0.95 - 0.45 * noche,
     sierrasCol: lerpC(0x141a28, lerpC(0x8a7a8c, 0x6b7689, sm(0, 15, e)), sm(-8, -2, e)).getHex(), nieblaCol: lerpC(0x0a1226, lerpC(0xe8c9a8, 0xdbe6f0, sm(0, 15, e)), sm(-8, -2, e)).getHex()
@@ -210,33 +210,54 @@ function texturas() {
   TEX.nubes = new THREE.DataTexture(dd, nw, nh, THREE.RGBAFormat); TEX.nubes.colorSpace = THREE.SRGBColorSpace; TEX.nubes.wrapS = THREE.RepeatWrapping; TEX.nubes.magFilter = THREE.LinearFilter; TEX.nubes.minFilter = THREE.LinearMipmapLinearFilter; TEX.nubes.generateMipmaps = true; TEX.nubes.needsUpdate = true;
 }
 
-/* ---------- geometría: prismas → caras con UV planar ---------- */
+/* ---------- geometría: prismas → caras con UV planar, acumuladas en búferes que crecen ---------- */
 function col(s) { return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16), s.length > 7 ? parseInt(s.slice(7, 9), 16) / 255 : 1]; }
-function prismaGeo(pts, z0, h, uvEsc) {
-  const n = pts.length, pos = [], nor = [], uv = [], idx = [];
-  let area = 0; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
-  if (area < 0) pts = pts.slice().reverse();
-  const tri = THREE.ShapeUtils.triangulateShape(pts.map(p => new THREE.Vector2(p[0], p[1])), []);
-  // tapa
-  let base = 0;
-  for (const p of pts) { pos.push(p[0], p[1], z0 + h); nor.push(0, 0, 1); uv.push(p[0] * uvEsc, p[1] * uvEsc); }
-  for (const t of tri) idx.push(base + t[0], base + t[1], base + t[2]);
-  base = pos.length / 3;
-  for (const p of pts) { pos.push(p[0], p[1], z0); nor.push(0, 0, -1); uv.push(p[0] * uvEsc, p[1] * uvEsc); }
-  for (const t of tri) idx.push(base + t[2], base + t[1], base + t[0]);
-  // lados
-  let s = 0;
-  for (let i = 0; i < n; i++) {
-    const a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l, ny = -dx / l;
-    base = pos.length / 3;
-    pos.push(a[0], a[1], z0, b[0], b[1], z0, b[0], b[1], z0 + h, a[0], a[1], z0 + h);
-    for (let k = 0; k < 4; k++) nor.push(nx, ny, 0);
-    uv.push(s * uvEsc, z0 * uvEsc, (s + l) * uvEsc, z0 * uvEsc, (s + l) * uvEsc, (z0 + h) * uvEsc, s * uvEsc, (z0 + h) * uvEsc);
-    idx.push(base, base + 1, base + 2, base, base + 2, base + 3); s += l;
+class Buf {
+  constructor(T, n) { this.T = T; this.a = new T(n || 1024); this.n = 0; }
+  cabe(k) { if (this.n + k > this.a.length) { const b = new this.T(Math.max(this.a.length * 2, this.n + k)); b.set(this.a.subarray(0, this.n)); this.a = b; } }
+  fin() { return this.a.slice(0, this.n); }
+}
+/* Malla: acumula prismas (posición, normal en Int8, UV, color en Uint8) y entrega una sola BufferGeometry. */
+class Malla {
+  constructor() { this.pos = new Buf(Float32Array, 2048); this.nor = new Buf(Int8Array, 2048); this.uv = new Buf(Float32Array, 1024); this.col = new Buf(Uint8Array, 2048); this.idx = new Buf(Uint32Array, 2048); this.nv = 0; }
+  v(x, y, z, nx, ny, nz, u, w, c) {
+    const P = this.pos, N = this.nor, U = this.uv, C = this.col;
+    P.cabe(3); P.a[P.n++] = x; P.a[P.n++] = y; P.a[P.n++] = z;
+    N.cabe(3); N.a[N.n++] = Math.round(nx * 127); N.a[N.n++] = Math.round(ny * 127); N.a[N.n++] = Math.round(nz * 127);
+    U.cabe(2); U.a[U.n++] = u; U.a[U.n++] = w;
+    C.cabe(3); C.a[C.n++] = c[0]; C.a[C.n++] = c[1]; C.a[C.n++] = c[2];
+    return this.nv++;
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-  return g;
+  tri(a, b, c) { const I = this.idx; I.cabe(3); I.a[I.n++] = a; I.a[I.n++] = b; I.a[I.n++] = c; }
+  prisma(pts, z0, h, c, sinBase) {
+    const n = pts.length; if (n < 3) return;
+    let area = 0; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
+    if (area < 0) pts = pts.slice().reverse();
+    let tri = null, convexo = true;
+    if (n > 4) for (let i = 0; i < n && convexo; i++) { const a = pts[i], b = pts[(i + 1) % n], d = pts[(i + 2) % n]; if ((b[0] - a[0]) * (d[1] - b[1]) - (b[1] - a[1]) * (d[0] - b[0]) < -1e-9) convexo = false; }
+    if (!convexo) tri = THREE.ShapeUtils.triangulateShape(pts.map(p => new THREE.Vector2(p[0], p[1])), []);
+    let base = this.nv;
+    for (const p of pts) this.v(p[0], p[1], z0 + h, 0, 0, 1, p[0], p[1], c);
+    if (tri) for (const t of tri) this.tri(base + t[0], base + t[1], base + t[2]); else for (let i = 1; i < n - 1; i++) this.tri(base, base + i, base + i + 1);
+    if (!sinBase) {
+      base = this.nv; for (const p of pts) this.v(p[0], p[1], z0, 0, 0, -1, p[0], p[1], c);
+      if (tri) for (const t of tri) this.tri(base + t[2], base + t[1], base + t[0]); else for (let i = 1; i < n - 1; i++) this.tri(base, base + i + 1, base + i);
+    }
+    let s = 0;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l, ny = -dx / l;
+      base = this.nv;
+      this.v(a[0], a[1], z0, nx, ny, 0, s, z0, c); this.v(b[0], b[1], z0, nx, ny, 0, s + l, z0, c); this.v(b[0], b[1], z0 + h, nx, ny, 0, s + l, z0 + h, c); this.v(a[0], a[1], z0 + h, nx, ny, 0, s, z0 + h, c);
+      this.tri(base, base + 1, base + 2); this.tri(base, base + 2, base + 3); s += l;
+    }
+  }
+  geo() {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(this.pos.fin(), 3)); g.setAttribute("normal", new THREE.BufferAttribute(this.nor.fin(), 3, true));
+    g.setAttribute("uv", new THREE.BufferAttribute(this.uv.fin(), 2)); g.setAttribute("color", new THREE.BufferAttribute(this.col.fin(), 3, true));
+    g.setIndex(new THREE.BufferAttribute(this.nv > 65535 ? this.idx.fin() : new Uint16Array(this.idx.a.subarray(0, this.idx.n)), 1));
+    g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+  }
 }
 function centroRadio(pts) {
   let cx = 0, cy = 0; for (const p of pts) { cx += p[0]; cy += p[1]; } cx /= pts.length; cy /= pts.length;
@@ -244,9 +265,14 @@ function centroRadio(pts) {
 }
 
 /* ---------- clasificación de materiales ---------- */
+const MAT_EXPL = { aplanado: "aplanado", ladrillo: "ladrillo", ladrillo_liso: "ladrillo_liso", cantera: "cantera", concreto_liso: "concreto_liso", metal: "metal", acero: "acero", madera: "madera",
+  vidrio: "vidrio", vidrio_lejos: "vidrio_lejos", luz: "luz", int: "interior", tela: "tela", piso: "piso", luz_int: "luz_int", azotea: "azotea", plastico: "plastico", panel: "panel", tierra: "tierra", adoquin: "adoquin", teja: "teja" };
+const SUELOS = new Set(["pasto", "asfalto", "tierra", "adoquin", "concreto", "grava", "azotea", "piso"]);
 function clase(p) {
-  const [pts, z, h, c, g, mat] = p, [r, gg, b, a] = col(c), hex = c.slice(0, 7), [, , rad] = centroRadio(pts);
-  if (mat === "luz") return "luz";
+  const [pts, z, h, c, g, mat] = p;
+  if (mat && MAT_EXPL[mat] && !(mat === "tierra" && g === "suelo")) return MAT_EXPL[mat];
+  const [r, gg, b, a] = col(c), hex = c.slice(0, 7), [, , rad] = centroRadio(pts);
+  if (g === "luz" && (hex === "#e6e6e6" || hex === "#eaeaea")) return "luz";
   if (g === "arboles") return rad > 0.9 ? "copa" : "corteza";
   if (g === "plantas") return rad > 0.22 ? (rad > 0.9 ? "copa" : "arbusto") : "corteza";
   if (a < 1) return "vidrio";
@@ -261,92 +287,293 @@ function clase(p) {
   }
   if (hex === "#b3563f") return "ladrillo";
   if (hex === "#d6c6a4" || hex === "#bda98a") return "cantera";
-  if (hex === "#8a5a2c" || hex === "#9a6a3a" || hex === "#5a4632" || hex === "#a97a4e" || hex === "#7a5a3a") return "madera";
+  if (hex === "#8a5a2c" || hex === "#9a6a3a" || hex === "#5a4632" || hex === "#a97a4e" || hex === "#7a5a3a" || hex === "#95642f") return "madera";
   if (hex === "#33363a" || hex === "#3a3a3a" || hex === "#2a2a2a" || hex === "#3b3b3b" || hex === "#222222" || hex === "#1e1e1e" || hex === "#2b2b2b") return "metal";
   if (hex === "#b3bac1" || hex === "#c9c9c9" || hex === "#d8d8d8" || hex === "#8a8a8a") return "acero";
   if (g === "autos") return "auto";
+  if (g === "muebles") return "mueble";
   if (g === "casa" || g === "edif") return (hex === "#55534f" || hex === "#9a9a9a") ? "concreto_liso" : "aplanado";
   return "mate";
 }
+/* color de vértice (0–255, lineal) de un prisma según su clase: el material lleva la textura y el vértice el tono */
+const _c = new THREE.Color();
+function tinte(k, hex) {
+  _c.set(hex);
+  if (k === "pasto") _c.multiplyScalar(1.2); else if (k === "asfalto") _c.set(0x9a9a98); else if (k === "tierra" || k === "adoquin" || k === "concreto") _c.multiplyScalar(1.05);
+  else if (k === "ladrillo") _c.set(0xffffff); else if (k === "cantera") _c.multiplyScalar(1.1); else if (k === "madera") _c.multiplyScalar(1.15); else if (k === "corteza") _c.multiplyScalar(1.7);
+  else if (k === "vidrio") _c.multiplyScalar(0.8); else if (k === "arbusto" || k === "copa") _c.multiplyScalar(0.5);
+  return [Math.min(255, Math.round(_c.r * 255)), Math.min(255, Math.round(_c.g * 255)), Math.min(255, Math.round(_c.b * 255))];
+}
+/* Lee una escena de /datos/escenas/: junta sus partes y le cuelga los tipos de casa y las variantes de nogal que usa (se leen una sola vez).
+   op.detalle === false deja las partes de detalle sin leer (quedan en d.partes_det para irlas agregando con F.agregar); op.avance(hechas, total). */
+const COMUN = {};
+export async function leerEscena(id, op) {
+  op = op || {}; const base = op.base || "/datos/escenas/"; let hechas = 0, total = 1;
+  const J = (f) => fetch(base + f).then(r => { if (!r.ok) throw new Error(f + ": " + r.status); return r.json(); }).then(x => { hechas++; if (op.avance) op.avance(hechas, total); return x; });
+  const d = await J(id + ".json"); d.id = id;
+  const usa = d.usa || [], partes = d.partes || [], det = op.detalle === false ? [] : (d.partes_det || []); total = 1 + usa.length + partes.length + det.length;
+  const junta = (q) => { for (const k in q) d[k] = (d[k] || []).concat(q[k]); };
+  const [com, ps, ds] = await Promise.all([Promise.all(usa.map(u => (COMUN[u] = COMUN[u] || J(u + ".json")))), Promise.all(partes.map(J)), Promise.all(det.map(J))]);
+  usa.forEach((u, i) => { if (u === "casas") d.tipos = com[i]; if (u === "nogales") d.nogales = com[i]; });
+  ps.forEach(junta); ds.forEach(junta); if (op.detalle !== false) d.partes_det = [];
+  return d;
+}
+const CEL_BASE = 192, CEL_DET = 64;      // celdas de la geometría fija (m): la base siempre se dibuja (con recorte por cámara); el detalle sólo cerca
 
 export class Foto3D {
-  constructor(canvas) {
+  constructor(canvas, op) {
     this.cv = canvas;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !(op && op.antialias === false), preserveDrawingBuffer: true, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     if (!Object.keys(TEX).length) texturas();
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
     this.opciones = { gente: true, autos: true, ao: true, sombras: 4096, nueces: true, pasto: true };
+    this.tiempo = { value: 0 };                 // reloj del viento (hojas)
+    /* radios de detalle (m) en tiempo real; `calidad` los escala. En foto se usan los de FOTO. */
+    this.RT = { casa: 80, det: 115, ramas: 100, hojasA: 40, hojasB: 125, lejos: 260, mata: 62, pasto: 24, luces: 12, sombra: 105 };
+    this.FOTO = { casa: 230, det: 420, ramas: 420, hojasA: 0, hojasB: 0, hojas: 260, lejos: 900, pasto: 0, luces: 48, sombra: 0 };
+    this.calidad = 1;
   }
-  /* materiales */
-  material(k, hex, a) {
-    const key = k + hex + a; if (this._mats && this._mats[key]) return this._mats[key];
-    this._mats = this._mats || {};
-    const c = new THREE.Color(hex); let m;
-    const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.9, metalness: 0 }, o));
+  /* materiales: uno por clase; el color va en los vértices */
+  material(k) {
+    this._mats = this._mats || {}; if (this._mats[k]) return this._mats[k];
+    let m; const T = this.tiempo;
+    const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, vertexColors: true, roughness: 0.9, metalness: 0 }, o));
     const t = (k2) => Object.assign({ map: TEX[k2][0], normalMap: TEX[k2][1] }, TEX[k2][2] ? { roughnessMap: TEX[k2][2] } : {});
     const inyectar = (mat, tipo) => {
       mat.onBeforeCompile = (sh) => {
-        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWp;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWp;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\n#ifdef USE_INSTANCING\nvWp = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\nvWp = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif");
         const extra = tipo === "suelo" ? "diffuseColor.rgb *= 0.8 + 0.4 * fbm(vWp.xy * 0.035); diffuseColor.rgb *= 0.92 + 0.16 * fbm(vWp.xy * 0.5 + 7.0);"
+          : tipo === "verde" ? "diffuseColor.rgb *= 0.55 + 0.9 * fbm(vWp.xy * 1.3 + vWp.z * 0.9); diffuseColor.rgb *= 0.8 + 0.4 * fbm(vWp.xy * 5.0 + vWp.z * 4.0);"
+          : tipo === "emite" ? "#ifdef USE_COLOR\n totalEmissiveRadiance *= vColor.rgb;\n#endif"
           : "float mugre = smoothstep(-0.35, 1.1, vWp.z); diffuseColor.rgb *= mix(0.7, 1.0, mugre); diffuseColor.rgb *= 0.94 + 0.12 * fbm(vec2(vWp.x + vWp.y, vWp.z) * 0.9); diffuseColor.rgb *= 1.0 - 0.1 * smoothstep(0.62, 0.95, fbm(vec2((vWp.x + vWp.y) * 2.5, vWp.z * 0.12)));";
         sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWp;\nfloat hash2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hash2(i), hash2(i+vec2(1.0,0.0)), f.x), mix(hash2(i+vec2(0.0,1.0)), hash2(i+vec2(1.0,1.0)), f.x), f.y); }\nfloat fbm(vec2 p){ return 0.5*vnoise(p) + 0.25*vnoise(p*2.1) + 0.125*vnoise(p*4.3) + 0.0625*vnoise(p*8.7); }")
-          .replace("#include <map_fragment>", "#include <map_fragment>\n" + extra);
+          .replace(tipo === "emite" ? "#include <emissivemap_fragment>" : "#include <map_fragment>", (tipo === "emite" ? "#include <emissivemap_fragment>\n" : "#include <map_fragment>\n") + extra);
       };
       return mat;
     };
     switch (k) {
-      case "pasto": m = inyectar(std(Object.assign(t("pasto"), { color: c.clone().multiplyScalar(1.2), roughness: 1 })), "suelo"); break;
-      case "asfalto": m = inyectar(std(Object.assign(t("asfalto"), { color: new THREE.Color(0x9a9a98), roughness: 0.95 })), "suelo"); break;
-      case "tierra": m = inyectar(std(Object.assign(t("tierra"), { color: c.clone().multiplyScalar(1.05), roughness: 1 })), "suelo"); break;
-      case "adoquin": m = inyectar(std(Object.assign(t("adoquin"), { color: c.clone().multiplyScalar(1.05), roughness: 0.85 })), "suelo"); break;
-      case "concreto": m = inyectar(std(Object.assign(t("concreto"), { color: c.clone().multiplyScalar(1.05), roughness: 0.9 })), "suelo"); break;
-      case "grava": m = inyectar(std(Object.assign(t("tierra"), { color: c, roughness: 1 })), "suelo"); break;
-      case "ladrillo": m = inyectar(std(Object.assign(t("ladrillo"), { color: new THREE.Color(0xffffff), roughness: 0.95 })), "muro"); break;
-      case "cantera": m = inyectar(std(Object.assign(t("cantera"), { color: c.clone().multiplyScalar(1.1), roughness: 0.9 })), "muro"); break;
-      case "madera": m = std(Object.assign(t("madera"), { color: c.clone().multiplyScalar(1.15), roughness: 0.6 })); break;
-      case "corteza": m = std(Object.assign(t("corteza"), { color: c.clone().multiplyScalar(1.7), roughness: 1 })); break;
-      case "aplanado": m = inyectar(std(Object.assign(t("aplanado"), { color: c, roughness: 0.85 })), "muro"); break;
-      case "concreto_liso": m = inyectar(std(Object.assign(t("aplanado"), { color: c, roughness: 0.7 })), "muro"); break;
+      case "pasto": m = inyectar(std(Object.assign(t("pasto"), { roughness: 1 })), "suelo"); break;
+      case "asfalto": m = inyectar(std(Object.assign(t("asfalto"), { roughness: 0.95 })), "suelo"); break;
+      case "tierra": case "grava": m = inyectar(std(Object.assign(t("tierra"), { roughness: 1 })), "suelo"); break;
+      case "adoquin": m = inyectar(std(Object.assign(t("adoquin"), { roughness: 0.85 })), "suelo"); break;
+      case "concreto": case "azotea": m = inyectar(std(Object.assign(t("concreto"), { roughness: 0.9 })), "suelo"); break;
+      case "ladrillo": m = inyectar(std(Object.assign(t("ladrillo"), { roughness: 0.95 })), "muro"); break;
+      case "ladrillo_liso": case "teja": m = inyectar(std(Object.assign(t("aplanado"), { roughness: 0.95 })), "muro"); break;
+      case "cantera": m = inyectar(std(Object.assign(t("cantera"), { roughness: 0.9 })), "muro"); break;
+      case "madera": case "piso": m = std(Object.assign(t("madera"), { roughness: k === "piso" ? 0.45 : 0.6 })); break;
+      case "corteza": m = std(Object.assign(t("corteza"), { roughness: 1 })); break;
+      case "aplanado": m = inyectar(std(Object.assign(t("aplanado"), { roughness: 0.85 })), "muro"); break;
+      case "concreto_liso": m = inyectar(std(Object.assign(t("aplanado"), { roughness: 0.7 })), "muro"); break;
+      case "interior": m = inyectar(std({ roughness: 0.95, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.interior = 1; break;
+      case "tela": m = inyectar(std({ roughness: 1, side: THREE.DoubleSide, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.interior = 0.6; break;
+      case "mueble": m = std({ roughness: 0.8 }); break;
+      case "luz_int": m = inyectar(new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, emissive: 0xffe2b0, emissiveIntensity: 0, roughness: 0.6 }), "emite"); m.userData.luzInt = true; break;
       case "metal": m = std({ roughness: 0.45, metalness: 0.6 }); break;
       case "acero": m = std({ roughness: 0.35, metalness: 0.8 }); break;
-      case "auto": m = new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.25, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.08 }); break;
-      case "vidrio": m = new THREE.MeshPhysicalMaterial({ color: c.clone().multiplyScalar(0.45).lerp(new THREE.Color(0x1a2430), 0.45), roughness: 0.02, metalness: 0.55, transparent: true, opacity: Math.min(0.95, 0.72 + a * 0.2), envMapIntensity: 2.8, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.01 }); break;
-      case "luz": m = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.4, roughness: 0.6 }); m.userData.luz = true; break;
-      case "arbusto": m = std({ color: c, roughness: 1 }); break;
+      case "plastico": m = std({ roughness: 0.5 }); break;
+      case "panel": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.12, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2 }); break;
+      case "auto": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.25, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.08 }); break;
+      case "vidrio": m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.03, metalness: 0.25, transparent: true, opacity: 0.4, envMapIntensity: 3.2, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02 }); m.userData.vidrio = true; break;
+      case "vidrio_lejos": m = inyectar(new THREE.MeshPhysicalMaterial({ color: 0x4a6072, vertexColors: true, roughness: 0.05, metalness: 0.6, envMapIntensity: 2.6, clearcoat: 1, clearcoatRoughness: 0.02, emissive: 0xffd2a0, emissiveIntensity: 0 }), "emite"); m.userData.vidrioLejos = true; break;
+      case "luz": m = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, emissive: 0xfff1cc, emissiveIntensity: 1.4, roughness: 0.6 }); m.userData.luz = true; break;
+      case "arbusto": case "copa": m = inyectar(std({ roughness: 1 }), "verde"); break;
       default: m = std({});
     }
-    this._mats[key] = m; return m;
+    m.userData.clase = k; this._mats[k] = m; return m;
   }
-  /* carga la escena: geometría por material, follaje instanciado, luces */
+  sombrea(k) { return !(k === "vidrio" || k === "interior" || k === "tela" || k === "luz_int" || k === "mueble" || k === "piso" || SUELOS.has(k)); }
+  /* ---------- carga ---------- */
   async cargar(esc) {
-    this.esc = esc; this.luces = esc.luces || []; this.lamparas = []; this.pastos = [];
-    const scene = this.scene = new THREE.Scene();
-    const grupos = {}; const copas = []; const arbustos = []; const hayCopas = (esc.copas || []).length > 0;
-    for (const p of esc.prismas) {
-      if (p[4] === "gente" && !this.opciones.gente) continue;
-      if (p[4] === "autos" && !this.opciones.autos) continue;
-      if (p[4] === "arboles_lod") { if (hayCopas) continue; else p[4] = "arboles"; }
-      const k = clase(p);
-      if (k === "pasto") this.pastos.push([p[0], p[1] + p[2]]);
-      if (k === "copa" || k === "arbusto") { copas.push(p); continue; }
-      if (p[4] === "luz" && (p[3] === "#e6e6e6" || p[3] === "#eaeaea") && p[0].length === 4) { const [cx, cy] = centroRadio(p[0]); this.lamparas.push([cx, cy, p[1] - 0.15]); }
-      const uvEsc = 1; const g = prismaGeo(p[0], p[1], p[2], uvEsc);
-      const key = k + "|" + p[3].slice(0, 7) + "|" + (p[4] === "muebles" ? "m" : "");
-      (grupos[key] = grupos[key] || { k, hex: p[3].slice(0, 7), a: col(p[3])[3], geos: [] }).geos.push(g);
-    }
-    for (const key in grupos) {
-      const G = grupos[key], geo = BGU.mergeGeometries(G.geos, false); G.geos.forEach(g => g.dispose());
-      const mesh = new THREE.Mesh(geo, this.material(G.k, G.hex, G.a));
-      mesh.castShadow = G.k !== "vidrio" && G.k !== "pasto" && G.k !== "asfalto" && G.k !== "tierra" && G.k !== "adoquin" && G.k !== "concreto" && G.k !== "grava";
-      mesh.receiveShadow = true; if (G.k === "vidrio") mesh.renderOrder = 10;
-      scene.add(mesh);
-    }
-    // clusters de follaje: elipsoides [cx, cy, cz, rx, ry, rz, color, nogal]; de las copas del generador y de los prismas de copa (arbustos, nogales simples)
-    this.clusters = (esc.copas || []).map(c => [c[0], c[1], c[2], c[3], c[4], c[5], c[6].slice(0, 7), true]);
-    for (const p of copas) { const [cx, cy, r] = centroRadio(p[0]); this.clusters.push([cx, cy, p[1] + p[2] / 2, r, r, p[2] / 2, p[3].slice(0, 7), r >= 0.9]); }
+    this.esc = esc; this.luces = (esc.luces || []).slice(); this.lamparas = []; this.pastos = []; this.clusters = []; this.detalles = []; this.verdes = []; this.matas = [];
+    this.scene = new THREE.Scene(); this.H = null; this.hojasMesh = null; this.nuecesMesh = null; this.lejosMesh = null; this.pastoMesh = null; this._lodPos = null;
+    this.agregar(esc.prismas || []);
+    this.tipos(esc.tipos || {}, esc.inst || []);
+    this.arboles(esc.nogales || [], esc.arboles || []);
+    for (const c of (esc.copas || [])) this.clusters.push([c[0], c[1], c[2], c[3], c[4], c[5], c[6].slice(0, 7), true]);
     this.ramas(esc.ramas || []); this.suelo(); return this;
+  }
+  /* geometría fija: se reparte en celdas (base de 192 m, detalle de 64 m) y por clase de material. Se puede llamar varias veces (partes). */
+  agregar(prismas) {
+    const cubos = new Map(), hayArboles = (this.esc.arboles || []).length > 0 || (this.esc.copas || []).length > 0;
+    for (const p of prismas) {
+      const g = p[4];
+      if (g === "gente" && !this.opciones.gente) continue;
+      if (g === "autos" && !this.opciones.autos) continue;
+      if (g === "arboles_lod") { if (hayArboles) continue; p[4] = "arboles"; }
+      if (g === "arboles" && (this.esc.arboles || []).length && p[5] === "tronco") continue;      // el tronco de maqueta de un nogal instanciado
+      const k = clase(p), [cx, cy, rad] = centroRadio(p[0]);
+      if (k === "pasto") this.pastos.push([p[0], p[1] + p[2]]);
+      if (k === "copa" || k === "arbusto") { this.clusters.push([cx, cy, p[1] + p[2] / 2, rad, rad, p[2] / 2, p[3].slice(0, 7), rad >= 0.9]); this.matas.push(this.clusters[this.clusters.length - 1]); if (k === "arbusto") continue; }
+      if (g === "luz" && (p[3] === "#e6e6e6" || p[3] === "#eaeaea") && p[0].length === 4) this.lamparas.push([cx, cy, p[1] - 0.15]);
+      const verde = k === "copa" || k === "arbusto";
+      const det = !SUELOS.has(k) && (g === "gente" || g === "plantas" || g === "muebles" || (rad < 1.0 && p[2] < 2.6)) && k !== "luz" && g !== "luz";
+      const cel = det || verde ? CEL_DET : CEL_BASE, key = (verde ? "v" : det ? "d" : "b") + "|" + Math.floor(cx / cel) + "|" + Math.floor(cy / cel) + "|" + k;
+      let M = cubos.get(key); if (!M) { M = { m: new Malla(), k, det, verde, cx: (Math.floor(cx / cel) + 0.5) * cel, cy: (Math.floor(cy / cel) + 0.5) * cel }; cubos.set(key, M); }
+      M.m.prisma(p[0], p[1], p[2], tinte(k, p[3].slice(0, 7)), SUELOS.has(k) && p[2] < 0.2);
+    }
+    for (const M of cubos.values()) {
+      const mesh = new THREE.Mesh(M.m.geo(), this.material(M.k));
+      mesh.castShadow = this.sombrea(M.k) && !M.verde; mesh.receiveShadow = true; if (M.k === "vidrio") mesh.renderOrder = 10;
+      mesh.userData = { cx: M.cx, cy: M.cy }; this.scene.add(mesh);
+      if (M.verde) this.verdes.push(mesh); else if (M.det) this.detalles.push(mesh);
+    }
+    this._lodPos = null;
+  }
+  /* casas (y cualquier pieza repetida): cada tipo se arma una vez, con detalle completo (lod0) y cascarón (lod1), y se dibuja por instancias */
+  tipos(tipos, inst) {
+    this.T = {}; this.inst = inst;
+    const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), uno = new THREE.Vector3(1, 1, 1), colI = new THREE.Color();
+    const porTipo = {}; inst.forEach((it, i) => (porTipo[it[0]] = porTipo[it[0]] || []).push(i));
+    for (const nombre in porTipo) {
+      const t = tipos[nombre]; if (!t) continue; const n = porTipo[nombre].length, T = this.T[nombre] = { idx: porTipo[nombre], lod0: [], lod1: [], n };
+      for (const lod of ["lod0", "lod1"]) {
+        const porClase = {};
+        for (const p of (t[lod] || [])) {
+          const k = clase(p);
+          if (k === "copa" || k === "arbusto") { if (lod === "lod0") { T.plantas = T.plantas || []; const [cx, cy, rad] = centroRadio(p[0]); T.plantas.push([cx, cy, p[1] + p[2] / 2, rad, rad, p[2] / 2, p[3].slice(0, 7)]); } continue; }
+          (porClase[k] = porClase[k] || new Malla()).prisma(p[0], p[1], p[2], tinte(k, p[3].slice(0, 7)), false);
+        }
+        for (const k in porClase) {
+          const im = new THREE.InstancedMesh(porClase[k].geo(), this.material(k), n);
+          im.castShadow = this.sombrea(k) && k !== "arbusto"; im.receiveShadow = true; im.frustumCulled = false; im.count = 0; if (k === "vidrio") im.renderOrder = 10;
+          if (k === "interior" || k === "tela" || k === "luz_int" || k === "vidrio_lejos") im.userData.variar = true;
+          this.scene.add(im); T[lod].push(im);
+        }
+      }
+      // matrices de todas las instancias del tipo (se reparten entre lod0 y lod1 en cada actualización)
+      T.mat = porTipo[nombre].map(i => { const it = inst[i]; q.setFromAxisAngle(eje, it[3] || 0); pos.set(it[1], it[2], it[4] || 0); return new THREE.Matrix4().compose(pos, q, uno); });
+      T.brillo = porTipo[nombre].map(i => { const h = Math.abs(Math.sin(inst[i][1] * 12.9898 + inst[i][2] * 78.233 + 0.9) * 43758.5453) % 1; return h < 0.18 ? 0.1 : 0.5 + 0.5 * ((h * 7.3) % 1); });   // de noche, no todas las casas están encendidas
+      for (const i of porTipo[nombre]) {
+        const it = inst[i], c = Math.cos(it[3] || 0), s = Math.sin(it[3] || 0);
+        for (const l of (t.luces || [])) this.luces.push([it[1] + l[0] * c - l[1] * s, it[2] + l[0] * s + l[1] * c, l[2], l[3], l[4]]);
+        for (const pl of (T.plantas || [])) { this.clusters.push([it[1] + pl[0] * c - pl[1] * s, it[2] + pl[0] * s + pl[1] * c, pl[2], pl[3], pl[4], pl[5], pl[6], false]); this.matas.push(this.clusters[this.clusters.length - 1]); }
+      }
+    }
+  }
+  /* nogales: unas cuantas variantes generadas por semilla; cada árbol es una instancia girada y escalada. Ramas siempre cerca; hojas en tres
+     niveles (tarjetas densas, tarjetas grandes y un volumen de copa a lo lejos). Para la foto, las hojas las pone follaje() por distancia. */
+  arboles(vars, lista) {
+    this.A = []; this.arb = lista; if (!lista.length) return;
+    const q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), esc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), mid = new THREE.Vector3();
+    const porVar = {}; lista.forEach((a, i) => (porVar[a[0]] = porVar[a[0]] || []).push(i));
+    const matHoja = this.matHoja(), matLejos = this.material("copa"), matCorteza = this.material("corteza");
+    for (const v in porVar) {
+      const V = vars[v]; if (!V) continue; const idx = porVar[v], n = idx.length;
+      // ramas: cilindros orientados, corteza con el encalado en el color del vértice
+      const geos = [];
+      for (const [x0, y0, z0, x1, y1, z1, r0, r1, c] of V.ramas) {
+        dir.set(x1 - x0, y1 - y0, z1 - z0); const L = dir.length(); if (L < 0.01) continue; dir.divideScalar(L);
+        const seg = r0 > 0.12 ? 8 : (r0 > 0.06 ? 6 : 4), g = new THREE.CylinderGeometry(r1, r0, L, seg, 1, true); q.setFromUnitVectors(up, dir); g.applyQuaternion(q); mid.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); g.translate(mid.x, mid.y, mid.z);
+        const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.max(0.3, r0 * 6), uv.getY(i) * L);
+        const cal = c === "#e9e7e0", tc = cal ? [3.3, 3.25, 3.1] : (() => { const t = tinte("corteza", c); return [t[0] / 255, t[1] / 255, t[2] / 255]; })();
+        const colA = new Float32Array(uv.count * 3); for (let i = 0; i < uv.count; i++) colA.set(tc, i * 3); g.setAttribute("color", new THREE.BufferAttribute(colA, 3)); geos.push(g);
+      }
+      const gR = BGU.mergeGeometries(geos, false); geos.forEach(g => g.dispose());
+      const ramas = new THREE.InstancedMesh(gR, matCorteza, n); ramas.castShadow = true; ramas.receiveShadow = true; ramas.frustumCulled = false; ramas.count = 0; this.scene.add(ramas);
+      // hojas en tiempo real
+      const hA = new THREE.InstancedMesh(this.geoHojas(V.copas, 0.3, 1.3), matHoja, n), hB = new THREE.InstancedMesh(this.geoHojas(V.copas, 0.042, 3.1), matHoja, n);
+      for (const h of [hA, hB]) { h.castShadow = h === hA; h.receiveShadow = true; h.frustumCulled = false; h.count = 0; h.customDepthMaterial = this.matHojaProf(); this.scene.add(h); }
+      // copa lejana: pocos elipsoides de baja resolución y el tronco
+      const gl = [], grupos = this.agrupa(V.copas, 2);
+      for (const c of grupos) { const g = new THREE.IcosahedronGeometry(1, 1); g.scale(c[3] * 1.05, c[4] * 1.05, c[5] * 1.05); g.translate(c[0], c[1], c[2]); const t = tinte("copa", c[6]), ca = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < ca.length; i += 3) { ca[i] = t[0] / 255 * 1.25; ca[i + 1] = t[1] / 255 * 1.25; ca[i + 2] = t[2] / 255 * 1.25; } g.setAttribute("color", new THREE.BufferAttribute(ca, 3)); g.deleteAttribute("uv"); gl.push(g.toNonIndexed ? g : g); }
+      const tr = new THREE.CylinderGeometry(0.2, 0.28, 3.2, 6, 1, true); tr.rotateX(Math.PI / 2); tr.translate(0, 0, 1.3); { const ca = new Float32Array(tr.attributes.position.count * 3).fill(0.42); tr.setAttribute("color", new THREE.BufferAttribute(ca, 3)); tr.deleteAttribute("uv"); } gl.push(tr);
+      const gL = BGU.mergeGeometries(gl.map(g => g.index ? g.toNonIndexed() : g), false); gL.computeVertexNormals();
+      const lejos = new THREE.InstancedMesh(gL, matLejos, n); lejos.castShadow = true; lejos.receiveShadow = true; lejos.frustumCulled = false; lejos.count = 0; this.scene.add(lejos);
+      // sombra de las copas a media distancia: el mismo volumen, invisible, sólo para el mapa de sombras (las tarjetas grandes no proyectan)
+      let bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9, bz0 = 1e9, bz1 = -1e9; for (const c of V.copas) { bx0 = Math.min(bx0, c[0] - c[3]); bx1 = Math.max(bx1, c[0] + c[3]); by0 = Math.min(by0, c[1] - c[4]); by1 = Math.max(by1, c[1] + c[4]); bz0 = Math.min(bz0, c[2] - c[5]); bz1 = Math.max(bz1, c[2] + c[5]); }
+      const g2 = new THREE.IcosahedronGeometry(1, 0); g2.scale((bx1 - bx0) / 2 * 0.92, (by1 - by0) / 2 * 0.92, (bz1 - bz0) / 2 * 0.9); g2.translate((bx0 + bx1) / 2, (by0 + by1) / 2, (bz0 + bz1) / 2); g2.deleteAttribute("uv");
+      { const t = tinte("copa", (V.copas[0] || [0, 0, 0, 0, 0, 0, "#4f8f3c"])[6].slice(0, 7)), ca = new Float32Array(g2.attributes.position.count * 3); for (let i = 0; i < ca.length; i += 3) { ca[i] = t[0] / 255 * 1.25; ca[i + 1] = t[1] / 255 * 1.25; ca[i + 2] = t[2] / 255 * 1.25; } g2.setAttribute("color", new THREE.BufferAttribute(ca, 3)); g2.computeVertexNormals(); }
+      const lejos2 = new THREE.InstancedMesh(g2, matLejos, n); lejos2.castShadow = false; lejos2.receiveShadow = true; lejos2.frustumCulled = false; lejos2.count = 0; this.scene.add(lejos2);
+      const sp = new THREE.InstancedMesh(gL, this._matSombra || (this._matSombra = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })), n); sp.castShadow = true; sp.frustumCulled = false; sp.count = 0; this.scene.add(sp);
+      const mats = idx.map(i => { const a = lista[i]; q.setFromAxisAngle(eje, a[3] || 0); pos.set(a[1], a[2], a[5] || 0); const k = a[4] || 1; esc.set(k, k, k); return new THREE.Matrix4().compose(pos, q, esc); });
+      const tono = idx.map(i => { const h = Math.abs(Math.sin(lista[i][1] * 3.17 + lista[i][2] * 9.31) * 9973.1) % 1; return new THREE.Color().setHSL(0.27 + (h - 0.5) * 0.05, 0.5, 0.5).multiplyScalar(1.55 + (h * 3.7 % 1) * 0.5); });
+      this.A.push({ idx, ramas, hA, hB, lejos, lejos2, sp, mats, tono, copas: V.copas });
+    }
+  }
+  /* arbustos, setos y arbolitos en tiempo real: una mata de tarjetas de hojas (esfera unitaria) por racimo cercano, escalada a su tamaño */
+  matasRT(ex, ey, R) {
+    if (!this.mataMesh) {
+      const g = this.geoHojas([[0, 0, 0, 1, 1, 1, "#ffffff"]], 0.26, 1.85), n = 4000;
+      this.mataMesh = new THREE.InstancedMesh(g, this.matHoja(), n); this.mataMesh.castShadow = true; this.mataMesh.receiveShadow = true; this.mataMesh.frustumCulled = false; this.mataMesh.customDepthMaterial = this.matHojaProf(); this.mataMesh.count = 0; this.scene.add(this.mataMesh);
+    }
+    const im = this.mataMesh, M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color(), eje = new THREE.Vector3(0, 0, 1); let n = 0;
+    if (R > 0) for (const m of this.matas) {
+      if (n >= 4000) break; const d = Math.hypot(m[0] - ex, m[1] - ey); if (d > (m[7] ? R + CEL_DET * 1.45 : R)) continue;
+      p.set(m[0], m[1], m[2]); q.setFromAxisAngle(eje, (m[0] * 3.1 + m[1] * 1.7) % 6.28); s.set(m[3] * 1.1, m[4] * 1.1, m[5] * 1.15); M.compose(p, q, s); im.setMatrixAt(n, M);
+      im.setColorAt(n, c.set(m[6]).multiplyScalar(1.5)); n++;
+    }
+    im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  }
+  agrupa(copas, n) {
+    // reduce los racimos de una copa a n elipsoides (por sector de azimut) para la copa lejana
+    const G = []; for (let s = 0; s < n; s++) G.push([]);
+    let cx = 0, cy = 0; for (const c of copas) { cx += c[0]; cy += c[1]; } cx /= copas.length || 1; cy /= copas.length || 1;
+    for (const c of copas) { const a = Math.atan2(c[1] - cy, c[0] - cx) + Math.PI; G[Math.min(n - 1, Math.floor(a / (2 * Math.PI) * n))].push(c); }
+    return G.filter(g => g.length).map(g => {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
+      for (const c of g) { x0 = Math.min(x0, c[0] - c[3]); x1 = Math.max(x1, c[0] + c[3]); y0 = Math.min(y0, c[1] - c[4]); y1 = Math.max(y1, c[1] + c[4]); z0 = Math.min(z0, c[2] - c[5]); z1 = Math.max(z1, c[2] + c[5]); }
+      return [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 * 0.95, (y1 - y0) / 2 * 0.95, (z1 - z0) / 2 * 0.9, g[0][6].slice(0, 7)];
+    });
+  }
+  matHoja() {
+    if (this._matHoja) return this._matHoja;
+    const m = new THREE.MeshStandardMaterial({ map: TEX.hoja, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8, metalness: 0, color: 0xffffff, vertexColors: true, emissive: 0x2a4a14, emissiveIntensity: 0.18 });
+    m.userData.hoja = true; const T = this.tiempo;
+    m.onBeforeCompile = (sh) => { sh.uniforms.uT = T; sh.vertexShader = "uniform float uT;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n  { float f = position.x * 0.9 + position.y * 1.3 + position.z * 0.7; transformed.x += 0.035 * sin(uT * 1.6 + f); transformed.y += 0.03 * sin(uT * 1.3 + f * 1.7); transformed.z += 0.02 * sin(uT * 2.1 + f * 0.6); }"); };
+    return (this._matHoja = m);
+  }
+  matHojaProf() { return this._matHojaProf || (this._matHojaProf = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: TEX.hoja, alphaTest: 0.5, side: THREE.DoubleSide })); }
+  geoHojas(copas, dens, tamK) {
+    // tarjetas de hojas (dos planos cruzados) dentro de cada racimo de la variante, en una sola geometría
+    const P = [], N = [], U = [], C = [], I = []; let nv = 0; const e = new THREE.Euler(), q = new THREE.Quaternion(), v = new THREE.Vector3(), nrm = new THREE.Vector3(), base = new THREE.Color(), cc = new THREE.Color();
+    const quad = [[-0.5, -0.5, 0], [0.5, -0.5, 0], [0.5, 0.5, 0], [-0.5, 0.5, 0]], uvq = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (const c of copas) {
+      const vol = 4.19 * c[3] * c[4] * c[5], n = Math.max(2, Math.round(vol * 30 * dens)), rm = (c[3] + c[4] + c[5]) / 3, tam = Math.min(1.0, Math.max(0.45, rm * 0.55)) * tamK; base.set(c[6].slice(0, 7));
+      for (let k = 0; k < n; k++) {
+        const u = rnd(), w0 = rnd(), w = Math.cbrt(rnd()) * 0.92 + 0.08, th = u * Math.PI * 2, ph = Math.acos(2 * w0 - 1);
+        const px = c[0] + c[3] * w * Math.sin(ph) * Math.cos(th), py = c[1] + c[4] * w * Math.sin(ph) * Math.sin(th), pz = c[2] + c[5] * w * Math.cos(ph);
+        e.set(rnd() * 0.8 - 0.4 + (rnd() < 0.5 ? 0 : Math.PI / 2), rnd() * 0.6 - 0.3, rnd() * Math.PI * 2); q.setFromEuler(e); const t = tam * (0.75 + rnd() * 0.5);
+        cc.copy(base).multiplyScalar(0.62).offsetHSL((rnd() - 0.5) * 0.03, (rnd() - 0.5) * 0.1, (rnd() - 0.5) * 0.12);
+        for (let pl = 0; pl < 2; pl++) {
+          nrm.set(pl ? 1 : 0, 0, pl ? 0 : 1).applyQuaternion(q);
+          for (let j = 0; j < 4; j++) { v.set(pl ? 0 : quad[j][0], quad[j][1], pl ? quad[j][0] : 0).multiplyScalar(t).applyQuaternion(q); P.push(px + v.x, py + v.y, pz + v.z); N.push(nrm.x, nrm.y, nrm.z); U.push(uvq[j][0], uvq[j][1]); C.push(cc.r, cc.g, cc.b); }
+          I.push(nv, nv + 1, nv + 2, nv, nv + 2, nv + 3); nv += 4;
+        }
+      }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g;
+  }
+  /* reparte instancias y enciende o apaga el detalle según la distancia al ojo. modo: "rt" (tiempo real) o "foto" */
+  lod(ex, ey, ez, modo) {
+    const R = modo === "foto" ? this.FOTO : this.RT, q = modo === "foto" ? 1 : this.calidad, alto = Math.max(0, ez - 12);
+    const rCasa = Math.max(0, R.casa * q - alto * 0.6), rDet = Math.max(0, R.det * q - alto * 0.8), rRam = R.ramas * q, rA = Math.max(0, R.hojasA * q - alto), rB = Math.max(0, R.hojasB * q - alto * 0.5);
+    this._lodPos = [ex, ey, ez, modo];
+    for (const m of this.detalles) m.visible = Math.hypot(m.userData.cx - ex, m.userData.cy - ey) < rDet + CEL_DET * 0.75;
+    const rMata = modo === "foto" ? 0 : Math.max(0, R.mata * q - alto);
+    for (const m of this.verdes) { const d = Math.hypot(m.userData.cx - ex, m.userData.cy - ey); m.visible = modo !== "foto" && d > rMata + CEL_DET * 0.72; }
+    this.matasRT(ex, ey, rMata);
+    const blanco = new THREE.Color(1, 1, 1), c = new THREE.Color();
+    for (const nombre in this.T) {
+      const T = this.T[nombre]; let n0 = 0, n1 = 0; const cerca = [], lejos = [];
+      T.idx.forEach((i, j) => { const it = this.inst[i]; (Math.hypot(it[1] - ex, it[2] - ey) < rCasa ? cerca : lejos).push(j); });
+      for (const [lista, meshes] of [[cerca, T.lod0], [lejos, T.lod1]]) for (const im of meshes) {
+        lista.forEach((j, k) => { im.setMatrixAt(k, T.mat[j]); if (im.userData.variar) im.setColorAt(k, c.setScalar(1 - (1 - T.brillo[j]) * (this.nocheMez || 0))); });
+        im.count = lista.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.visible = lista.length > 0;
+      }
+    }
+    for (const A of (this.A || [])) {
+      const g = { ramas: [], hA: [], hB: [], lejos: [], lejos2: [], sp: [] }, rS = (this._ext || 110) * 1.5, rL = modo === "foto" ? R.lejos : R.lejos * q + alto * 0.5;
+      A.idx.forEach((i, j) => { const a = this.arb[i], d = Math.hypot(a[1] - ex, a[2] - ey); if (d < rRam) g.ramas.push(j);
+        if (modo === "foto") { if (d >= R.hojas) (d < rL ? g.lejos : g.lejos2).push(j); return; }
+        if (d < rA) g.hA.push(j); else if (d < rB) { g.hB.push(j); if (d < rS) g.sp.push(j); } else if (d < rL) g.lejos.push(j); else g.lejos2.push(j); });
+      A.lejos.castShadow = modo === "foto" || ez > 45;
+      for (const k of ["ramas", "hA", "hB", "lejos", "lejos2", "sp"]) {
+        const im = A[k]; g[k].forEach((j, n) => { im.setMatrixAt(n, A.mats[j]); if (k !== "ramas" && k !== "sp") im.setColorAt(n, k === "lejos" || k === "lejos2" ? c.copy(A.tono[j]).multiplyScalar(0.34) : A.tono[j]); });
+        im.count = g[k].length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.visible = g[k].length > 0;
+      }
+    }
   }
   ramas(lista) {
     // ramas inclinadas del generador de nogales: cilindros orientados, agrupados por color (corteza / encalado)
@@ -357,12 +584,13 @@ export class Foto3D {
       const seg = r0 > 0.12 ? 8 : (r0 > 0.06 ? 6 : 4);
       const g = new THREE.CylinderGeometry(r1, r0, L, seg, 1, true); q.setFromUnitVectors(up, dir); g.applyQuaternion(q); mid.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); g.translate(mid.x, mid.y, mid.z);
       const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.max(0.3, r0 * 6), uv.getY(i) * L);
-      (por[col] = por[col] || []).push(g);
+      const cal = col === "#e9e7e0", t = tinte("corteza", col), tc = cal ? [3.3, 3.25, 3.1] : [t[0] / 255, t[1] / 255, t[2] / 255];
+      const ca = new Float32Array(uv.count * 3); for (let i = 0; i < uv.count; i++) ca.set(tc, i * 3); g.setAttribute("color", new THREE.BufferAttribute(ca, 3));
+      (por.todo = por.todo || []).push(g);
     }
     for (const col in por) {
       const geo = BGU.mergeGeometries(por[col], false); por[col].forEach(g => g.dispose());
-      const esCal = col === "#e9e7e0"; const m = esCal ? new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.95, map: TEX.aplanado[0] }) : this.material("corteza", col, 1);
-      const mesh = new THREE.Mesh(geo, m); mesh.castShadow = true; mesh.receiveShadow = true; this.scene.add(mesh);
+      const mesh = new THREE.Mesh(geo, this.material("corteza")); mesh.castShadow = true; mesh.receiveShadow = true; this.scene.add(mesh);
     }
     this.nRamas = lista.length;
   }
@@ -370,9 +598,14 @@ export class Foto3D {
     // tarjetas de hojas instanciadas dentro de cada cluster; la densidad depende de la distancia al ojo (se rehace en cada render)
     if (this.hojasMesh) { this.scene.remove(this.hojasMesh); this.hojasMesh.geometry.dispose(); this.hojasMesh = null; }
     if (this.nuecesMesh) { this.scene.remove(this.nuecesMesh); this.nuecesMesh.geometry.dispose(); this.nuecesMesh = null; }
-    const cl = this.clusters || []; if (!cl.length) return;
     const sa = Math.sin(cam.az), ca = Math.cos(cam.az), ce = Math.cos(cam.el), se = Math.sin(cam.el);
     const ex = cam.cx - sa * ce * cam.dist, ey = cam.cy - ca * ce * cam.dist, ez = cam.cz + se * cam.dist;
+    const cl = (this.clusters || []).slice(), rH = this.FOTO.hojas;
+    for (const A of (this.A || [])) for (const i of A.idx) {
+      const a = this.arb[i]; if (Math.hypot(a[1] - ex, a[2] - ey) >= rH) continue; const c = Math.cos(a[3] || 0), s = Math.sin(a[3] || 0), k = a[4] || 1;
+      for (const cp of A.copas) cl.push([a[1] + (cp[0] * c - cp[1] * s) * k, a[2] + (cp[0] * s + cp[1] * c) * k, (a[5] || 0) + cp[2] * k, cp[3] * k, cp[4] * k, cp[5] * k, cp[6].slice(0, 7), true]);
+    }
+    if (!cl.length) return;
     const dens = d => d < 50 ? 1 : d < 120 ? 0.6 : d < 300 ? 0.3 : d < 800 ? 0.12 : 0.05;
     const plano = new THREE.PlaneGeometry(1, 1), p2 = plano.clone().rotateY(Math.PI / 2), geo = BGU.mergeGeometries([plano, p2], false);
     const info = []; let total = 0;
@@ -382,8 +615,8 @@ export class Foto3D {
     }
     const tope = 1100000, f = total > tope ? tope / total : 1;
     const cuenta = info.reduce((s_, i) => s_ + Math.max(3, Math.round(i[1] * f)), 0);
-    const mat = new THREE.MeshStandardMaterial({ map: TEX.hoja, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8, metalness: 0, color: 0xffffff, emissive: 0x2a4a14, emissiveIntensity: 0.18 });
-    const im = new THREE.InstancedMesh(geo, mat, cuenta); im.castShadow = true; im.receiveShadow = true;
+    const mat = new THREE.MeshStandardMaterial({ map: TEX.hoja, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8, metalness: 0, color: 0xffffff, emissive: 0x2a4a14, emissiveIntensity: 0.18 }); mat.userData.hoja = true;
+    const im = new THREE.InstancedMesh(geo, mat, cuenta); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
     im.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: TEX.hoja, alphaTest: 0.5, side: THREE.DoubleSide });
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sv = new THREE.Vector3(), pos = new THREE.Vector3(), col = new THREE.Color();
     let i = 0; const nuez = [];
@@ -404,7 +637,7 @@ export class Foto3D {
     if (this.lejosMesh) { this.scene.remove(this.lejosMesh); this.lejosMesh = null; }
     const lejos = info.filter(k => k[2] > 250 && k[0][7]);
     if (lejos.length) {
-      const gL = new THREE.IcosahedronGeometry(1, 1), mL = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
+      const gL = new THREE.IcosahedronGeometry(1, 0), mL = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
       const lm = new THREE.InstancedMesh(gL, mL, lejos.length); lm.castShadow = true; lm.receiveShadow = true;
       lejos.forEach(([c], idx) => { pos.set(c[0], c[1], c[2]); e.set(rnd() * 3, rnd() * 3, rnd() * 3); q.setFromEuler(e); sv.set(c[3] * 0.9, c[4] * 0.9, c[5] * 0.9); M.compose(pos, q, sv); lm.setMatrixAt(idx, M); col.set(c[6]).multiplyScalar(0.85).offsetHSL((rnd() - 0.5) * 0.03, 0, (rnd() - 0.5) * 0.1); lm.setColorAt(idx, col); });
       lm.instanceMatrix.needsUpdate = true; if (lm.instanceColor) lm.instanceColor.needsUpdate = true; this.scene.add(lm); this.lejosMesh = lm;
@@ -457,10 +690,11 @@ export class Foto3D {
     const z = (this.esc.suelo_z === undefined ? -0.32 : this.esc.suelo_z) - 0.75;
     const g = new THREE.PlaneGeometry(30000, 30000, 1, 1); g.translate(0, 0, z);
     const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 30000, uv.getY(i) * 30000);
-    const m = new THREE.Mesh(g, this.material("tierra", "#c4b48f", 1)); m.receiveShadow = true; this.scene.add(m);
+    const tc = tinte("tierra", "#c4b48f"), ca = new Float32Array(uv.count * 3); for (let i = 0; i < uv.count; i++) ca.set([tc[0] / 255, tc[1] / 255, tc[2] / 255], i * 3); g.setAttribute("color", new THREE.BufferAttribute(ca, 3));
+    const m = new THREE.Mesh(g, this.material("tierra")); m.receiveShadow = true; this.scene.add(m);
   }
   /* cielo, sol y luces según la hora */
-  iluminar(hora, cam, dia, aj) {
+  iluminar(hora, cam, dia, aj, modo) {
     aj = aj || this.ajustes || {}; const hN = horaPreset(hora, dia || this.dia || 285);
     const H = luzSolar(hN, dia || this.dia || 285, aj), scene = this.scene; this.horaNum = hN;
     if (this.luzGrupo) scene.remove(this.luzGrupo);
@@ -486,21 +720,35 @@ export class Foto3D {
     // sol
     const sol = new THREE.DirectionalLight(H.colSol, H.int); const foco = new THREE.Vector3(cam.cx, cam.cy, cam.cz);
     sol.position.copy(foco).addScaledVector(S, 800); sol.target.position.copy(foco); L.add(sol); L.add(sol.target);
-    sol.castShadow = true; const ext = Math.min(700, Math.max(30, cam.dist * 1.6));
+    sol.castShadow = true; const ext = modo === "rt" || cam.fov ? Math.min(700, Math.max(this.RT.sombra, (cam.cz || 0) * 1.6 + 60)) : Math.min(700, Math.max(30, cam.dist * 1.6)); this.sol = sol; this._ext = ext;
     sol.shadow.mapSize.set(this.opciones.sombras, this.opciones.sombras); sol.shadow.camera.left = -ext; sol.shadow.camera.right = ext; sol.shadow.camera.top = ext; sol.shadow.camera.bottom = -ext;
     sol.shadow.camera.near = 1; sol.shadow.camera.far = 2000; sol.shadow.bias = -0.0003; sol.shadow.normalBias = 0.02 + ext / 4000; sol.shadow.radius = 4;
     const hemi = new THREE.HemisphereLight(H.hemi[0], H.hemi[1], H.hemi[2]); hemi.position.set(0, 0, 1); L.add(hemi);
-    // luces de la escena (noche y atardecer): las más cercanas a la cámara
-    const luces = this.luces.length ? this.luces : this.lamparas.map(l => [l[0], l[1], l[2], 1.3, "#ffd9a0"]);
-    for (const m of scene.children) if (m.isMesh && m.material.transparent && m.material.isMeshPhysicalMaterial) { m.material.emissive = new THREE.Color(0xffd9a0); m.material.emissiveIntensity = (H.noche && !this.luces.length ? 0.35 : 0) * H.luces; }
-    if (H.luces > 0.05) {
-      const cerca = luces.map(l => [Math.hypot(l[0] - cam.cx, l[1] - cam.cy), l]).sort((a, b) => a[0] - b[0]).slice(0, 48);
-      for (const [, l] of cerca) { const pl = new THREE.PointLight(l[4] || 0xffd9a0, H.pl * l[3] * H.luces, l[3] * 12, 2); pl.position.set(l[0], l[1], l[2]); L.add(pl); }
-    }
-    for (const m of scene.children) if (m.isMesh && m.material.emissive && m.material.emissiveIntensity !== undefined && m.material.userData.luz) m.material.emissiveIntensity = H.emis * H.luces;
-    scene.fog = new THREE.FogExp2(H.nieblaCol, H.bruma * Math.min(1, 60 / Math.max(1, cam.dist)) * (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6));
+    // luces de la escena (noche y atardecer): una alberca fija de focos que se acomoda en los puntos de luz más cercanos a la cámara
+    this._modoLuz = modo || "foto"; this.pool = []; const nL = H.luces > 0.05 ? (modo === "rt" ? this.RT.luces : this.FOTO.luces) : 0;
+    for (let i = 0; i < nL; i++) { const pl = new THREE.PointLight(0xffd9a0, 0, 20, 2); L.add(pl); this.pool.push(pl); }
+    this._pl = H.pl; this._luces = H.luces; this.acomodaLuces(cam.cx, cam.cy);
+    for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior) m.emissiveIntensity = 0.95 * u.interior * H.luces; else if (u.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (u.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (u.luz) m.emissiveIntensity = H.emis * H.luces; }
+    this.nocheMez = H.luces; this._lodPos = null;
+    const distRef = modo === "rt" || cam.fov ? Math.max(60, (cam.cz || 0) * 1.5) : Math.max(1, cam.dist);
+    scene.fog = new THREE.FogExp2(H.nieblaCol, H.bruma * Math.min(1, 60 / distRef) * (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6)); this._brumaK = (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6);
     this.renderer.toneMappingExposure = H.expo; this.H = H;
   }
+  acomodaLuces(cx, cy) {
+    if (!this.pool || !this.pool.length) return; const H = this.H || { pl: 2.4, luces: 1 };
+    const calle = (this.esc.luces || []).length ? [] : this.lamparas.map(l => [l[0], l[1], l[2], 5.5, "#ffd9a0"]);
+    const masCerca = (L, n) => L.map(l => [(l[0] - cx) * (l[0] - cx) + (l[1] - cy) * (l[1] - cy), l]).sort((a, b) => a[0] - b[0]).slice(0, n);
+    const nCalle = Math.min(calle.length, Math.ceil(this.pool.length / 2)), cerca = masCerca(calle, nCalle).concat(masCerca(this.luces, this.pool.length - nCalle));
+    this.pool.forEach((pl, i) => { const c = cerca[i]; if (!c) { pl.intensity = 0; return; } const l = c[1]; pl.color.set(l[4] || 0xffd9a0); pl.intensity = (this._pl || 2.4) * l[3] * (this._luces || 1); pl.distance = l[3] * 12; pl.position.set(l[0], l[1], l[2]); });
+    this._lucesPos = [cx, cy];
+  }
+  estadistica() {
+    const out = {}; this.scene.traverse(m => { if (!m.isMesh || !m.visible) return; let v = true, o = m; while (o) { if (!o.visible) v = false; o = o.parent; } if (!v) return;
+      const g = m.geometry, t = (g.index ? g.index.count : g.attributes.position.count) / 3 * (m.isInstancedMesh ? m.count : 1), k = (m.isInstancedMesh ? "inst·" : "") + ((m.material.userData && (m.material.userData.clase || (m.material.userData.hoja ? "hoja" : ""))) || m.material.type);
+      out[k] = out[k] || [0, 0]; out[k][0] += Math.round(t); out[k][1]++; });
+    return out;
+  }
+  ojo(cam) { const sa = Math.sin(cam.az), ca = Math.cos(cam.az), ce = Math.cos(cam.el), se = Math.sin(cam.el); return [cam.cx - sa * ce * cam.dist, cam.cy - ca * ce * cam.dist, cam.cz + se * cam.dist]; }
   /* cámara con los mismos parámetros que render3d.js (az, el, zoom, dist, cx, cy, cz) */
   camara(c, w, h) {
     const sa = Math.sin(c.az), ca = Math.cos(c.az), se = Math.sin(c.el), ce = Math.cos(c.el), f = new THREE.Vector3(sa * ce, ca * ce, -se);
@@ -508,16 +756,16 @@ export class Foto3D {
     const F = Math.min(w, h) / 32 * Math.pow(1.15, c.zoom) * c.dist, fov = c.fov || 2 * Math.atan(h / (2 * F)) * 180 / Math.PI;   // c.fov: campo vertical en grados (modo caminar)
     const cam = new THREE.PerspectiveCamera(fov, w / h, Math.max(0.2, c.dist / 400), 30000); cam.up.set(0, 0, 1); cam.position.copy(ojo); cam.lookAt(centro); cam.updateMatrixWorld(); return cam;
   }
-  briznas(cam) {
+  briznas(cam, radio, maximo) {
     // manojos de pasto instanciados en un radio alrededor del ojo, sólo sobre superficies de pasto (más densos cerca)
     if (this.pastoMesh) { this.scene.remove(this.pastoMesh); this.pastoMesh.geometry.dispose(); this.pastoMesh = null; }
     if (!this.opciones.pasto || !this.pastos.length) return;
     const sa = Math.sin(cam.az), ca = Math.cos(cam.az), ce = Math.cos(cam.el), se = Math.sin(cam.el);
     const ex = cam.cx - sa * ce * cam.dist, ey = cam.cy - ca * ce * cam.dist, ez = cam.cz + se * cam.dist;
-    const R = Math.min(90, Math.max(25, cam.dist * 1.2)); if (ez > 60) return;
+    const R = radio || Math.min(90, Math.max(25, cam.dist * 1.2)); if (ez > 60) return;
     const plano = new THREE.PlaneGeometry(1, 1), p2 = plano.clone().rotateY(Math.PI / 2), p3 = plano.clone().rotateY(-Math.PI / 4), geo = BGU.mergeGeometries([plano, p2, p3], false); geo.translate(0, 0, 0.5);
-    const mat = new THREE.MeshStandardMaterial({ map: TEX.brizna, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9, color: 0xffffff });
-    const tope = 320000, pts = [];
+    const mat = this._matBrizna || (this._matBrizna = new THREE.MeshStandardMaterial({ map: TEX.brizna, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9, color: 0xffffff })); mat.userData.hoja = true;
+    const tope = maximo || 320000, pts = [];
     for (const [poly, z] of this.pastos) {
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of poly) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
       if (x1 < ex - R || x0 > ex + R || y1 < ey - R || y0 > ey + R) continue;
@@ -540,14 +788,15 @@ export class Foto3D {
       pos.set(pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2] - 0.02); e.set(Math.PI / 2 + (rnd() - 0.5) * 0.3, 0, rnd() * 6.28); q.setFromEuler(e);
       const t = 0.22 + rnd() * 0.18; sc.set(t * 1.3, t, t * 1.3); M.compose(pos, q, sc); im.setMatrixAt(i, M); col.setHSL(0.24 + rnd() * 0.04, 0.45 + rnd() * 0.2, 0.3 + rnd() * 0.15); im.setColorAt(i, col);
     }
-    im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; this.scene.add(im); this.pastoMesh = im; this.nBriznas = cnt;
+    im.frustumCulled = false; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; this.scene.add(im); this.pastoMesh = im; this.nBriznas = cnt;
   }
   /* render a un tamaño dado; devuelve el canvas listo */
   render(o) {
     const w = o.w || 1920, h = o.h || 1080, cam = Object.assign({}, this.esc.cam, o.cam || {}), hora = o.hora !== undefined ? o.hora : (this.esc.hora || "dia");
     if (o.ajustes) this.ajustes = o.ajustes; if (o.dia) this.dia = o.dia;
-    this.briznas(cam); this.follaje(cam);
-    this.iluminar(hora, cam, o.dia, o.ajustes); const camera = this.camara(cam, w, h);
+    const [ex, ey, ez] = this.ojo(cam);
+    this.iluminar(hora, cam, o.dia, o.ajustes, "foto"); this.lod(ex, ey, ez, "foto");
+    this.briznas(cam); this.follaje(cam); const camera = this.camara(cam, w, h);
     this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false);
     const comp = new EffectComposer(this.renderer); comp.setSize(w, h);
     comp.addPass(new RenderPass(this.scene, camera));
@@ -565,16 +814,36 @@ export class Foto3D {
     return this.cv;
   }
   imagen(o) { this.render(o); return this.cv.toDataURL(o.tipo || "image/jpeg", o.calidad || 0.92); }
-  /* cuadro en tiempo real para el modo caminar: sin posproceso; `ligero` baja la resolución mientras hay movimiento */
+  /* cuadro en tiempo real (recorrido): sin posproceso; el detalle, las luces y el pasto siguen a la cámara. `ligero` espacia la sombra mientras hay movimiento */
   rapido(cam, w, h, ligero) {
-    if (!this.H) this.iluminar(this.horaNum !== undefined ? this.horaNum : (this.esc.hora || "dia"), cam);
-    const camera = this.camara(cam, w, h); this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false);
-    this.renderer.shadowMap.autoUpdate = !ligero || (this._sombraCada = ((this._sombraCada || 0) + 1) % 6) === 0;
+    if (!this.H || this._modoLuz !== "rt") this.iluminar(this.horaNum !== undefined ? this.horaNum : (this.esc.hora || "dia"), cam, this.dia, this.ajustes, "rt");
+    const [ex, ey, ez] = this.ojo(cam), L = this._lodPos;
+    if (!L || L[3] !== "rt" || Math.hypot(L[0] - ex, L[1] - ey) > 7 || Math.abs(L[2] - ez) > 4) {
+      this.lod(ex, ey, ez, "rt");
+      for (const k of ["hojasMesh", "nuecesMesh", "lejosMesh"]) if (this[k]) { this.scene.remove(this[k]); this[k].geometry.dispose(); this[k] = null; }
+    }
+    if (this.pool && this.pool.length && (!this._lucesPos || Math.hypot(this._lucesPos[0] - ex, this._lucesPos[1] - ey) > 8)) this.acomodaLuces(ex, ey);
+    const rp = this.RT.pasto * this.calidad;
+    if (this.opciones.pasto && ez < 14 && (!this._pastoPos || Math.hypot(this._pastoPos[0] - ex, this._pastoPos[1] - ey) > rp * 0.45)) { this.briznas(cam, rp, 42000); this._pastoPos = [ex, ey]; }
+    else if (ez >= 14 && this.pastoMesh) { this.scene.remove(this.pastoMesh); this.pastoMesh.geometry.dispose(); this.pastoMesh = null; this._pastoPos = null; }
+    if (this.sol) {                                   // la sombra sigue al ojo
+      const ext = Math.min(700, Math.max(this.RT.sombra * Math.max(0.6, this.calidad), ez * 1.6 + 60)), S = new THREE.Vector3(...this.H.sol).normalize(), sa = Math.sin(cam.az), ca = Math.cos(cam.az);
+      const fx = ex + sa * ext * 0.45, fy = ey + ca * ext * 0.45, c = this.sol.shadow.camera, paso = ext * 2 / this.sol.shadow.mapSize.x * 8;
+      const gx = Math.round(fx / paso) * paso, gy = Math.round(fy / paso) * paso;
+      if (c.right !== ext) { c.left = -ext; c.right = ext; c.top = ext; c.bottom = -ext; c.updateProjectionMatrix(); this.sol.shadow.normalBias = 0.02 + ext / 4000; }
+      this.sol.target.position.set(gx, gy, 0); this.sol.position.set(gx, gy, 0).addScaledVector(S, 800); this.sol.target.updateMatrixWorld();
+    }
+    this.tiempo.value = performance.now() / 1000;
+    if (this.scene.fog) this.scene.fog.density = this.H.bruma * Math.min(1, 60 / Math.max(60, ez * 1.5)) * (this._brumaK || 0.6);
+    const camera = this.camara(cam, w, h); this.renderer.setPixelRatio(1); if (this.cv.width !== w || this.cv.height !== h) this.renderer.setSize(w, h, false);
+    this.renderer.shadowMap.autoUpdate = !ligero || (this._sombraCada = ((this._sombraCada || 0) + 1) % 3) === 0;
     this.renderer.render(this.scene, camera); this.renderer.shadowMap.autoUpdate = true;
+    return this.renderer.info.render;
   }
   /* mapas de control para ControlNet: "depth" (cerca = blanco), "normal" (espacio de cámara) y "lineart" (bordes por profundidad y normales, negro sobre blanco) */
   pase(o, tipo) {
     const w = o.w || 1920, h = o.h || 1080, cam = Object.assign({}, this.esc.cam, o.cam || {}), camera = this.camara(cam, w, h), scene = this.scene;
+    { const [ex, ey, ez] = this.ojo(cam); if (!this._lodPos || this._lodPos[3] !== "foto") this.lod(ex, ey, ez, "foto"); }
     if (!this.hojasMesh) this.follaje(cam);
     const r = this.renderer; r.setPixelRatio(1); r.setSize(w, h, false);
     const guardar = []; scene.traverse(m => { if (m.isMesh) guardar.push([m, m.material, m.visible]); });
@@ -611,7 +880,7 @@ void main() {
   gl_FragColor = vec4(n * 0.5 + 0.5, 1.0);
 }` });
     const mk = tipo === "normal" ? matNormal : matDepth;
-    for (const [m, mat] of guardar) m.material = mk(m.isInstancedMesh ? TEX.hoja : null);
+    for (const [m, mat] of guardar) m.material = mk(mat && mat.userData && mat.userData.hoja ? mat.map : null);
     scene.background = new THREE.Color(tipo === "normal" ? 0x8080ff : 0x000000);
     r.toneMapping = THREE.NoToneMapping; r.render(scene, camera); r.toneMapping = THREE.ACESFilmicToneMapping;
     for (const [m, mat, vis] of guardar) { m.material = mat; m.visible = vis; }

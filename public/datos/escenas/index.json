@@ -1,7 +1,9 @@
 [
  {
   "id": "calle",
-  "prismas": 4008,
+  "prismas": 3084,
+  "casas": 40,
+  "nogales": 22,
   "titulo": "La calle bajo los nogales",
   "porque": "Es lo que nadie más puede ofrecer en Torreón: una calle de casas nuevas ya sombreada por nogales de 10 m. Vende el lugar antes que la casa.",
   "hora": "dia",
@@ -67,7 +69,9 @@
  },
  {
   "id": "casa",
-  "prismas": 2770,
+  "prismas": 1923,
+  "casas": 24,
+  "nogales": 14,
   "titulo": "Modelo Nogal · fachada Horizonte",
   "porque": "La casa que se vende: 4 recámaras con baño, 243 m², y la fachada que la hace distinta de la de al lado. Con la vecina de ladrillo y la de duela se ve que no hay dos iguales.",
   "hora": "tarde",
@@ -133,9 +137,11 @@
  },
  {
   "id": "aerea",
-  "prismas": 21388,
+  "prismas": 21185,
+  "casas": 0,
+  "nogales": 0,
   "titulo": "La Nogalera desde el aire",
-  "porque": "Las 1,105 casas entre 1,943 nogales, el bulevar, el club, los parques y la pista alrededor: el comprador entiende el tamaño y el orden del lugar en una sola imagen.",
+  "porque": "Las casas entre los nogales, el bulevar, el club, los tres parques y la pista alrededor: el comprador entiende el tamaño y el orden del lugar en una sola imagen.",
   "hora": "tarde",
   "centro": [
    -40,
@@ -200,6 +206,8 @@
  {
   "id": "acceso",
   "prismas": 653,
+  "casas": 0,
+  "nogales": 13,
   "titulo": "El acceso al atardecer",
   "porque": "La primera impresión: el pórtico, el nombre iluminado, la reja con los nogales atrás y la caseta encendida. Dice «seguro» y «cuidado» sin decirlo.",
   "hora": "atardecer",
@@ -265,7 +273,9 @@
  },
  {
   "id": "bulevar",
-  "prismas": 4331,
+  "prismas": 3258,
+  "casas": 40,
+  "nogales": 20,
   "titulo": "Bulevar Nogal",
   "porque": "La calle principal con camellón que es jardín de lluvia y sendero: el paseo del fraccionamiento, donde se camina, se corre y se saluda. Da la escala de un lugar con vida de barrio.",
   "hora": "dia",
@@ -322,7 +332,9 @@
  },
  {
   "id": "parque",
-  "prismas": 3510,
+  "prismas": 2771,
+  "casas": 28,
+  "nogales": 59,
   "titulo": "Parque Garza, bajo la huerta",
   "porque": "Un parque que ya tiene árboles grandes el día que se inaugura: pérgola, juegos, bancas, un sendero circular y la pista cruzándolo, con las casas enfrente. Vende familia: niños, sombra y seguridad a la vista.",
   "hora": "dia",
@@ -397,7 +409,9 @@
  },
  {
   "id": "pista",
-  "prismas": 816,
+  "prismas": 863,
+  "casas": 22,
+  "nogales": 23,
   "titulo": "La pista, 3.3 km bajo los nogales",
   "porque": "Correr o caminar a la sombra, sin salir del fraccionamiento, con la barda y la ronda al lado. Vende el estilo de vida y la seguridad en una sola toma.",
   "hora": "tarde",
@@ -455,6 +469,8 @@
  {
   "id": "club",
   "prismas": 315,
+  "casas": 0,
+  "nogales": 11,
   "titulo": "El club: salón, gimnasio y canchas",
   "porque": "Salón con oficinas arriba, gimnasio de dos niveles, tenis y pádel entre nogales. Vende lo que la cuota paga y lo que una casa sola no tiene.",
   "hora": "tarde",
@@ -512,6 +528,8 @@
  {
   "id": "interior",
   "prismas": 620,
+  "casas": 0,
+  "nogales": 5,
   "titulo": "Sala, comedor y cocina abiertos al portal",
   "porque": "Desde adentro se ve el portal y los nogales del fondo: es la foto que hace que el comprador se imagine viviendo ahí. Medidas reales, muebles reales.",
   "hora": "tarde",
@@ -578,6 +596,8 @@
  {
   "id": "portal",
   "prismas": 640,
+  "casas": 0,
+  "nogales": 6,
   "titulo": "El portal y el jardín al atardecer",
   "porque": "La vida de atrás: el portal techado con el asador, el jardín y los nogales iluminados. Es la imagen de fin de semana que cierra la venta.",
   "hora": "atardecer",
@@ -643,7 +663,9 @@
  },
  {
   "id": "noche",
-  "prismas": 4043,
+  "prismas": 3292,
+  "casas": 40,
+  "nogales": 22,
   "titulo": "La calle de noche",
   "porque": "Los nogales iluminados desde abajo, los arbotantes y las ventanas encendidas: la seguridad y el cuidado se ven. Nadie en Torreón vende una calle así de noche.",
   "hora": "noche",
@@ -700,7 +722,9 @@
  },
  {
   "id": "fachadas",
-  "prismas": 3330,
+  "prismas": 2608,
+  "casas": 36,
+  "nogales": 20,
   "titulo": "Las nueve fachadas",
   "porque": "Una cuadra con las nueve fachadas seguidas, de frente y en escorzo, de cerca y de lejos: la imagen de concurso de cada una.",
   "hora": "tarde",
@@ -919,7 +943,9 @@
  },
  {
   "id": "completo",
-  "prismas": 256340,
+  "prismas": 204670,
+  "casas": 2080,
+  "nogales": 6690,
   "titulo": "El fraccionamiento completo",
   "porque": "Todo el modelo con la geometría real: cada casa con su fachada, los nogales en su sitio, luminarias, parques, club, acceso y barda. Escena pesada: para el render fotorrealista.",
   "hora": "tarde",

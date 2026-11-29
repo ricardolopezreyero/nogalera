@@ -22,10 +22,24 @@
   function cargar(id, vista, hora) {
     esc = indice.filter(function (e) { return e.id === id; })[0] || indice[0];
     estado.textContent = "Cargando " + esc.titulo + "…";
-    fetch("/datos/escenas/" + esc.id + ".json").then(function (x) { return x.json(); }).then(function (d) {
-      if (!d.partes) return d;                                                  // escenas grandes: vienen en partes
-      return Promise.all(d.partes.map(function (f) { return fetch("/datos/escenas/" + f).then(function (r) { return r.json(); }); })).then(function (ps) {
-        ps.forEach(function (q) { for (var k in q) d[k] = (d[k] || []).concat(q[k]); }); return d; });
+    var J = function (f) { return fetch("/datos/escenas/" + f).then(function (x) { return x.json(); }); };
+    J(esc.id + ".json").then(function (d) {
+      // escenas grandes: los prismas vienen en partes; las casas vienen como instancias de casas.json y aquí se convierten en prismas de maqueta
+      var partes = (d.partes || []).concat(d.partes_det || []).filter(function (f) { return !/\.p[rc]\d+\.json$/.test(f); });
+      return Promise.all([Promise.all(partes.map(J)), (d.inst && d.inst.length) ? J("casas.json") : null]).then(function (res) {
+        res[0].forEach(function (q) { if (q.prismas) d.prismas = d.prismas.concat(q.prismas); });
+        var T = res[1]; if (!T) return d;
+        var lod = d.inst.length > 40 ? "lod1" : "lod0", noche = (hora || d.hora) === "noche";
+        d.inst.forEach(function (it) {
+          var t = T[it[0]]; if (!t) return; var c = Math.cos(it[3]), s = Math.sin(it[3]);
+          t[lod].forEach(function (p) {
+            if (p[4] === "int" || p[4] === "muebles") return; var col = p[3], mat = p[5];
+            if (mat === "vidrio" || mat === "vidrio_lejos") { if (noche) { col = "#ffd58e"; mat = "luz"; } else col = "#6f93aad8"; }
+            d.prismas.push([p[0].map(function (q) { return [it[1] + q[0] * c - q[1] * s, it[2] + q[0] * s + q[1] * c]; }), p[1], p[2], col, p[4], mat === "luz" ? "luz" : ""]);
+          });
+        });
+        return d;
+      });
     }).then(function (d) {
       d.id = esc.id; d.contornos = d.contornos === undefined ? 0.6 : d.contornos;
       if (hora) d.hora = hora;

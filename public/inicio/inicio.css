@@ -179,3 +179,8 @@ details.planos { margin-top: 1.5rem; } details.planos summary { cursor: pointer;
 .cab .nav .boton { white-space: nowrap; }
 [hidden] { display: none !important; }
 .fijo.oculto { display: none; }
+
+/* recorrido 3D */
+.recorrido .acciones { margin: 1.25rem 0 1rem; }
+.vistazo { display: block; text-decoration: none; position: relative; }
+.vistazo::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--oro); color: var(--noche); display: grid; place-items: center; font-size: 1.5rem; padding-left: 0.25rem; box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5); }

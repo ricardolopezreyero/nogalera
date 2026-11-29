@@ -29,8 +29,8 @@ PROMPTS = {
             "puerta de madera, jardinera con plantas del desierto, cochera con un auto blanco, jardín con pasto y arbustos, un nogal grande en cada lado del lote. "
             "A los lados, vecinas con fachada de lamas de madera y de ladrillo rojo. Dos personas platicando en la banqueta.",
     "aerea": ESTILO + " Vista aérea oblicua desde dron, a 250 m de altura, en la tarde, de un fraccionamiento completo de 60 hectáreas dentro de una huerta de nogales: "
-             "1,105 casas de dos niveles con azoteas planas color arena y algunas de ladrillo, calles paralelas de concreto, un bulevar central con camellón verde, "
-             "dos parques arbolados, un club con salón, gimnasio, cancha de tenis y dos de pádel, una pista perimetral junto a la barda, un acceso con pórtico, "
+             "más de mil casas de dos niveles con azoteas planas color arena y algunas de ladrillo, calles paralelas de concreto, un bulevar central con camellón verde, "
+             "tres parques arbolados, un club con salón, gimnasio, cancha de tenis y dos de pádel, una pista perimetral junto a la barda, un acceso con pórtico, "
              "y alrededor, más huertas de nogales y la calzada; al fondo el horizonte del desierto de Coahuila. Cuadrícula perfecta de árboles entre las casas.",
     "acceso": ESTILO + " Vista desde la calzada, al atardecer con el cielo naranja y azul, del acceso principal: un pórtico de concreto oscuro de 29 m con el nombre "
               "LA NOGALERA en letras de acero retroiluminadas, muro de identidad de 3 m color arena con pilastras, reja de acero negro con barrotes verticales a los lados "

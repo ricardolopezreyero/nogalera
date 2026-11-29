@@ -13,7 +13,7 @@ const W = 1920, H = 1080, SS = 2;
   if (iL >= 0) { lista = JSON.parse(fs.readFileSync(path.resolve(pedidos[iL + 1]), "utf8")); salida = path.join(RAIZ, "public", "inicio", "img"); pedidos = pedidos.slice(iL + 2); fs.mkdirSync(salida, { recursive: true }); }
   const trabajos = lista ? lista.filter(t => !pedidos.length || pedidos.includes(t[0])).map(([nombre, id, hora, vista]) => ({ nombre, url: `/renders/?escena=${id}&hora=${hora}&vista=${vista}#crear` }))
                          : indice.filter(e => !pedidos.length || pedidos.includes(e.id)).map(e => ({ nombre: e.id, url: `/renders/?escena=${e.id}#crear` }));
-  const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome" });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (() => { const fs2 = require("fs"), base = "/opt/pw-browsers"; for (const d of fs2.readdirSync(base).filter(x => /^chromium-\d+$/.test(x)).sort().reverse()) for (const s of ["chrome-linux64", "chrome-linux"]) { const f = `${base}/${d}/${s}/chrome`; if (fs2.existsSync(f)) return f; } return undefined; })() });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   p.on("pageerror", e => console.log("error:", String(e)));
   for (const t of trabajos) {

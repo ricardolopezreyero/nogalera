@@ -124,7 +124,7 @@
 </div>
 
 <script type="module">
-import Foto3D, { sol, horaPreset } from "/render/foto3d.js";
+import Foto3D, { sol, horaPreset, leerEscena } from "/render/foto3d.js";
 const $ = id => document.getElementById(id), cv = $("foto-canvas"), estado = $("f-estado"), ocupado = $("f-ocupado");
 let F = null, indice = [], escena = null, ultimo = null, cam = null, pendiente = 0, interactuando = false;
 const API = window.FOTO = { listo: null, motor: () => F };
@@ -149,8 +149,7 @@ function pintaCam() {
 function pintaAjustes() { $("v-nubes").textContent = Math.round($("a-nubes").value * 100) + " %"; $("v-viento").textContent = $("a-viento").value; $("v-bruma").textContent = "×" + (+$("a-bruma").value).toFixed(2); $("v-sol").textContent = "×" + (+$("a-sol").value).toFixed(2); $("v-expo").textContent = "×" + (+$("a-expo").value).toFixed(2); }
 async function cargarEscena(id, vista) {
   escena = indice.find(e => e.id === id) || indice[0]; estado.textContent = "Cargando " + escena.titulo + "…"; ocupado.hidden = false;
-  const d = await (await fetch("/datos/escenas/" + escena.id + ".json")).json(); d.id = escena.id;
-  if (d.partes) { const ps = await Promise.all(d.partes.map(f => fetch("/datos/escenas/" + f).then(r => r.json()))); for (const q of ps) for (const k in q) d[k] = (d[k] || []).concat(q[k]); }   // escenas grandes: vienen en partes
+  const d = await leerEscena(escena.id);
   F = new Foto3D(cv); F.opciones.autos = $("k-autos").checked; F.opciones.gente = $("k-gente").checked; F.opciones.pasto = $("k-pasto").checked; F.opciones.nueces = $("k-nueces").checked; F.opciones.sombras = +$("a-sombras").value;
   await F.cargar(d);
   const vs = Object.keys(d.vistas || {}); $("f-vista").innerHTML = '<option value="">(principal)</option>' + vs.map(k => `<option value="${k}">${k}</option>`).join("");
@@ -166,7 +165,7 @@ let tPrev = null;
 function previsualizar(completo) {
   if (!F || paseo.activo()) return; clearTimeout(tPrev);
   const w = Math.min(1280, cv.clientWidth || 960), h = Math.round(w * 9 / 16);
-  if (!completo) { F.iluminar(horaNum(), cam, diaNum(), ajustes()); F.rapido(cam, w, h, true); estado.textContent = escena.titulo + " · vista previa"; }
+  if (!completo) { F.iluminar(horaNum(), cam, diaNum(), ajustes(), "rt"); F.rapido(cam, w, h, true); estado.textContent = escena.titulo + " · vista previa"; }
   tPrev = setTimeout(() => { if (paseo.activo()) return; ocupado.hidden = false; ocupado.textContent = "Afinando…"; setTimeout(() => { F.render({ cam, hora: horaNum(), dia: diaNum(), ajustes: ajustes(), w, h }); ocupado.hidden = true; estado.textContent = escena.titulo + " · " + w + " × " + h; }, 20); }, completo ? 10 : 500);
 }
 API.render = async function (o) {
@@ -198,7 +197,7 @@ $("s-h").addEventListener("input", () => { pintaSol(); pintaCam(); previsualizar
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => { $("s-h").value = horaPreset(b.dataset.preset, diaNum()); pintaSol(); pintaCam(); previsualizar(); }));
 let anim = null; $("s-anim").addEventListener("click", () => {
   if (anim) { clearInterval(anim); anim = null; $("s-anim").classList.remove("on"); previsualizar(); return; }
-  $("s-anim").classList.add("on"); anim = setInterval(() => { let h = horaNum() + 0.25; if (h > 24) h = 0; $("s-h").value = h; pintaSol(); if (F) { F.iluminar(h, cam, diaNum(), ajustes()); F.rapido(cam, Math.min(1280, cv.clientWidth || 960), Math.round(Math.min(1280, cv.clientWidth || 960) * 9 / 16), true); } }, 350);
+  $("s-anim").classList.add("on"); anim = setInterval(() => { let h = horaNum() + 0.25; if (h > 24) h = 0; $("s-h").value = h; pintaSol(); if (F) { F.iluminar(h, cam, diaNum(), ajustes(), "rt"); F.rapido(cam, Math.min(1280, cv.clientWidth || 960), Math.round(Math.min(1280, cv.clientWidth || 960) * 9 / 16), true); } }, 350);
 });
 document.querySelectorAll("[data-mover]").forEach(b => b.addEventListener("click", () => {
   if (!cam) return; const m = b.dataset.mover, paso = Math.max(0.5, cam.dist / 20), ca = Math.cos(cam.az), sa = Math.sin(cam.az);

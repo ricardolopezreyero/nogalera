@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Nogalera · Recorrido 3D</title>
+<meta name="description" content="Recorre La Nogalera en 3D: toma aérea, las calles bajo los nogales, las casas con sus nueve fachadas, los parques y el club. Con las flechas del teclado.">
+<meta name="theme-color" content="#0e120f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<style>
+:root { --noche: #0e120f; --crema: #f4efe4; --oro: #c9a65c; --oro2: #e3c986; --vidrio: rgba(14, 18, 15, 0.62); --linea: rgba(244, 239, 228, 0.22); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--noche); color: var(--crema); font-family: "Inter", system-ui, sans-serif; font-size: 0.875rem; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+canvas#cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+canvas#cv.arrastra { cursor: grabbing; }
+.serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; letter-spacing: 0.01em; }
+button, select { font: inherit; color: inherit; }
+.panel { position: fixed; background: var(--vidrio); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--linea); }
+/* marca y lugar */
+#marca { top: max(0.75rem, env(safe-area-inset-top)); left: 0.75rem; padding: 0.55rem 0.9rem; display: flex; align-items: baseline; gap: 0.75rem; }
+#marca a { color: inherit; text-decoration: none; } #marca b { font-size: 1.35rem; }
+#marca span { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro2); }
+/* barra de arriba a la derecha: hora y utilidades */
+#arriba { top: max(0.75rem, env(safe-area-inset-top)); right: 0.75rem; padding: 0.4rem; display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 13rem); }
+.b { background: transparent; border: 1px solid transparent; padding: 0.45rem 0.7rem; cursor: pointer; min-height: 2.4rem; white-space: nowrap; border-radius: 0; }
+.b:hover { border-color: var(--linea); } .b.on { background: var(--oro); color: var(--noche); font-weight: 600; }
+.sep { width: 1px; background: var(--linea); margin: 0.25rem 0.2rem; }
+/* barra de abajo: modos y lugares */
+#abajo { left: 50%; transform: translateX(-50%); bottom: max(0.75rem, env(safe-area-inset-bottom)); padding: 0.4rem; display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 1.5rem); }
+#abajo .t { align-self: center; padding: 0 0.5rem; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro2); }
+/* plano */
+#plano { left: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); padding: 0.35rem; width: min(17rem, 34vw); }
+#plano canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+#plano p { margin: 0.3rem 0.2rem 0.1rem; font-size: 0.6875rem; opacity: 0.8; }
+/* ayuda */
+#ayuda { right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); padding: 0.6rem 0.8rem; max-width: 17rem; line-height: 1.5; font-size: 0.8125rem; }
+#ayuda kbd { display: inline-block; min-width: 1.5rem; text-align: center; border: 1px solid var(--linea); padding: 0 0.3rem; font: inherit; font-size: 0.75rem; margin-right: 0.15rem; }
+#ayuda .x { float: right; cursor: pointer; opacity: 0.7; border: 0; background: none; padding: 0 0 0 0.5rem; }
+#estado { position: fixed; left: 50%; transform: translateX(-50%); top: max(4.2rem, env(safe-area-inset-top)); padding: 0.3rem 0.8rem; font-size: 0.75rem; pointer-events: none; transition: opacity 0.4s; }
+#estado:empty { display: none; }
+/* carga */
+#carga { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0e120f url("/inicio/img/c/completo-aereo.jpg") center / cover no-repeat; transition: opacity 0.9s; }
+#carga::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 18, 15, 0.55), rgba(14, 18, 15, 0.88)); }
+#carga > div { position: relative; text-align: center; padding: 1.5rem; max-width: 34rem; }
+#carga h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: 0; line-height: 1; }
+#carga p { margin: 0.9rem 0 0; opacity: 0.9; font-size: 1rem; }
+#barra { height: 2px; background: var(--linea); margin: 1.6rem auto 0.6rem; width: min(22rem, 70vw); } #barra i { display: block; height: 100%; width: 0; background: var(--oro); transition: width 0.3s; }
+#carga small { opacity: 0.75; letter-spacing: 0.08em; }
+#carga.fuera { opacity: 0; pointer-events: none; }
+/* control táctil */
+#palanca { position: fixed; left: 1rem; bottom: 6.5rem; width: 7.5rem; height: 7.5rem; border-radius: 50%; border: 1px solid var(--linea); background: var(--vidrio); display: none; touch-action: none; }
+#palanca i { position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; margin: -1.5rem; border-radius: 50%; background: var(--oro); opacity: 0.85; }
+@media (pointer: coarse) { #palanca { display: block; } #ayuda { display: none; } #plano { width: min(11rem, 36vw); bottom: auto; top: 4.2rem; } }
+@media (max-width: 46rem) { #arriba { max-width: calc(100vw - 1.5rem); top: 3.6rem; } #marca span { display: none; } #ayuda { display: none; } #abajo .t { display: none; } #plano { bottom: 7.2rem; } }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="cv" tabindex="0" aria-label="Modelo 3D de La Nogalera"></canvas>
+<div id="marca" class="panel"><a href="/inicio/"><b class="serif">La Nogalera</b></a><span id="lugar">Toma aérea</span></div>
+<div id="arriba" class="panel" role="toolbar" aria-label="Hora y opciones">
+  <button class="b" data-hora="manana">Mañana</button><button class="b" data-hora="dia">Mediodía</button><button class="b on" data-hora="tarde">Tarde</button><button class="b" data-hora="atardecer">Atardecer</button><button class="b" data-hora="noche">Noche</button>
+  <span class="sep"></span>
+  <select id="calidad" class="b" aria-label="Calidad"><option value="auto">Calidad: automática</option><option value="1.25">Calidad: máxima</option><option value="1">Calidad: alta</option><option value="0.72">Calidad: media</option><option value="0.5">Calidad: ligera</option></select>
+  <button class="b" id="foto" title="Guardar una foto en alta calidad de lo que estás viendo">Foto</button>
+  <button class="b" id="pantalla" title="Pantalla completa (F)">Pantalla completa</button>
+</div>
+<div id="estado" class="panel"></div>
+<div id="plano" class="panel"><canvas id="mapa" width="512" height="256"></canvas><p>Toca el plano para ir a ese punto.</p></div>
+<div id="ayuda" class="panel"><button class="x" id="cerrar-ayuda" aria-label="Cerrar">✕</button>
+  <b>Cómo moverte</b><br><kbd>↑</kbd><kbd>↓</kbd> avanzar y retroceder<br><kbd>←</kbd><kbd>→</kbd> girar · arrastra para mirar<br><kbd>Q</kbd><kbd>E</kbd> bajar y subir · rueda: acercar<br><kbd>Shift</kbd> más rápido · <kbd>F</kbd> pantalla completa</div>
+<div id="abajo" class="panel" role="toolbar" aria-label="Altura y lugares">
+  <button class="b" data-modo="pie">A pie</button><button class="b" data-modo="alto">10 m</button><button class="b" data-modo="dron">Dron</button><button class="b on" data-modo="aerea">Toma aérea</button>
+  <span class="sep"></span><span class="t">Ir a</span>
+  <button class="b" data-lugar="entrada">Entrada</button><button class="b" data-lugar="bulevar">Bulevar</button><button class="b" data-lugar="casa">Una casa</button><button class="b" data-lugar="parque">Parque</button><button class="b" data-lugar="club">Club</button>
+</div>
+<div id="palanca"><i></i></div>
+<div id="carga"><div><p style="letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--oro2);margin:0 0 .8rem">Recorrido 3D</p><h1 class="serif">La Nogalera</h1><p>Más de mil casas entre nogales de cuarenta años. Entra, vuela y camina por todo el desarrollo.</p><div id="barra"><i></i></div><small id="paso">Descargando el modelo…</small></div></div>
+
+<script type="module">
+import * as THREE from "three";
+import Foto3D, { leerEscena, horaPreset } from "/render/foto3d.js";
+const $ = (id) => document.getElementById(id), cv = $("cv"), estado = $("estado"), q = new URLSearchParams(location.search);
+const ESCENA = q.get("escena") || "completo", FOV = 55;
+let F, esc, hora = q.get("hora") || "tarde", limites = null, centro = [0, 0];
+/* la cámara: posición del ojo, rumbo (az, 0 = +y, crece hacia +x) e inclinación (el > 0 mira hacia abajo) */
+const C = { x: 0, y: 0, z: 300, az: 0.6, el: 0.5 }, vel = { av: 0, lat: 0, sub: 0, giro: 0 };
+let modo = "aerea", orbita = { activo: true, ang: 0.6, r: 620, h: 300, cx: 0, cy: 0 }, viaje = null, teclas = new Set(), ultimaAccion = 0, sucio = true;
+const camMotor = () => ({ az: C.az, el: C.el, zoom: 0, dist: 0.01, cx: C.x, cy: C.y, cz: C.z, fov: FOV });
+const paso = (t, k) => { $("paso").textContent = t; if (k !== undefined) document.querySelector("#barra i").style.width = Math.round(k * 100) + "%"; };
+const aviso = (t, ms) => { estado.textContent = t; clearTimeout(aviso.t); if (ms) aviso.t = setTimeout(() => (estado.textContent = ""), ms); };
+const cede = () => new Promise(r => setTimeout(r, 30));
+
+async function iniciar() {
+  esc = await leerEscena(ESCENA, { detalle: false, avance: (a, b) => paso("Descargando el modelo… " + a + " de " + b, 0.1 + 0.55 * a / b) });
+  paso("Armando calles, casas y nogales…", 0.7); await cede();
+  F = new Foto3D(cv); F.opciones.sombras = 2048; await F.cargar(esc);
+  // límites del sitio (casas y nogales) para la órbita, el plano y las paredes invisibles
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const it of (esc.inst || []).concat((esc.arboles || []).map(a => [0, a[1], a[2]]))) { x0 = Math.min(x0, it[1]); x1 = Math.max(x1, it[1]); y0 = Math.min(y0, it[2]); y1 = Math.max(y1, it[2]); }
+  if (x0 > x1) { x0 = -100; x1 = 100; y0 = -100; y1 = 100; }
+  limites = [x0 - 40, y0 - 60, x1 + 40, y1 + 40]; centro = [(x0 + x1) / 2, (y0 + y1) / 2];
+  const tam = Math.max(x1 - x0, y1 - y0); orbita = { activo: true, ang: -0.9, r: Math.max(80, tam * 0.44), h: Math.max(40, tam * 0.2), cx: centro[0], cy: centro[1] };
+  paso("Encendiendo el sol…", 0.9); await cede();
+  ponHora(hora, true); tamano(); orbitar(0); F.rapido(camMotor(), cv.width, cv.height, false);
+  dibujaPlano(); await cede();
+  $("carga").classList.add("fuera"); setTimeout(() => $("carga").remove(), 1000);
+  aviso("Toma aérea · usa las flechas para tomar el control", 7000);
+  requestAnimationFrame(cuadro);
+  // el detalle (jardines, muebles, objetos) llega después, por partes
+  const det = esc.partes_det || [];
+  for (let i = 0; i < det.length; i++) {
+    try { const p = await (await fetch("/datos/escenas/" + det[i])).json(); await cede(); F.agregar(p.prismas || []); sucio = true; } catch (e) { console.warn(e); }
+    aviso("Cargando el detalle " + (i + 1) + " de " + det.length + "…", 1500);
+  }
+  if (det.length) aviso("Modelo completo", 2500);
+  dibujaPlano(); window.R3D.completo = true;
+}
+
+/* ---------- hora ---------- */
+function ponHora(h, sinPintar) {
+  hora = h; document.querySelectorAll("[data-hora]").forEach(b => b.classList.toggle("on", b.dataset.hora === h));
+  F.iluminar(isNaN(+h) ? h : +h, camMotor(), 285, { nubes: 0.45 }, "rt"); sucio = true;
+}
+document.querySelectorAll("[data-hora]").forEach(b => b.addEventListener("click", () => ponHora(b.dataset.hora)));
+
+/* ---------- modos y lugares ---------- */
+const ALTURA = { pie: 1.7, alto: 10, dron: 60 };
+function ponModo(m) {
+  modo = m; document.querySelectorAll("[data-modo]").forEach(b => b.classList.toggle("on", b.dataset.modo === m));
+  if (m === "aerea") { orbita.activo = true; orbita.ang = Math.atan2(C.x - orbita.cx, C.y - orbita.cy); $("lugar").textContent = "Toma aérea"; viaje = null; return; }
+  orbita.activo = false; const z = ALTURA[m];
+  // baja (o sube) a la altura del modo sobre el punto que se está mirando, sin salirse del sitio
+  let tx = C.x, ty = C.y; if (C.z > 80) { const d = Math.min(900, C.z / Math.max(0.15, Math.tan(Math.max(0.12, C.el)))); tx = C.x + Math.sin(C.az) * d; ty = C.y + Math.cos(C.az) * d; }
+  ir({ x: tx, y: ty, z, az: C.az, el: m === "dron" ? 0.32 : m === "alto" ? 0.12 : 0.0 }, m === "pie" ? "A pie" : m === "alto" ? "A 10 metros" : "Dron");
+}
+document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { ponModo(b.dataset.modo); cv.focus(); }));
+function ir(d, nombre) { viaje = { de: { ...C }, a: d, t: 0, dur: Math.min(2.4, 0.8 + Math.hypot(d.x - C.x, d.y - C.y, d.z - C.z) / 400) }; orbita.activo = false; if (nombre) $("lugar").textContent = nombre; }
+function ojoDe(v) { const sa = Math.sin(v.az), ca = Math.cos(v.az), ce = Math.cos(v.el), se = Math.sin(v.el); return { x: v.cx - sa * ce * v.dist, y: v.cy - ca * ce * v.dist, z: v.cz + se * v.dist, az: v.az, el: v.el }; }
+const LUGAR = { entrada: ["entrada", "La entrada"], bulevar: ["bulevar", "Bulevar Nogal"], casa: ["casa", "Una casa"], parque: ["parque", "Parque Garza"], club: ["club", "El club"] };
+document.querySelectorAll("[data-lugar]").forEach(b => b.addEventListener("click", () => {
+  const [v, nombre] = LUGAR[b.dataset.lugar], vista = (esc.vistas || {})[v]; if (!vista) return;
+  const o = ojoDe(vista); o.z = Math.max(1.7, o.z); ir(o, nombre); modo = o.z < 4 ? "pie" : o.z < 25 ? "alto" : "dron";
+  document.querySelectorAll("[data-modo]").forEach(x => x.classList.toggle("on", x.dataset.modo === modo)); cv.focus();
+}));
+
+/* ---------- entradas ---------- */
+const MUEVE = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyE", "PageUp", "PageDown", "Space"]);
+addEventListener("keydown", (e) => {
+  if (e.code === "KeyF") { pantalla(); return; }
+  if (!MUEVE.has(e.code)) return; e.preventDefault(); teclas.add(e.code); tomarControl();
+});
+addEventListener("keyup", (e) => teclas.delete(e.code)); addEventListener("blur", () => teclas.clear());
+function tomarControl() {
+  ultimaAccion = performance.now();
+  if (orbita.activo) { orbita.activo = false; modo = "dron"; document.querySelectorAll("[data-modo]").forEach(b => b.classList.toggle("on", b.dataset.modo === "dron")); $("lugar").textContent = "Dron"; aviso("Tú tienes el control", 2500); }
+  viaje = null;
+}
+let arr = null;
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); arr = { x: e.clientX, y: e.clientY }; cv.classList.add("arrastra"); cv.focus(); });
+cv.addEventListener("pointermove", (e) => {
+  if (!arr) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y; arr = { x: e.clientX, y: e.clientY };
+  if (Math.abs(dx) + Math.abs(dy) < 1) return; tomarControl();
+  C.az -= dx * 0.0042; C.el = Math.max(-1.2, Math.min(1.5, C.el - dy * 0.0042)); sucio = true;
+});
+const suelta = () => { arr = null; cv.classList.remove("arrastra"); }; cv.addEventListener("pointerup", suelta); cv.addEventListener("pointercancel", suelta);
+cv.addEventListener("wheel", (e) => {
+  e.preventDefault(); tomarControl(); const k = -Math.sign(e.deltaY) * Math.max(2, C.z * 0.12), sa = Math.sin(C.az), ca = Math.cos(C.az), ce = Math.cos(C.el), se = Math.sin(C.el);
+  C.x += sa * ce * k; C.y += ca * ce * k; C.z = Math.max(1.3, C.z - se * k); sucio = true;
+}, { passive: false });
+// palanca táctil: adelante/atrás y girar
+const pal = $("palanca"), perno = pal.querySelector("i"); let palId = null;
+const palMueve = (e) => { const r = pal.getBoundingClientRect(), dx = (e.clientX - r.left - r.width / 2) / (r.width / 2), dy = (e.clientY - r.top - r.height / 2) / (r.height / 2), m = Math.min(1, Math.hypot(dx, dy)), a = Math.atan2(dy, dx); vel.giro = Math.cos(a) * m; vel.av = -Math.sin(a) * m; perno.style.transform = `translate(${Math.cos(a) * m * 2.2}rem, ${Math.sin(a) * m * 2.2}rem)`; tomarControl(); };
+pal.addEventListener("pointerdown", (e) => { palId = e.pointerId; pal.setPointerCapture(palId); palMueve(e); });
+pal.addEventListener("pointermove", (e) => { if (e.pointerId === palId) palMueve(e); });
+const palFin = () => { palId = null; vel.giro = 0; vel.av = 0; perno.style.transform = ""; }; pal.addEventListener("pointerup", palFin); pal.addEventListener("pointercancel", palFin);
+$("cerrar-ayuda").addEventListener("click", () => $("ayuda").remove());
+function pantalla() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+$("pantalla").addEventListener("click", pantalla);
+
+/* ---------- calidad ---------- */
+let calAuto = true, escala = 1, msProm = 20;
+$("calidad").addEventListener("change", (e) => { const v = e.target.value; calAuto = v === "auto"; if (!calAuto) { F.calidad = +v; escala = 1; } F._lodPos = null; F._pastoPos = null; sucio = true; });
+function tamano() { const dpr = Math.min(devicePixelRatio || 1, 1.5) * escala, w = Math.max(320, Math.round(innerWidth * dpr)), h = Math.max(200, Math.round(innerHeight * dpr)); if (cv.width !== w || cv.height !== h) { F.renderer.setPixelRatio(1); F.renderer.setSize(w, h, false); sucio = true; } }
+addEventListener("resize", () => { if (F) tamano(); });
+
+/* ---------- plano ---------- */
+let planoImg = null;
+function dibujaPlano() {
+  // vista cenital del propio modelo, una sola vez (y otra al terminar de cargar el detalle)
+  const [x0, y0, x1, y1] = limites, W = 512, H = Math.round(W * (y1 - y0) / (x1 - x0)), m = $("mapa"); m.width = W; m.height = H;
+  const cam = new THREE.OrthographicCamera(x0, x1, y1, y0, 1, 3000); cam.up.set(0, 1, 0); cam.position.set(0, 0, 1500); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+  F.lod(centro[0], centro[1], 900, "rt"); const sm = F.renderer.shadowMap.enabled; F.renderer.shadowMap.enabled = false; const fog = F.scene.fog; F.scene.fog = null;
+  F.renderer.setSize(W, H, false); F.renderer.render(F.scene, cam); const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H; tmp.getContext("2d").drawImage(cv, 0, 0); planoImg = tmp;
+  F.scene.fog = fog; F.renderer.shadowMap.enabled = sm; F._lodPos = null; tamano(); sucio = true; pintaPlano();
+}
+function pintaPlano() {
+  if (!planoImg) return; const m = $("mapa"), x = m.getContext("2d"), [x0, y0, x1, y1] = limites; x.drawImage(planoImg, 0, 0);
+  const px = (C.x - x0) / (x1 - x0) * m.width, py = (1 - (C.y - y0) / (y1 - y0)) * m.height;
+  x.save(); x.translate(Math.max(6, Math.min(m.width - 6, px)), Math.max(6, Math.min(m.height - 6, py))); x.rotate(C.az);
+  x.fillStyle = "rgba(201,166,92,0.28)"; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 46, -Math.PI / 2 - 0.5, -Math.PI / 2 + 0.5); x.closePath(); x.fill();
+  x.fillStyle = "#e3c986"; x.strokeStyle = "#0e120f"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -11); x.lineTo(7, 8); x.lineTo(0, 4); x.lineTo(-7, 8); x.closePath(); x.fill(); x.stroke(); x.restore();
+}
+$("mapa").addEventListener("click", (e) => {
+  const r = e.target.getBoundingClientRect(), [x0, y0, x1, y1] = limites, u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+  const z = modo === "aerea" ? 60 : C.z; if (modo === "aerea") { modo = "dron"; document.querySelectorAll("[data-modo]").forEach(b => b.classList.toggle("on", b.dataset.modo === "dron")); }
+  ir({ x: x0 + u * (x1 - x0), y: y0 + (1 - v) * (y1 - y0), z, az: C.az, el: z > 30 ? 0.35 : 0.02 }, "");
+});
+
+/* ---------- foto ---------- */
+$("foto").addEventListener("click", async () => {
+  aviso("Tomando la foto en alta calidad…"); await cede();
+  const w = 2560, h = Math.round(2560 * innerHeight / innerWidth);
+  try { const url = F.imagen({ cam: camMotor(), hora: isNaN(+hora) ? hora : +hora, w, h, ajustes: { nubes: 0.45 }, calidad: 0.93 }); const a = document.createElement("a"); a.href = url; a.download = "la-nogalera.jpg"; a.click(); aviso("Foto guardada", 2500); }
+  catch (e) { aviso("No se pudo tomar la foto", 3000); }
+  F.H = null; F._lodPos = null; ponHora(hora); tamano();
+});
+
+/* ---------- cuadro ---------- */
+function orbitar(dt) {
+  orbita.ang += dt * 0.045; const o = orbita; C.x = o.cx + Math.sin(o.ang) * o.r; C.y = o.cy + Math.cos(o.ang) * o.r; C.z = o.h;
+  C.az = Math.atan2(o.cx - C.x, o.cy - C.y); C.el = Math.atan2(o.h * 0.92, o.r);
+}
+let tAnt = performance.now(), tQuieto = 0, tLento = 0, nCuadros = 0, tMide = performance.now();
+function cuadro(t) {
+  requestAnimationFrame(cuadro); const dt = Math.min(0.1, (t - tAnt) / 1000); tAnt = t; let movio = false;
+  if (orbita.activo) { orbitar(dt); movio = true; }
+  else if (viaje) {
+    viaje.t += dt / viaje.dur; const k = Math.min(1, viaje.t), s = k * k * (3 - 2 * k), a = viaje.de, b = viaje.a; let daz = b.az - a.az; daz = Math.atan2(Math.sin(daz), Math.cos(daz));
+    C.x = a.x + (b.x - a.x) * s; C.y = a.y + (b.y - a.y) * s; C.z = a.z + (b.z - a.z) * s + Math.sin(Math.PI * s) * Math.min(60, Math.hypot(b.x - a.x, b.y - a.y) * 0.12); C.az = a.az + daz * s; C.el = a.el + (b.el - a.el) * s;
+    if (k >= 1) viaje = null; movio = true;
+  } else {
+    const T = teclas, rap = (T.has("ShiftLeft") || T.has("ShiftRight") || T.has("Space")) ? 3 : 1;
+    let av = vel.av + (T.has("ArrowUp") || T.has("KeyW") ? 1 : 0) - (T.has("ArrowDown") || T.has("KeyS") ? 1 : 0), giro = vel.giro + (T.has("ArrowRight") ? 1 : 0) - (T.has("ArrowLeft") ? 1 : 0);
+    const lat = (T.has("KeyD") ? 1 : 0) - (T.has("KeyA") ? 1 : 0), sub = (T.has("KeyE") || T.has("PageUp") ? 1 : 0) - (T.has("KeyQ") || T.has("PageDown") ? 1 : 0);
+    if (av || giro || lat || sub) {
+      const v = (4.5 + C.z * 0.85) * rap, sa = Math.sin(C.az), ca = Math.cos(C.az);
+      C.x += (sa * av + ca * lat) * v * dt; C.y += (ca * av - sa * lat) * v * dt; C.z = Math.max(1.3, Math.min(900, C.z + sub * (2.5 + C.z * 0.7) * rap * dt)); C.az += giro * 1.15 * dt; movio = true;
+      if (limites) { C.x = Math.max(limites[0] - 300, Math.min(limites[2] + 300, C.x)); C.y = Math.max(limites[1] - 300, Math.min(limites[3] + 300, C.y)); }
+    }
+  }
+  if (movio) { tQuieto = 0; sucio = true; } else tQuieto += dt;
+  // quieto: unos cuadros por segundo para que las hojas se muevan con el viento; al detenerse, un cuadro con la sombra al día
+  tLento += dt; const animar = !movio && tQuieto > 0.4 && tLento > 0.09;
+  if (!sucio && !animar) return; if (animar) tLento = 0;
+  const t0 = performance.now(); F.rapido(camMotor(), cv.width, cv.height, movio); sucio = false;
+  if (movio || tQuieto < 0.5) pintaPlano();
+  // calidad automática: si el cuadro tarda, baja el detalle y luego la resolución; si sobra, los sube
+  if (movio) {
+    msProm = msProm * 0.9 + (performance.now() - t0) * 0.1; nCuadros++;
+    if (calAuto && t - tMide > 1500 && nCuadros > 8) {
+      const fps = nCuadros * 1000 / (t - tMide); tMide = t; nCuadros = 0;
+      if (fps < 24) { if (F.calidad > 0.5) F.calidad = Math.max(0.5, F.calidad - 0.15); else if (escala > 0.6) { escala = Math.max(0.6, escala - 0.12); tamano(); } F._lodPos = null; }
+      else if (fps > 50) { if (escala < 1) { escala = Math.min(1, escala + 0.1); tamano(); } else if (F.calidad < 1.15) { F.calidad = Math.min(1.15, F.calidad + 0.08); F._lodPos = null; } }
+    }
+  } else { tMide = t; nCuadros = 0; }
+}
+iniciar().catch(e => { console.error(e); paso("No se pudo cargar el modelo: " + (e.message || e)); });
+window.R3D = { C, motor: () => F, ponModo, ponHora };
+</script>
+</body>
+</html>

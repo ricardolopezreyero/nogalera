@@ -37,7 +37,7 @@
   "inicio": 2,
   "fin": 4,
   "responsable": "Inversionista",
-  "descripcion": "Monto ($566 millones de obra, nunca más de $239 millones a la vez), 15 % anual y calendario de aportaciones por etapa."
+  "descripcion": "Monto ($568 millones de obra, nunca más de $246 millones a la vez), 15 % anual y calendario de aportaciones por etapa."
  },
  {
   "fase": "Acuerdos",
@@ -149,7 +149,7 @@
   "inicio": 9,
   "fin": 20,
   "responsable": "Comercializador",
-  "descripcion": "277 lotes alrededor del acceso, el bulevar y el club social, al precio más bajo de la lista."
+  "descripcion": "271 lotes alrededor del acceso, el bulevar y el club social, al precio más bajo de la lista."
  },
  {
   "fase": "Imagen y ventas",
@@ -157,23 +157,23 @@
   "inicio": 20,
   "fin": 31,
   "responsable": "Comercializador",
-  "descripcion": "276 lotes; ya se ve el club deportivo y el primer parque."
+  "descripcion": "270 lotes; ya se ve el club deportivo y el primer parque."
  },
  {
   "fase": "Imagen y ventas",
   "actividad": "Ventas etapa 3",
   "inicio": 31,
-  "fin": 42,
+  "fin": 41,
   "responsable": "Comercializador",
-  "descripcion": "276 lotes con el fraccionamiento a medio habitar."
+  "descripcion": "270 lotes con el fraccionamiento a medio habitar."
  },
  {
   "fase": "Imagen y ventas",
   "actividad": "Ventas etapa 4",
-  "inicio": 42,
-  "fin": 53,
+  "inicio": 41,
+  "fin": 52,
   "responsable": "Comercializador",
-  "descripcion": "276 lotes; cierre con la lista más alta."
+  "descripcion": "270 lotes; cierre con la lista más alta."
  },
  {
   "fase": "Obra",
@@ -189,7 +189,7 @@
   "inicio": 8,
   "fin": 33,
   "responsable": "Constructor desarrollador",
-  "descripcion": "Los 362 nogales que estorban se trasplantan en época de reposo; los nogales iluminados y las balizas van etapa por etapa."
+  "descripcion": "Los 357 nogales que estorban se trasplantan en época de reposo; los nogales iluminados y las balizas van etapa por etapa."
  },
  {
   "fase": "Obra",
@@ -229,7 +229,7 @@
   "inicio": 11,
   "fin": 62,
   "responsable": "Constructor de casas",
-  "descripcion": "Arranca 2 meses después de cada venta; en el pico hay 202 casas en obra a la vez. 774 casas en total."
+  "descripcion": "Arranca 2 meses después de cada venta; en el pico hay 196 casas en obra a la vez. 757 casas en total."
  },
  {
   "fase": "Fideicomiso",
@@ -237,23 +237,23 @@
   "inicio": 9,
   "fin": 52,
   "responsable": "Dueño del terreno",
-  "descripcion": "34.3 % de cada lote, conforme se vende: $463 millones en total."
+  "descripcion": "34.3 % de cada lote, conforme se vende: $454 millones en total."
  },
  {
   "fase": "Fideicomiso",
   "actividad": "Capital del inversionista: puesto y devuelto",
   "inicio": 8,
-  "fin": 48,
+  "fin": 49,
   "responsable": "Inversionista",
-  "descripcion": "Aporta por etapa, las ventas lo van devolviendo con 15 % anual; recupera todo en el mes 48."
+  "descripcion": "Aporta por etapa, las ventas lo van devolviendo con 15 % anual; recupera todo en el mes 49."
  },
  {
   "fase": "Fideicomiso",
   "actividad": "La idea cobra sus lotes",
-  "inicio": 48,
-  "fin": 49,
+  "inicio": 49,
+  "fin": 50,
   "responsable": "Idea y desarrollo",
-  "descripcion": "68 lotes al precio de lista, cuando el inversionista ya recuperó."
+  "descripcion": "51 lotes al precio de lista, cuando el inversionista ya recuperó."
  },
  {
   "fase": "Operación",

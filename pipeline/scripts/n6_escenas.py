@@ -3,7 +3,7 @@ pista, club, interiores y la vista aérea de todo el fraccionamiento. Escribe pu
 Prisma: [puntos (x, y), z, alto, color "#rrggbb[aa]", grupo, material]. Metros; z = 0 es el piso de las casas; el suelo está en -0.32."""
 import os, sys, json, math, random
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-import n6_casa3d as C3D, n6_casa_planta as CP
+import n6_casa3d as C3D, n6_casa_planta as CP, n6_casa_hd as HD
 RAIZ = os.path.abspath(os.path.join(AQUI, "..", "..")); DAT = os.path.join(RAIZ, "public", "datos"); OUT = os.path.join(DAT, "escenas")
 os.makedirs(OUT, exist_ok=True)
 
@@ -17,8 +17,24 @@ FACH = {  # cuerpo PB, cuerpo PA
 SEQ = ["Cantera", "Ladrillo", "Lamas", "Marco", "Hacienda", "Concreto", "Celosía", "Duela", "Horizonte"]
 W, PB_D, PA_D, FRENTE, LOTE_W, LOTE_D = 9.0, 12.0, 15.0, 5.5, 12.7, 25.8
 
+N_VAR, N_VAR_ALTOS = 14, 3              # variantes de nogal: normales y de copa alzada (para despejar una fachada)
+_VARIANTES = []
+def variantes():
+    """Las variantes de nogal, cada una con sus ramas, sus racimos de hojas y los prismas de maqueta, en coordenadas locales (tronco en el origen)."""
+    if not _VARIANTES:
+        for v in range(N_VAR + N_VAR_ALTOS):
+            T = Escena("variante"); T._nogal_full(0.0, 0.0, 1.0, False, 1.6 if v >= N_VAR else 0.0, semilla=1000 + v * 37)
+            _VARIANTES.append(dict(ramas=T.ramas, copas=T.copas, P=T.P))
+    return _VARIANTES
+def tipos_json():
+    """Todos los tipos de casa (las nueve fachadas, con y sin bodega) para public/datos/escenas/casas.json."""
+    out = {}
+    for f in HD.NOMBRES:
+        c = HD.casa_hd(f); out[f] = dict(lod0=c["lod0"], lod1=c["lod1"], luces=c["luces"]); out["bodega·" + f] = HD.bodega_hd(f)
+    return out
+
 class Escena:
-    def __init__(self, nombre): self.P = []; self.luces = []; self.ramas = []; self.copas = []; self.nombre = nombre; self.rnd = random.Random(hash(nombre) & 0xffff)
+    def __init__(self, nombre): self.P = []; self.luces = []; self.ramas = []; self.copas = []; self.inst = []; self.arboles = []; self.nombre = nombre; self.rnd = random.Random(sum(ord(ch) * (i + 7) for i, ch in enumerate(nombre)) & 0xffff)
     def rama_seg(self, p0, p1, r0, r1, color): self.ramas.append([round(p0[0], 3), round(p0[1], 3), round(p0[2], 3), round(p1[0], 3), round(p1[1], 3), round(p1[2], 3), round(r0, 3), round(r1, 3), color])
     def copa(self, c, rx, ry, rz, color): self.copas.append([round(c[0], 2), round(c[1], 2), round(c[2], 2), round(rx, 2), round(ry, 2), round(rz, 2), color])
     def prisma(self, pts, z, h, color, grupo="", mat=""):
@@ -33,7 +49,21 @@ class Escena:
     def luz(self, x, y, z, r=2.0, color="#ffd9a0"): self.luces.append([round(x, 2), round(y, 2), round(z, 2), r, color])
     # ---- elementos ----
     def suelo(self, x0, y0, x1, y1, z, color, grupo="suelo"): self.caja(x0, y0, z - 0.04, x1 - x0, y1 - y0, 0.04, color, grupo, "suelo")
-    def nogal(self, x, y, esc=1.0, iluminado=False, alza=0.0, semilla=None):
+    def nogal(self, x, y, esc=1.0, iluminado=False, alza=0.0, semilla=None, simple=False):
+        """Un nogal del proyecto: una de las variantes de NOGALES (generadas por semilla con _nogal_full), girada y escalada. Va en self.arboles
+        como [variante, x, y, giro, escala, z] para el modelo 3D, y además en prismas (tronco y lóbulos) para el visor de maqueta."""
+        rn = random.Random(semilla if semilla is not None else round(x * 7.3 + y * 13.1, 2))
+        v = (N_VAR + rn.randrange(N_VAR_ALTOS)) if alza > 0.5 else rn.randrange(N_VAR); giro = rn.random() * 6.2832; k = esc * (0.9 + 0.2 * rn.random())
+        self.arboles.append([v, round(x, 2), round(y, 2), round(giro, 3), round(k, 3), round(-0.36 * (1 - k), 3)])
+        c, s_ = math.cos(giro), math.sin(giro)
+        if simple:                                         # huertas vecinas: en maqueta, sólo tronco y dos volúmenes de copa
+            col = rn.choice(COL["copa"]); self.cil(x, y, 0.3, -0.36, 4.0 * k, COL["tronco"], "arboles", "tronco", n=6)
+            self.cil(x + 0.9 * k * c, y + 0.9 * k * s_, 3.9 * k, 3.6 * k, 4.2 * k, col, "arboles_lod", n=8, fase=giro); self.cil(x - 0.8 * k * c, y - 0.8 * k * s_, 3.0 * k, 6.2 * k, 3.4 * k, col, "arboles_lod", n=7, fase=giro + 1); return
+        for p in variantes()[v]["P"]:
+            pts = [[round(x + k * (px * c - py * s_), 3), round(y + k * (px * s_ + py * c), 3)] for px, py in p[0]]
+            self.P.append([pts, round(-0.36 + (p[1] + 0.36) * k, 3), round(p[2] * k, 3), p[3], p[4], "tronco" if p[4] == "arboles" else p[5]])
+        if iluminado: self.luz(x, y, 1.2, 1.6 * esc, "#ffe9b0")
+    def _nogal_full(self, x, y, esc=1.0, iluminado=False, alza=0.0, semilla=None):
         """Nogal pecanero adulto, generado por semilla (cada uno distinto): tronco encalado hasta 1 m, corteza gris-café, horqueta a 2.3–3.3 m
         en 2 a 4 ramas madre que se abren dos veces más, puntas que cuelgan y copa abierta más ancha que alta (≈ 10 m de alto × 12 de ancho).
         Las ramas van en self.ramas (cilindros inclinados, para el render fotorrealista) y las hojas en self.copas (racimos elipsoidales);
@@ -250,7 +280,7 @@ class Escena:
     def arbusto_bola(self, x, y, r=0.5): self.cil(x, y, r, -0.34, r * 1.4, self.rnd.choice(["#3f7a32", "#4f8f3c"]), "plantas", n=10, fase=self.rnd.random())
     def seto(self, x, y, largo, rot=0.0, h=1.0): self.caja(x, y, -0.34, largo, 0.5, h, self.rnd.choice(["#3f7a32", "#4a8a3a"]), "plantas", rot=rot, px=x, py=y)
     def grava_jardin(self, x, y, w, d): self.caja(x, y, -0.325, w, d, 0.01, "#b9b3a8", "suelo", "suelo")
-    def panel_solar(self, x, y, rot=0.0): self.caja(x, y, 6.9, 1.6, 1.0, 0.05, "#1f3a5f", "casa", rot=rot, px=x, py=y); self.caja(x, y + 0.9, 6.9, 1.6, 0.06, 0.45, "#8a8f94", "casa", rot=rot, px=x, py=y)
+    def panel_solar(self, x, y, rot=0.0): self.caja(x, y, 6.62, 1.6, 1.0, 0.05, "#1f3a5f", "casa", rot=rot, px=x, py=y); self.caja(x, y + 0.9, 6.9, 1.6, 0.06, 0.45, "#8a8f94", "casa", rot=rot, px=x, py=y)
     def antena(self, x, y): self.cil(x, y, 0.02, 6.9, 1.0, "#8a8f94", "casa", n=4); self.cil(x, y, 0.35, 7.6, 0.06, "#d8d8d8", "casa", n=10)
     def domo(self, x, y): self.caja(x - 0.5, y - 0.5, 6.9, 1.0, 1.0, 0.35, "#bcd9e8b0", "casa")
     def columpio_patio(self, x, y):
@@ -308,97 +338,29 @@ class Escena:
         self.caja(x, y, -0.32 + 0.4, 1.8, 0.45, 0.05, COL["madera"], "mob", rot=rot, px=x, py=y); self.caja(x, y + 0.4, -0.32 + 0.45, 1.8, 0.05, 0.45, COL["madera"], "mob", rot=rot, px=x, py=y)
         for dx in (0.1, 1.6): self.caja(x + dx, y + 0.05, -0.32, 0.08, 0.35, 0.4, COL["poste"], "mob", rot=rot, px=x, py=y)
     # ---- la casa con su fachada (coordenadas locales: x 0..9 a lo ancho, y 0 al frente hacia atrás, z 0 piso) ----
-    def casa(self, fachada, x0, y0, rot=0.0, noche=False, detalle=True):
-        E = Escena("tmp"); E.rnd = self.rnd; pb, pa = FACH.get(fachada, FACH["Concreto"])
-        vent = COL["ventana_noche"] if noche else COL["vidrio"]; mat_v = "luz" if noche else ""
-        E.caja(0, 0, -0.3, W, PB_D, 3.6, pb, "casa"); E.caja(0, 0, 3.3, W, PA_D, 3.3, pa, "casa")
-        E.caja(-0.1, -0.1, 6.6, W + 0.2, PA_D + 0.2, 0.3, COL["azotea"], "casa")
-        for xx, yy, ww, dd in ((-0.1, -0.1, W + 0.2, 0.2), (-0.1, PA_D - 0.1, W + 0.2, 0.2), (-0.1, -0.1, 0.2, PA_D + 0.2), (W - 0.1, -0.1, 0.2, PA_D + 0.2)): E.caja(xx, yy, 6.9, ww, dd, 0.45, COL["pretil"], "casa")
-        E.caja(0, PB_D, 2.95, W, PA_D - PB_D, 0.35, COL["losa"], "casa")                                    # losa sobre el portal
-        for xx in (0.75, 8.25): E.caja(xx - 0.15, PA_D - 0.3, 0, 0.3, 0.3, 2.95, pb, "casa")                 # columnas del portal
-        E.caja(0, PB_D, -0.3, W, PA_D - PB_D, 0.3, COL["andador"], "casa")                                      # piso del portal
-        def ventana(a, b, z0, z1, y=-0.02, marco=COL["marco"]):
-            E.caja(a, y, z0, b - a, 0.06, z1 - z0, vent, "casa", mat_v)
-            E.caja((a + b) / 2 - 0.02, y - 0.01, z0, 0.04, 0.05, z1 - z0, marco, "casa")                 # parteluz
-            if detalle:
-                E.caja(a - 0.1, y - 0.1, z0 - 0.1, b - a + 0.2, 0.16, 0.05, "#d8d3c8", "casa")           # repisa
-                for xx in (a - 0.06, b): E.caja(xx, y - 0.03, z0 - 0.06, 0.06, 0.1, z1 - z0 + 0.12, marco, "casa")
-                for zz in (z0 - 0.06, z1): E.caja(a - 0.06, y - 0.03, zz, b - a + 0.12, 0.1, 0.06, marco, "casa")
-        def puerta(a=4.25, b=5.35, color=COL["madera"]):
-            E.caja(a, -0.03, 0, b - a, 0.06, 2.2, color, "casa")
-            E.caja(a + 0.08, -0.05, 0.2, 0.04, 0.02, 1.8, "#2a2a2a", "casa"); E.caja(b - 0.12, -0.05, 0.2, 0.04, 0.02, 1.8, "#2a2a2a", "casa")   # jambas de la puerta
-            E.caja(b - 0.3, -0.045, 1.02, 0.02, 0.015, 0.3, "#b3bac1", "casa")                                                                     # manija
-            for xx in (a - 0.4, b + 0.3): E.caja(xx - 0.08, -0.12, 2.0, 0.16, 0.12, 0.25, COL["luz"] if noche else "#e6e6e6", "luz", "luz" if noche else "")   # lámparas junto a la puerta
-            E.caja(a - 0.45, -0.02, 1.55, 0.2, 0.01, 0.14, "#2a2a2a", "casa")                                                                     # número de la casa
-            if noche: E.luz(4.8, -0.6, 2.4, 1.4)
-        if fachada == "Horizonte":
-            E.caja(-0.6, -0.6, 3.2, W + 1.2, 0.6, 0.25, COL["losa"], "casa"); E.caja(-0.6, -0.6, 3.2, 0.6, PA_D + 0.6, 0.25, COL["losa"], "casa"); E.caja(W, -0.6, 3.2, 0.6, PA_D + 0.6, 0.25, COL["losa"], "casa")
-            E.caja(-0.6, -0.6, 6.6, W + 1.2, 0.6, 0.35, COL["losa"], "casa"); E.caja(-0.6, -0.6, 6.6, 0.6, PA_D + 0.6, 0.35, COL["losa"], "casa"); E.caja(W, -0.6, 6.6, 0.6, PA_D + 0.6, 0.35, COL["losa"], "casa")
-            E.caja(0.3, -0.04, 4.0, W - 0.6, 0.06, 2.25, COL["ventana_noche"] if noche else "#34506cb8", "casa", mat_v)
-            ventana(0.6, 3.3, 0.9, 2.6); ventana(6.3, 8.4, 0.9, 2.6); puerta()
-            E.caja(5.75, -0.6, -0.3, 3.6, 0.6, 0.9, "#b59a79", "casa")
-        elif fachada == "Ladrillo":
-            ventana(0.6, 3.3, 0.9, 2.6, marco="#f4f1ea"); ventana(6.3, 8.4, 0.9, 2.6, marco="#f4f1ea"); ventana(0.6, 3.3, 4.2, 5.9, marco="#f4f1ea"); ventana(6.1, 8.6, 4.2, 5.9, marco="#f4f1ea"); puerta(color="#2b2b2b")
-            if detalle:
-                for k in range(4): E.caja(3.6 + k * 0.7, -1.6, 2.5, 0.12, 1.7, 0.12, COL["madera"], "casa")
-                E.caja(3.5, -1.6, 2.4, 0.12, 0.12, 0.1, COL["madera"], "casa"); E.caja(3.5, -1.6, 0, 0.12, 0.12, 2.5, COL["madera"], "casa"); E.caja(6.1, -1.6, 0, 0.12, 0.12, 2.5, COL["madera"], "casa")
-        elif fachada == "Duela":
-            if detalle:
-                for k in range(16): E.caja(0, -0.08, 3.4 + k * 0.2, W, 0.06, 0.12, "#9a6a3a", "casa")
-            ventana(0.6, 3.3, 0.9, 2.6); ventana(6.3, 8.4, 0.9, 2.6); ventana(0.6, 3.3, 4.2, 5.9); ventana(6.1, 8.6, 4.2, 5.9); puerta()
-        elif fachada == "Cantera":
-            ventana(0.6, 3.3, 0.9, 2.6, marco="#8b7b5e"); ventana(6.3, 8.4, 0.9, 2.6, marco="#8b7b5e"); ventana(0.6, 3.3, 4.2, 5.9, marco="#8b7b5e"); ventana(6.1, 8.6, 4.2, 5.9, marco="#8b7b5e"); puerta()
-            if detalle:
-                E.caja(3.9, -2.0, 0, 0.3, 0.3, 2.7, "#bda98a", "casa"); E.caja(5.6, -2.0, 0, 0.3, 0.3, 2.7, "#bda98a", "casa")
-                for k in range(5): E.caja(3.7, -2.0 + k * 0.45, 2.7, 2.4, 0.12, 0.15, COL["madera"], "casa")
-                E.caja(0.3, -0.6, -0.3, 3.0, 0.6, 0.7, "#bda98a", "casa")
-        elif fachada == "Hacienda":
-            E.caja(-0.2, -0.2, 6.3, W + 0.4, 0.3, 0.5, "#e8e1d3", "casa")
-            ventana(0.6, 3.3, 0.9, 2.6, marco="#5a3e2b"); ventana(6.3, 8.4, 0.9, 2.6, marco="#5a3e2b"); ventana(0.6, 3.3, 4.2, 5.9, marco="#5a3e2b"); ventana(6.1, 8.6, 4.2, 5.9, marco="#5a3e2b"); puerta(4.1, 5.5)
-            if detalle:
-                for xx in (3.6, 5.9): E.caja(xx, -0.5, 0, 0.5, 0.5, 2.6, "#e8e1d3", "casa")
-                E.caja(3.6, -0.5, 2.6, 2.8, 0.5, 0.4, "#e8e1d3", "casa")
-        elif fachada == "Marco":
-            E.caja(-0.6, -0.7, -0.3, 0.6, 0.7, 7.4, "#3b3b3b", "casa"); E.caja(W, -0.7, -0.3, 0.6, 0.7, 7.4, "#3b3b3b", "casa"); E.caja(-0.6, -0.7, 7.1, W + 1.2, 0.7, 0.5, "#3b3b3b", "casa")
-            ventana(0.5, 3.4, 0.6, 2.8); ventana(6.0, 8.5, 0.6, 2.8); ventana(0.5, 8.5, 4.0, 6.1); puerta()
-        elif fachada == "Lamas":
-            if detalle:
-                for k in range(28): E.caja(0.3 + k * 0.3, -0.38, 3.4, 0.08, 0.14, 3.0, COL["madera"], "casa")
-            ventana(0.6, 3.3, 0.9, 2.6); ventana(6.3, 8.4, 0.9, 2.6); ventana(0.6, 3.3, 4.2, 5.9); ventana(6.1, 8.6, 4.2, 5.9); puerta()
-        elif fachada == "Concreto":
-            if detalle:
-                for zz in (1.1, 2.2, 4.4, 5.5): E.caja(0, -0.015, zz, W, 0.03, 0.05, "#8c8c87", "casa")
-            ventana(0.5, 3.6, 0.5, 2.9); ventana(6.0, 8.6, 0.5, 2.9); ventana(0.5, 3.6, 3.9, 6.2); ventana(6.0, 8.6, 3.9, 6.2); puerta(color="#1e1e1e")
-        else:  # Celosía
-            if detalle:
-                for i in range(20):
-                    for j in range(7): E.caja(0.15 + i * 0.45, -0.42, 3.5 + j * 0.45, 0.3, 0.12, 0.3, "#c4704f", "casa")
-            ventana(0.6, 3.3, 0.9, 2.6); ventana(6.3, 8.4, 0.9, 2.6); ventana(0.6, 3.3, 4.2, 5.9); ventana(6.1, 8.6, 4.2, 5.9); puerta()
-        if detalle:
-            E.cil(W - 1.2, PA_D - 1.4, 0.55, 6.9, 1.3, "#2f2f2f", "casa", n=10)                               # tinaco
-            E.caja(W - 0.12, 0.3, -0.3, 0.1, 0.1, 6.9, "#d8d3c8", "casa"); E.caja(0.02, PA_D - 0.4, -0.3, 0.1, 0.1, 6.9, "#d8d3c8", "casa")   # bajadas de agua
-            E.caja(-0.02, -0.02, 6.55, W + 0.04, 0.08, 0.08, "#8a8a8a", "casa")                             # canalón del frente
-        if noche: E.luz(2.0, -0.4, 2.0, 1.1, "#ffe0a8"); E.luz(7.3, -0.4, 2.0, 1.1, "#ffe0a8")
-        for p in E.P: self.P.append([girar(p[0], rot, 0, 0, x0, y0), p[1], p[2], p[3], p[4], p[5]])
-        for l in E.luces: px, py = girar([(l[0], l[1])], rot, 0, 0, x0, y0)[0]; self.luces.append([px, py, l[2], l[3], l[4]])
+    def casa(self, fachada, x0, y0, rot=0.0, noche=False, detalle=True, bodega=True):
+        """La casa Modelo Nogal con su fachada (n6_casa_hd): va como instancia [tipo, x, y, giro] en self.inst; la geometría del tipo se guarda una vez."""
+        t = fachada if fachada in HD.FACH else "Concreto"
+        self.inst.append([t, round(x0, 3), round(y0, 3), round(rot, 4)])
+        if bodega: self.inst.append(["bodega·" + t, round(x0, 3), round(y0, 3), round(rot, 4)])
     def lote(self, fachada, x0, y0, rot=0.0, noche=False, auto=None, detalle=True, bardas=True, w=LOTE_W, d=LOTE_D):
         """Lote de w × d (12.7 × 25.8 típico) con su casa, cochera, andador, jardín, bardas de colindancia y equipos; el frente en y0 (local), la calle hacia -y local."""
         E = Escena("tmp"); E.rnd = self.rnd; r = self.rnd; LOTE_W, LOTE_D = w, d
         E.suelo(0, 0, LOTE_W, LOTE_D, -0.32, r.choice([COL["pasto"], COL["pasto2"]]))
         E.suelo(LOTE_W - 0.3 - 5.85, 0, LOTE_W - 0.3, FRENTE, -0.3, COL["cochera"]); E.suelo(0.3, 0, 1.5, FRENTE, -0.3, COL["andador"])
         for k in range(int(FRENTE / 1.1)): E.caja(LOTE_W - 0.3 - 5.85, 0.55 + k * 1.1, -0.3, 5.85, 0.03, 0.005, "#b9b5ac", "suelo", "suelo")     # juntas del piso de la cochera
-        E.casa(fachada, (LOTE_W - W) / 2, FRENTE, 0, noche, detalle)
+        E.casa(fachada, (LOTE_W - W) / 2, FRENTE, 0, noche, detalle, bodega=LOTE_W >= 12.4)
         if auto: E.auto(LOTE_W - 0.3 - 5.85 + 0.6, 0.6, math.pi / 2 + 0.0, auto if isinstance(auto, str) else None)
         if bardas:                                                     # bardas de colindancia de 2.4 m detrás del paramento, y la del fondo
-            E.caja(0, FRENTE + 1.0, -0.32, 0.15, LOTE_D - FRENTE - 1.0, 2.4, "#d9d5cd", "casa"); E.caja(0, LOTE_D - 0.15, -0.32, LOTE_W, 0.15, 2.4, "#d9d5cd", "casa")
-            E.caja(LOTE_W - 0.15, FRENTE + 1.0, -0.32, 0.15, LOTE_D - FRENTE - 1.0, 2.4, "#d9d5cd", "casa")
-            E.caja(0.3, FRENTE + 0.2, -0.32, 1.2, 0.05, 1.6, "#3a3a3a", "casa")                            # reja del patio lateral
-            E.caja(LOTE_W - 0.3 - 1.4, FRENTE - 0.05, -0.32, 1.4, 0.05, 1.8, "#3a3a3a", "casa")           # reja de servicio
+            for bx, by, bw, bd in ((0, FRENTE + 1.0, 0.15, LOTE_D - FRENTE - 1.0), (0, LOTE_D - 0.15, LOTE_W, 0.15), (LOTE_W - 0.15, FRENTE + 1.0, 0.15, LOTE_D - FRENTE - 1.0)):
+                E.caja(bx, by, -0.32, bw, bd, 2.4, "#d9d5cd", "edif", "aplanado"); E.caja(bx - 0.03, by - 0.03, 2.08, bw + 0.06, bd + 0.06, 0.06, "#b9b3a8", "edif", "concreto_liso")   # barda con remate
+            for gx, gy, gw, gh in ((0.3, FRENTE + 0.2, 1.2, 1.7), (LOTE_W - 0.3 - 1.4, FRENTE - 0.05, 1.4, 1.9)):   # rejas del patio lateral y de servicio: marco y barrotes
+                for zz in (-0.2, gh - 0.38): E.caja(gx, gy, zz, gw, 0.04, 0.05, "#2a2a2a", "casa", "metal")
+                for k in range(int(gw / 0.11) + 1): E.caja(min(gx + gw - 0.025, gx + k * 0.11), gy + 0.008, -0.3, 0.022, 0.022, gh, "#2a2a2a", "casa", "metal")
+                E.caja(gx + gw - 0.16, gy - 0.02, 0.6, 0.1, 0.08, 0.16, "#8a8a8a", "casa", "acero")
         if detalle:
             for k in range(r.randint(2, 4)): E.arbusto(1.9 + r.random() * 2.2, 0.5 + r.random() * 2.6, 0.35 + r.random() * 0.3, 0.4 + r.random() * 0.5)
             if r.random() < 0.5: E.arbolito(2.0 + r.random() * 1.5, 1.2 + r.random() * 2.0, 2.6 + r.random() * 1.2)
-            E.caja((LOTE_W - W) / 2 + 0.6, FRENTE + 1.0, 6.9, 0.9, 0.4, 0.55, "#d8d8d8", "casa"); E.caja((LOTE_W - W) / 2 + 1.7, FRENTE + 1.0, 6.9, 0.9, 0.4, 0.55, "#d8d8d8", "casa")   # equipos de aire
-            E.caja((LOTE_W - W) / 2 + 5.2, FRENTE + 9.0, 6.9, 2.0, 1.0, 0.3, "#3a4d6a", "casa"); E.caja((LOTE_W - W) / 2 + 5.4, FRENTE + 10.1, 6.9, 1.6, 0.6, 0.6, "#c9c9c9", "casa")   # calentador solar
             E.caja(1.5, 0.3, -0.32, 0.12, 0.12, 1.1, "#3a3a3a", "casa"); E.caja(1.4, 0.2, 0.78, 0.32, 0.32, 0.22, "#2a2a2a", "casa")   # buzón y número
             for k in range(3): E.arbusto(LOTE_W - 2.5 + r.random() * 2.0, FRENTE + 16 + r.random() * 8, 0.5, 0.6)
             E.arbusto(1.0 + r.random() * 2, LOTE_D - 3 - r.random() * 4, 0.6, 0.8)
@@ -406,7 +368,7 @@ class Escena:
             if r.random() < 0.4: E.flores(LOTE_W - 2.8, FRENTE + 16 + r.random() * 6, 2.0, 1.2, 8)
             # frente: pérgola de cochera, medidores, interfón, tapete, macetas, balizas, llave, grava o agaves, seto, tambo de basura
             if r.random() < 0.55: E.techo_cochera(LOTE_W - 0.3 - 5.85, 0.0)
-            E.medidor_luz((LOTE_W - W) / 2 + 0.2, FRENTE - 0.1); E.interfon((LOTE_W - W) / 2 + 4.05, FRENTE - 0.05); E.tapete((LOTE_W - W) / 2 + 4.4, FRENTE - 0.6)
+            E.medidor_luz((LOTE_W - W) / 2 + 0.2, FRENTE - 0.1); E.tapete((LOTE_W - W) / 2 + 4.4, FRENTE - 0.6)
             E.maceta((LOTE_W - W) / 2 + 3.6, FRENTE - 0.5, 0.25, 0.45); E.maceta((LOTE_W - W) / 2 + 5.8, FRENTE - 0.5, 0.25, 0.45)
             for k in range(3): E.baliza_jardin(1.65, 0.6 + k * 1.6)
             E.llave_manguera(0.2, FRENTE + 0.6)
@@ -424,14 +386,14 @@ class Escena:
             if r.random() < 0.12 and LOTE_D - py0 > 7: E.alberca((LOTE_W - W) / 2 + 1.0, py0 + 4.0, 3.0, 5.0)
             if r.random() < 0.3: E.arbol_joven((LOTE_W - W) / 2 + 7.8, LOTE_D - 3.5, 2.6 + r.random())
             if r.random() < 0.12: E.perro((LOTE_W - W) / 2 + 4.0, py0 + 5.0)
-            # azotea: panel solar, antena, domo
-            if r.random() < 0.35: E.panel_solar((LOTE_W - W) / 2 + 1.0, FRENTE + 4.0); E.panel_solar((LOTE_W - W) / 2 + 2.8, FRENTE + 4.0)
-            if r.random() < 0.4: E.antena((LOTE_W - W) / 2 + 8.4, FRENTE + 1.2)
-            if r.random() < 0.3: E.domo((LOTE_W - W) / 2 + 4.5, FRENTE + 7.5)
+            # azotea: paneles solares en algunas casas (el tinaco, el calentador y las condensadoras van en la casa)
+            if r.random() < 0.35: E.panel_solar((LOTE_W - W) / 2 + 0.8, FRENTE + 4.2); E.panel_solar((LOTE_W - W) / 2 + 0.8, FRENTE + 6.3)
         for p in E.P: self.P.append([girar(p[0], rot, 0, 0, x0, y0), p[1], p[2], p[3], p[4], p[5]])
         for l in E.luces: px, py = girar([(l[0], l[1])], rot, 0, 0, x0, y0)[0]; self.luces.append([px, py, l[2], l[3], l[4]])
         for rm in E.ramas: (ax, ay), (bx, by) = girar([(rm[0], rm[1]), (rm[3], rm[4])], rot, 0, 0, x0, y0); self.ramas.append([ax, ay, rm[2], bx, by, rm[5], rm[6], rm[7], rm[8]])
         for cp in E.copas: (ax, ay), = girar([(cp[0], cp[1])], rot, 0, 0, x0, y0); self.copas.append([ax, ay] + cp[2:])
+        for it in E.inst: (ax, ay), = girar([(it[1], it[2])], rot, 0, 0, x0, y0); self.inst.append([it[0], ax, ay, round(it[3] + rot, 4)])
+        for a in E.arboles: (ax, ay), = girar([(a[1], a[2])], rot, 0, 0, x0, y0); self.arboles.append([a[0], ax, ay, round(a[3] + rot, 3), a[4], a[5]])
     def calle(self, x0, x1, y=0.0, noche=False, lotes=True, arbotantes=True, fachadas=SEQ, autos=0.4, gente=3, n_ini=0, arboles=True):
         """Calle tipo de 11 m con eje en y, lotes a los dos lados (frente en y ± 5.5), nogales cada 12.7 m en la orilla de la banqueta."""
         self.suelo(x0, y - 3.5, x1, y + 3.5, -0.47, COL["asfalto"]); self.caja(x0, y - 3.5, -0.47, x1 - x0, 7, 0.02, COL["asfalto"], "suelo", "suelo")
@@ -458,30 +420,48 @@ def girar(pts, rot, px, py, tx=0.0, ty=0.0):
     c, s = math.cos(rot), math.sin(rot)
     return [(round(px + (x - px) * c - (y - py) * s + tx, 3), round(py + (x - px) * s + (y - py) * c + ty, 3)) for x, y in pts]
 
-PARTE_MAX = 9_000_000      # bytes por archivo: Cloudflare no publica archivos de más de 25 MiB, y partes chicas cargan en paralelo
+PARTE_MAX = 6_000_000      # bytes por archivo: Cloudflare no publica archivos de más de 25 MiB, y partes chicas cargan en paralelo y de a poco
+def _es_detalle(p):
+    """Lo que el modelo 3D sólo dibuja de cerca (lo mismo que decide foto3d.js): gente, plantas, muebles y piezas chicas."""
+    pts, z, h, c, g, mat = p
+    if g in ("gente", "plantas", "muebles"): return True
+    if g == "suelo" or mat in ("suelo", "luz"): return False
+    cx = sum(q[0] for q in pts) / len(pts); cy = sum(q[1] for q in pts) / len(pts)
+    return sum(math.hypot(q[0] - cx, q[1] - cy) for q in pts) / len(pts) < 1.0 and h < 2.6
 def escribir_escena(nombre, d):
-    """Escribe la escena; si pesa más de PARTE_MAX, reparte prismas, ramas y copas en archivos <nombre>.pN.json y deja la lista en `partes`."""
+    """Escribe la escena. Si es grande, los prismas van en partes: `partes` (la base: suelo, calles, edificios; hace falta para el primer cuadro)
+    y `partes_det` (el detalle, ordenado por celdas de 64 m para que cada parte cubra una zona y se pueda ir cargando después)."""
     import glob
-    for viejo in glob.glob(os.path.join(OUT, nombre + ".p*.json")): os.remove(viejo)
+    for viejo in glob.glob(os.path.join(OUT, nombre + ".p*.json")) + glob.glob(os.path.join(OUT, nombre + ".d*.json")): os.remove(viejo)
     txt = json.dumps(d, separators=(",", ":"), ensure_ascii=False)
-    if len(txt.encode("utf-8")) <= PARTE_MAX:
+    if len(txt.encode("utf-8")) <= 2_500_000:
         open(os.path.join(OUT, nombre + ".json"), "w", encoding="utf-8").write(txt); return 0
-    partes = []; base = {k: v for k, v in d.items() if k not in ("prismas", "ramas", "copas")}
-    for clave in ("prismas", "ramas", "copas"):
-        lista = d.get(clave) or []; i = 0
+    base = {k: v for k, v in d.items() if k not in ("prismas", "ramas", "copas")}
+    P = d.get("prismas") or []; det = [p for p in P if _es_detalle(p)]; fijo = [p for p in P if not _es_detalle(p)]
+    det.sort(key=lambda p: (math.floor(p[0][0][0] / 192), math.floor(p[0][0][1] / 192), math.floor(p[0][0][0] / 64), math.floor(p[0][0][1] / 64)))
+    def trozos(lista, clave, prefijo):
+        nombres = []; i = 0
         while i < len(lista):
             trozo = []; peso = 0
             while i < len(lista) and peso < PARTE_MAX:
                 trozo.append(lista[i]); peso += len(json.dumps(lista[i], separators=(",", ":"))) + 1; i += 1
-            f = f"{nombre}.p{len(partes) + 1}.json"; partes.append(f)
+            f = f"{nombre}.{prefijo}{len(nombres) + 1}.json"; nombres.append(f)
             json.dump({clave: trozo}, open(os.path.join(OUT, f), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
-    base.update(prismas=[], ramas=[], copas=[], partes=partes)
+        return nombres
+    partes = trozos(fijo, "prismas", "p"); partes += trozos(d.get("ramas") or [], "ramas", "pr"); partes += trozos(d.get("copas") or [], "copas", "pc")
+    base.update(prismas=[], ramas=[], copas=[], partes=partes, partes_det=trozos(det, "prismas", "d"))
     json.dump(base, open(os.path.join(OUT, nombre + ".json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     return len(partes)
 def guardar(E, meta):
-    d = dict(prismas=E.P, luces=E.luces, ramas=E.ramas, copas=E.copas, **meta)
+    """Guarda la escena: prismas sueltos, luces, y las casas y los nogales como instancias (`inst` y `arboles`); la geometría de los tipos
+    de casa y de las variantes de nogal va una sola vez en casas.json y nogales.json (`usa` dice cuáles necesita la escena)."""
+    usa = (["casas"] if E.inst else []) + (["nogales"] if E.arboles else [])
+    d = dict(prismas=E.P, luces=E.luces, ramas=E.ramas, copas=E.copas, inst=E.inst, arboles=E.arboles, usa=usa, **meta)
     escribir_escena(E.nombre, d)
-    return dict(id=E.nombre, prismas=len(E.P), **{k: v for k, v in meta.items() if k != "vistas"}, vistas=meta.get("vistas", {}))
+    return dict(id=E.nombre, prismas=len(E.P), casas=len(E.inst), nogales=len(E.arboles), **{k: v for k, v in meta.items() if k != "vistas"}, vistas=meta.get("vistas", {}))
+def guardar_comunes():
+    json.dump(tipos_json(), open(os.path.join(OUT, "casas.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    json.dump([dict(ramas=v["ramas"], copas=v["copas"]) for v in variantes()], open(os.path.join(OUT, "nogales.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
 
 INDICE = []
 def cam(az, el, zoom, dist, cx, cy, cz): return dict(az=az, el=el, zoom=zoom, dist=dist, cx=cx, cy=cy, cz=cz)
@@ -507,13 +487,9 @@ E.calle(-38.1, 38.1, 0.0, lotes=False, gente=2, arboles=False)
 for i in range(7):
     xa = -38.1 + i * LOTE_W
     E.nogal(xa, 6.4, 0.85 if i in (2, 3) else 1.0, alza=1.8 if i in (2, 3) else 0.0); E.nogal(xa, -6.4, 1.0)
-for i, f in enumerate(["Ladrillo", "Lamas", None, "Duela", "Cantera", "Hacienda"]):
-    xa = -38.1 + i * LOTE_W
-    if f: E.lote(f, xa, 5.5, 0.0, auto=i in (0, 4))
+for i, f in enumerate(["Ladrillo", "Lamas", "Horizonte", "Duela", "Cantera", "Hacienda"]):
+    E.lote(f, -38.1 + i * LOTE_W, 5.5, 0.0, auto=i in (0, 4))
 for i, f in enumerate(["Marco", "Concreto", "Celosía", "Horizonte", "Ladrillo", "Lamas"]): E.lote(f, -38.1 + (i + 1) * LOTE_W, -5.5, math.pi, auto=i in (1, 4))
-for p in C3D.MODELO["prismas"]:
-    if p[4] in ("arboles",): continue
-    E.P.append([[[x + (-38.1 + 2 * LOTE_W), y + 5.5] for x, y in p[0]], p[1], p[2], p[3], "casa", p[5]])
 E.auto(-38.1 + 2 * LOTE_W + 6.9, 6.1, math.pi / 2, "#f2f2f2"); E.persona(-38.1 + 2 * LOTE_W + 1.0, 4.2); E.persona(-38.1 + 2 * LOTE_W + 1.6, 4.0, 1.2, "#e9c46a")
 INDICE.append(guardar(E, dict(titulo="Modelo Nogal · fachada Horizonte", porque="La casa que se vende: 4 recámaras con baño, 243 m², y la fachada que la hace distinta de la de al lado. Con la vecina de ladrillo y la de duela se ve que no hay dos iguales.",
     hora="tarde", centro=[-6.35, 10, 3], dist=34, suelo_z=-0.32, contornos=0.55, bruma=[50, 160], cam=ojo((6.3, -11, 1.6), (-6.35, 11, 3.6), 50),
@@ -585,7 +561,7 @@ for f in FC["features"]:
         if max(us) - min(us) > 200:
             for k in range(int((max(us) - min(us)) / 45)):
                 if E.rnd.random() < 0.6: E.auto(min(us) + 10 + k * 45 + E.rnd.random() * 20, (min(vs) + max(vs)) / 2 - 2.5 + E.rnd.choice([0, 3.4]), 0.0 if E.rnd.random() < 0.5 else math.pi)
-INDICE.append(guardar(E, dict(titulo="La Nogalera desde el aire", porque="Las 1,105 casas entre 1,943 nogales, el bulevar, el club, los parques y la pista alrededor: el comprador entiende el tamaño y el orden del lugar en una sola imagen.",
+INDICE.append(guardar(E, dict(titulo="La Nogalera desde el aire", porque="Las casas entre los nogales, el bulevar, el club, los tres parques y la pista alrededor: el comprador entiende el tamaño y el orden del lugar en una sola imagen.",
     hora="tarde", centro=[-40, -20, 0], dist=1400, suelo_z=-0.32, contornos=0.3, bruma=[900, 2200], cam=cam(0.55, 0.62, -22, 1400, -40, -20, 0),
     vistas=dict(oriente=cam(0.55, 0.62, -22, 1400, -40, -20, 0), acceso=cam(0.05, 0.5, -20, 1200, -300, -150, 0), club=cam(0.9, 0.55, -17, 900, -250, -40, 0), cenital=cam(0.0, 1.5, -22, 1400, -40, -20, 0)))))
 
@@ -774,5 +750,6 @@ INDICE.append(guardar(E, dict(titulo="Las nueve fachadas", porque="Una cuadra co
     hora="tarde", centro=[0, 8, 3], dist=40, suelo_z=-0.32, contornos=0.5, bruma=[60, 180], cam=VF["f9_horizonte"], vistas=VF)))
 
 json.dump(INDICE, open(os.path.join(OUT, "index.json"), "w"), ensure_ascii=False, indent=1)
+guardar_comunes()
 if __name__ == "__main__":
     for e in INDICE: print(e["id"], e["prismas"], "prismas")

@@ -64,6 +64,7 @@ def pagina(slug, titulo, ojo, lede, cuerpo, sub=(), mapa=False, head="", script=
 <aside class="lateral" id="lateral">
   <div class="cabl"><a class="marca" href="/"><b>{NOMBRE}</b><span>Fraccionamiento en N6 · La Paz, Torreón</span></a><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-nav">Menú</button></div>
   <p class="estado">{VERSION}</p>
+  <p class="estado"><a href="/3d/">Recorrido 3D →</a></p>
   <p class="estado"><a href="/inicio/">Página del cliente →</a></p>
   <nav id="menu-nav" aria-label="Secciones del proyecto"><ul class="menu">{menu(slug, sub)}</ul></nav>
   <p class="pie">Anteproyecto. Lindero por confirmar con catastro. Mapas: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
@@ -192,6 +193,7 @@ def esquema_numeros(calle, q, S=3.2):
 
 # ======================= cifras comunes =======================
 QUEDAN = R["arboles"] - R["reubicar"]
+VIS = R.get("visitas") or dict(cajones=0, detalle=[], calle=N // 2)
 H_ARB = [a[3] for a in ARB]
 VENTA_COM = R["predio_comercial_m2"] * 6000
 VENTA_LOTES = R["venta"] - VENTA_COM
@@ -348,7 +350,7 @@ def resumen():
 {kpis([("Terreno", ha(GROSS), f"{f0(GROSS)} m² · La Paz, Torreón"), ("Casas", f0(N), f"lote típico de {R['lote_mediana']} m²"), ("Nogales que se quedan", f"{pct(QUEDAN/R['arboles'],0)}", f"{f0(QUEDAN)} de {f0(R['arboles'])}"),
        ("Venta", mill(MOD["venta_total"]), f"{f0(N)} lotes y {f0(R['predio_comercial_m2'])} m² de comercio, lista +{pct(FI.ESCALON_ETAPA, 0)} por etapa"), ("Obra", mill(OBRA_TOTAL), "urbanización, club, parques, acceso, agua e iluminación"),
        ("Para el dueño del terreno", f"{pct(X_DUENO)} de cada venta", f"{mill(MOD['dueno_total'])} en {MOD['fin_ventas']/12:.1f} años"), ("Operadora", f"${f0(FI.CUOTA_CASA)} · ${f0(FI.CUOTA_LOTE)}", "al mes por casa · por lote, más el agua")])}
-<p class="frase"><b>🚶 Caminar en el modelo 3D:</b> <a class="boton" href="/renders/foto/?escena=completo&amp;caminar=1">el fraccionamiento completo</a> <a class="boton" href="/renders/foto/?escena=fachadas&amp;caminar=1">la cuadra de las nueve fachadas</a> <a class="boton" href="/renders/foto/?escena=parque&amp;caminar=1">el parque</a> <span class="nota">flechas para avanzar, ratón para mirar.</span></p>
+<p class="frase" style="font-size:1.15rem"><b>Recorrido 3D:</b> <a class="boton" href="/3d/">entrar al modelo</a> <span class="nota">se abre con una toma aérea; con las flechas te mueves por todo el desarrollo, a pie, a 10 m o en dron, de día o de noche. Cada casa tiene su interior.</span></p>
 <p class="frase"><b>Así lo ve el cliente:</b> <a href="/inicio/">nogalera.capitaltorreon.com/inicio/</a>. La página de venta, con todos los renders, lo que incluye, los precios de la etapa 1 y el formulario que guarda a cada interesado en la base de datos (nombre, celular, correo, primera o segunda casa, crédito y qué tan rápido quiere comprar). Los prospectos se descargan desde <a href="/datos/#prospectos">Datos</a>.</p>
 <p class="frase">La propuesta al dueño: <b>${f0(PRECIO_FID)} por m² en fideicomiso: te damos el {pct(X_DUENO)} de cada venta.</b> Aportas el terreno, no pones un peso más, y cobras conforme se vende: {mill(DUENO_TOTAL)} a precio de arranque, {mill(MOD['dueno_total'])} con la lista subiendo por etapa. Cómo opera, en <a href="/numeros/">Números y fideicomiso</a>.</p>
 <h2 id="reglas">Las reglas del juego</h2>
@@ -432,7 +434,7 @@ def plan():
   </div>
   <div class="notas">
     <p><b>Lotes de 12.7 × 25.9 m (328 m²)</b> sobre la cuadrícula de nogales. Calles entre hileras; los árboles quedan en los linderos.</p>
-    <p><b>Un acceso</b> frente a la Calzada José Vasconcelos, con el mini súper antes de las plumas. <b>Club</b> en la hilera vacía; <b>2 parques</b> en las manzanas de nogales más grandes; <b>pista</b> de 3.3 km por el perímetro; <b>planta de tratamiento</b> en la punta oriente.</p>
+    <p><b>Un acceso</b> frente a la Calzada José Vasconcelos, con el mini súper antes de las plumas. <b>Club</b> en la hilera vacía; <b>{len(PARQUES)} parques</b> repartidos a lo largo ({", ".join(x.replace("Parque ", "") for x in PARQUES)}), cada uno con sus cajones de visitas; <b>pista</b> de 3.3 km por el perímetro; <b>planta de tratamiento</b> en la punta oriente.</p>
   </div>
 </section>
 """
@@ -476,12 +478,22 @@ def calles():
 <li><b>Todo por debajo de la banqueta:</b> agua, luz, fibra, riego y drenaje van ordenados en la sección, cada uno en su franja, para abrir sin romper lo demás.</li>
 <li><b>Cruces elevados</b> ({C['mesas']}): mesas de concreto de 3.5 m con rampas 1:10 en el bulevar y frente al club. Los niños cruzan al parque a nivel de banqueta.</li>
 </ul>
+<h2 id="visitas">Dónde se estacionan las visitas</h2>
+<p><b>La regla:</b> cada casa guarda sus dos autos en su cochera; la calle es de las visitas. Hay tres lugares para dejar el auto, del más cercano al más lejano.</p>
+{tabla([("Frente a la casa que visitas", f"≈ {f0(VIS['calle'])}", "En la calle, de un solo lado (el arroyo de 7 m deja libre el paso). Entre cochera y cochera cabe un auto: uno por cada dos casas, pintado en la guarnición.")]
+       + [(e(n), f0(c), "En batería de 2.5 × 5 m, remetidos en el costado del parque: no estorban la calle." if "Parque" in n else "Para el salón, el gimnasio y las canchas." if n == "Club" else "Antes de las plumas: proveedores, visitas que esperan y clientes del súper.") for n, c in VIS["detalle"]],
+       ["Dónde", "Cajones", "Cómo"], "spec", ("<b>Cajones marcados (sin contar la calle)</b>", f"<b>{f0(VIS['cajones'])}</b>", f"uno por cada {N / VIS['cajones']:.1f} casas; con la calle, {f0(VIS['cajones'] + VIS['calle'])}"))}
+<ul>
+<li><b>En el bulevar no se estaciona nadie:</b> es la calle de paso y lleva el camellón con el sendero.</li>
+<li><b>Fiestas y reuniones grandes:</b> el salón del club tiene su estacionamiento y el del acceso está a 200 m; el reglamento pide avisar a la caseta para dirigir a las visitas a los cajones de los parques.</li>
+<li><b>Tres parques, tres bolsas de cajones:</b> ninguna casa queda a más de {f0(R['dist_verde_max_m'])} m de un parque con bahías de visitas.</li>
+</ul>
 <h2 id="presupuesto">Lo que cuestan las calles</h2>
 {partidas(["Terracerías", "Calles"])}
 <p class="nota">Precios de 2026 sin IVA, de referencia. El detalle de todas las redes está en <a href="/servicios/">Servicios</a>.</p>
 """
     pagina("calles", "Calles y direcciones", "04 · Calles y direcciones", "Ocho calles largas con nombre de árbol, nueve transversales con nombre de ave y una dirección de una palabra y un número.", cuerpo,
-           [("nombres", "Nombres y direcciones"), ("numeros", "Cómo van los números"), ("secciones", "Secciones de calle"), ("presupuesto", "Lo que cuestan")])
+           [("nombres", "Nombres y direcciones"), ("numeros", "Cómo van los números"), ("secciones", "Secciones de calle"), ("visitas", "Visitas: dónde se estacionan"), ("presupuesto", "Lo que cuestan")])
 
 # ======================= CASA =======================
 def casa():

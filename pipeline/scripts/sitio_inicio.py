@@ -102,7 +102,7 @@ def inicio():
 <body>
 <header class="cab"><div class="ancho">
   <a class="marca" href="/inicio/"><b>{NOMBRE}</b><span>La Paz · Torreón</span></a>
-  <nav class="nav" aria-label="Secciones"><a href="#huerta">La huerta</a><a href="#casa">La casa</a><a href="#dia">Un día aquí</a><a href="#noches">Las noches</a><a href="#precios">Precios</a><a class="boton" href="#brochure">Descargar el brochure</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#huerta">La huerta</a><a href="#casa">La casa</a><a href="#dia">Un día aquí</a><a href="#noches">Las noches</a><a href="#precios">Precios</a><a href="/3d/">Recorrido 3D</a><a class="boton" href="#brochure">Descargar el brochure</a></nav>
 </div></header>
 
 <section class="hero">
@@ -171,7 +171,7 @@ def inicio():
   <ul class="incluye rev">
     <li><b>Seguridad 24 horas</b><p>Barda perimetral con cámaras cada 60 m, acceso con pórtico, caseta, reja y control de visitas por app. Guardias y rondín las 24 horas.</p></li>
     <li><b>Agua propia, a presión</b><p>Dos pozos, cisterna y una red calculada esquina por esquina: 3 kg/cm² en la regadera a cualquier hora. Planta de tratamiento propia; los nogales se riegan con agua tratada.</p></li>
-    <li><b>Club social y deportivo</b><p>Salón con oficinas, gimnasio de dos niveles, canchas de tenis y pádel, y dos parques dentro de la huerta.</p></li>
+    <li><b>Club social y deportivo</b><p>Salón con oficinas, gimnasio de dos niveles, canchas de tenis y pádel, y tres parques dentro de la huerta: uno con pérgola y fuente, uno deportivo y uno de juegos para los niños.</p></li>
     <li><b>La pista</b><p>3.3 km bajo los nogales, junto a la barda, con estaciones e iluminación: para correr o caminar sin salir del fraccionamiento.</p></li>
     <li><b>Calles de verdad</b><p>Bulevar de acceso con camellón de nogales, cruces elevados, banquetas anchas, alumbrado, fibra óptica y drenaje pluvial.</p></li>
     <li><b>Una operadora profesional</b><p>Mantenimiento, jardinería, pintura y seguridad con cuentas abiertas: cada mes sabes en qué se gasta tu cuota, y hay fondo de reserva.</p></li>
@@ -195,6 +195,16 @@ def inicio():
     <li><b>2 · La visita</b><p>Recorres la huerta con nosotros, eliges tu lote por su fachada y sus nogales, y te enseñamos la casa muestra.</p></li>
     <li><b>3 · El apartado</b><p>Apartas con un pago chico; firmas con el notario cuando tu crédito o tu plan está listo. Tu lote queda a tu nombre desde el primer día.</p></li>
   </ol>
+</div></section>
+
+<section id="recorrido" class="oscuro recorrido"><div class="ancho">
+  <div class="dos">
+    <div class="texto rev"><p class="ojo">Recorrido 3D</p><h2>Entra y camínalo.</h2>
+      <p class="lede">El modelo completo del fraccionamiento, casa por casa y nogal por nogal. Se abre con una toma aérea; con las flechas del teclado vuelas, bajas a la calle y caminas hasta la puerta de tu casa. De día, al atardecer o de noche.</p>
+      <div class="acciones"><a class="boton" href="/3d/">Abrir el recorrido 3D</a></div>
+      <p class="nota">Mejor en computadora. En el teléfono se maneja con el dedo.</p></div>
+    <a class="rev vistazo" href="/3d/" aria-label="Abrir el recorrido 3D">{foto_c("completo-aereo").replace("<a ", "<span ").replace("</a>", "</span>")}</a>
+  </div>
 </div></section>
 
 <section id="galeria"><div class="ancho">
