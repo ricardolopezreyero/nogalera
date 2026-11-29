@@ -41,6 +41,11 @@ button, select { font: inherit; color: inherit; }
 #ayuda .x { float: right; cursor: pointer; opacity: 0.7; border: 0; background: none; padding: 0 0 0 0.5rem; }
 #estado { position: fixed; left: 50%; transform: translateX(-50%); top: max(4.2rem, env(safe-area-inset-top)); padding: 0.3rem 0.8rem; font-size: 0.75rem; pointer-events: none; transition: opacity 0.4s; }
 #estado:empty { display: none; }
+/* letrero de dónde vas: chico y pegado abajo, como la placa de la esquina */
+#calle { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 0.55rem); padding: 0.28rem 0.85rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  background: #1d4a35; color: #f6f3ea; border: 1px solid rgba(246, 243, 234, 0.75); outline: 0.2rem solid #1d4a35; pointer-events: none; white-space: nowrap; max-width: calc(100vw - 2rem); overflow: hidden; text-overflow: ellipsis; }
+#calle:empty { display: none; }
+@media (max-width: 46rem) { #calle { font-size: 0.6875rem; } }
 /* carga */
 #carga { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0e120f url("/inicio/img/c/completo-aereo.jpg") center / cover no-repeat; transition: opacity 0.9s; }
 #carga::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 18, 15, 0.55), rgba(14, 18, 15, 0.88)); }
@@ -73,9 +78,10 @@ button, select { font: inherit; color: inherit; }
 <div id="ayuda" class="panel"><button class="x" id="cerrar-ayuda" aria-label="Cerrar">✕</button>
   <b>Cómo moverte</b><br><kbd>↑</kbd><kbd>↓</kbd> avanzar y retroceder<br><kbd>←</kbd><kbd>→</kbd> girar · arrastra para mirar<br><kbd>Q</kbd><kbd>E</kbd> bajar y subir · rueda: acercar<br><kbd>Shift</kbd> más rápido · <kbd>F</kbd> pantalla completa</div>
 <div id="abajo" class="panel" role="toolbar" aria-label="Altura y lugares">
+  <div id="calle" aria-live="polite"></div>
   <button class="b" data-modo="pie">A pie</button><button class="b" data-modo="alto">10 m</button><button class="b" data-modo="dron">Dron</button><button class="b on" data-modo="aerea">Toma aérea</button>
   <span class="sep"></span><span class="t">Ir a</span>
-  <button class="b" data-lugar="entrada">Entrada</button><button class="b" data-lugar="bulevar">Bulevar</button><button class="b" data-lugar="casa">Una casa</button><button class="b" data-lugar="sala">Su sala</button><button class="b" data-lugar="parque">Parque</button><button class="b" data-lugar="juegos">Juegos</button><button class="b" data-lugar="club">Club</button>
+  <button class="b" data-lugar="entrada">Entrada</button><button class="b" data-lugar="paseo">Paseo</button><button class="b" data-lugar="banqueta">Banqueta</button><button class="b" data-lugar="pista">Pista</button><button class="b" data-lugar="bulevar">Bulevar</button><button class="b" data-lugar="casa">Una casa</button><button class="b" data-lugar="sala">Su sala</button><button class="b" data-lugar="parque">Parque</button><button class="b" data-lugar="juegos">Juegos</button><button class="b" data-lugar="club">Club</button>
 </div>
 <div id="palanca"><i></i></div>
 <div id="carga"><div><p style="letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--oro2);margin:0 0 .8rem">Recorrido 3D</p><h1 class="serif">La Nogalera</h1><p>Más de mil casas entre nogales de cuarenta años. Entra, vuela y camina por todo el desarrollo.</p><div id="barra"><i></i></div><small id="paso">Descargando el modelo…</small></div></div>
@@ -141,7 +147,7 @@ function ponModo(m) {
 document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { ponModo(b.dataset.modo); cv.focus(); }));
 function ir(d, nombre) { viaje = { de: { ...C }, a: d, t: 0, dur: Math.min(2.4, 0.8 + Math.hypot(d.x - C.x, d.y - C.y, d.z - C.z) / 400) }; orbita.activo = false; if (nombre) $("lugar").textContent = nombre; }
 function ojoDe(v) { const sa = Math.sin(v.az), ca = Math.cos(v.az), ce = Math.cos(v.el), se = Math.sin(v.el); return { x: v.cx - sa * ce * v.dist, y: v.cy - ca * ce * v.dist, z: v.cz + se * v.dist, az: v.az, el: v.el }; }
-const LUGAR = { entrada: ["entrada", "La entrada"], bulevar: ["bulevar", "Bulevar Nogal"], casa: ["casa", "Una casa"], sala: ["casa_interior", "La sala de la casa"], parque: ["parque", "Parque Garza"], juegos: ["parque_juegos", "Parque Quetzal · los juegos"], club: ["club", "El club"] };
+const LUGAR = { paseo: ["paseo", "Paseo de entrada"], banqueta: ["banqueta", "Por la banqueta"], pista: ["pista", "La pista para correr"], entrada: ["entrada", "La entrada"], bulevar: ["bulevar", "Bulevar Nogal"], casa: ["casa", "Una casa"], sala: ["casa_interior", "La sala de la casa"], parque: ["parque", "Parque Garza"], juegos: ["parque_juegos", "Parque Quetzal · los juegos"], club: ["club", "El club"] };
 document.querySelectorAll("[data-lugar]").forEach(b => b.addEventListener("click", () => {
   const [v, nombre] = LUGAR[b.dataset.lugar], vista = (esc.vistas || {})[v]; if (!vista) return;
   const o = ojoDe(vista); o.z = Math.max(1.4, o.z); ir(o, nombre); modo = o.z < 4 ? "pie" : o.z < 25 ? "alto" : "dron";
@@ -226,6 +232,22 @@ function orbitar(dt) {
   C.az = Math.atan2(o.cx - C.x, o.cy - C.y); C.el = Math.atan2(o.h * 0.92, o.r);
 }
 let tAnt = performance.now(), tQuieto = 0, tLento = 0, nCuadros = 0, tMide = performance.now();
+/* el letrero de abajo: por qué calle vas (y la esquina), el bulevar, la entrada o el kilómetro de la pista. Sale de `calles` del modelo */
+let calleTxt = "", tCalle = 0;
+function dondeVoy() {
+  const K = esc && esc.calles; if (!K || C.z > 45 || orbita.activo) return "";
+  const x = C.x, y = C.y, [ua, vl] = K.acceso, en = (tr, v) => tr.some(t => v > t[0] - 6 && v < t[1] + 6);
+  const junto = (lista, v, eje) => { let m = null; for (const n in lista) { const d = Math.abs(lista[n][0] - v); if (d < 13 && en(lista[n][1], eje) && (!m || d < m[1])) m = [n, d]; } return m ? m[0] : ""; };
+  const entre = (lista, v, eje) => { let a = null, b = null; for (const n in lista) { if (!en(lista[n][1], eje)) continue; const u = lista[n][0]; if (u <= v && (!a || u > lista[a][0])) a = n; if (u > v && (!b || u < lista[b][0])) b = n; } return a && b ? " · entre " + a + " y " + b : ""; };
+  if (Math.abs(x - ua) < 20 && y > vl - 45 && y < vl + 86) return y < vl + 4 ? "La Nogalera · entrada" : y < vl + 62 ? "Entrada · casetas" : "Entrada · calle Garza";
+  let dp = 1e9, km = 0, ac = 0; const P = K.pista || [];
+  for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)), d = Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); if (d < dp) { dp = d; km = ac + t * Math.sqrt(l2); } ac += Math.sqrt(l2); }
+  if (dp < 2.6) return "Pista para correr · km " + (km / 1000).toFixed(1) + " de " + (ac / 1000).toFixed(1);
+  const b = K.bulevar; if (b && x > b[0] && x < b[1] && y > b[2] && y < b[3]) { const c = junto(K.cruces, x, y); return "Bulevar Nogal" + (c ? " esquina " + c : entre(K.cruces, x, y)); }
+  for (const n in K.largas) { const [v, tr] = K.largas[n]; if (Math.abs(y - v) < 5.6 && en(tr, x)) { const c = junto(K.cruces, x, y); return "Calle " + n + (c ? " esquina " + c : entre(K.cruces, x, y)); } }
+  for (const n in K.cruces) { const [u, tr] = K.cruces[n]; if (Math.abs(x - u) < 5.6 && en(tr, y)) { const c = junto(K.largas, y, x); return "Calle " + n + (c ? " esquina " + c : entre(K.largas, y, x)); } }
+  return "";
+}
 function cuadro(t) {
   requestAnimationFrame(cuadro); const dt = Math.min(0.1, (t - tAnt) / 1000); tAnt = t; let movio = false;
   if (orbita.activo) { orbitar(dt); movio = true; }
@@ -244,6 +266,7 @@ function cuadro(t) {
     }
   }
   if (movio) { tQuieto = 0; sucio = true; } else tQuieto += dt;
+  if (t - tCalle > 220) { tCalle = t; const txt = dondeVoy(); if (txt !== calleTxt) { calleTxt = txt; $("calle").textContent = txt; } }
   // quieto: unos cuadros por segundo para que las hojas se muevan con el viento; al detenerse, un cuadro con la sombra al día
   tLento += dt; const animar = !movio && tQuieto > 0.4 && tLento > 0.09;
   if (!sucio && !animar) return; if (animar) tLento = 0;

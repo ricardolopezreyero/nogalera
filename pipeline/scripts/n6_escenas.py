@@ -17,6 +17,7 @@ FACH = {  # cuerpo PB, cuerpo PA
 SEQ = ["Cantera", "Ladrillo", "Lamas", "Marco", "Hacienda", "Concreto", "Celosía", "Duela", "Horizonte"]
 W, PB_D, PA_D, FRENTE, LOTE_W, LOTE_D = 9.0, 12.0, 15.0, 5.5, 12.7, 25.8
 
+from n6_marco import GIRO_CALLES     # las calles del plano quedan 0.738° giradas respecto al marco de servicios.json; con esto u corre exacto por las calles largas
 N_VAR, N_VAR_ALTOS = 14, 3              # variantes de nogal: normales y de copa alzada (para despejar una fachada)
 _VARIANTES = []
 def variantes():
@@ -127,9 +128,9 @@ class Escena:
             self.caja(min(x, x + s * brazo), y - 0.05, h - 0.1, brazo, 0.1, 0.1, COL["poste"], "luz")
             self.caja(x + s * brazo - 0.3 if s > 0 else x - brazo - 0.0, y - 0.15, h - 0.25, 0.6, 0.3, 0.15, COL["luz"] if noche else "#e6e6e6", "luz", "luz" if noche else "")
             if noche: self.luz(x + s * brazo, y, h - 0.3, 2.6)
-    def auto(self, x, y, rot=0.0, color=None):
+    def auto(self, x, y, rot=0.0, color=None, z0=-0.32):
         """Auto compacto de 4.5 m: carrocería baja, cofre, cabina con cristales oscuros, cajuela, defensas, faros, espejos y llantas."""
-        c = color or self.rnd.choice(COL["auto"]); z = -0.32
+        c = color or self.rnd.choice(COL["auto"]); z = z0
         R = lambda dx, dy, zz, w, d, h, col, mat="": self.caja(x + dx, y + dy, z + zz, w, d, h, col, "autos", mat, rot=rot, px=x, py=y)
         R(0.15, 0.08, 0.32, 4.2, 1.7, 0.55, c)                                   # carrocería
         R(0.15, 0.0, 0.42, 4.2, 1.85, 0.3, c)                                    # ensanche de los costados
@@ -458,7 +459,7 @@ def guardar(E, meta):
     usa = (["casas"] if E.inst else []) + (["nogales"] if E.arboles else [])
     d = dict(prismas=E.P, luces=E.luces, ramas=E.ramas, copas=E.copas, inst=E.inst, arboles=E.arboles, usa=usa, **meta)
     escribir_escena(E.nombre, d)
-    return dict(id=E.nombre, prismas=len(E.P), casas=len(E.inst), nogales=len(E.arboles), **{k: v for k, v in meta.items() if k != "vistas"}, vistas=meta.get("vistas", {}))
+    return dict(id=E.nombre, prismas=len(E.P), casas=len(E.inst), nogales=len(E.arboles), **{k: v for k, v in meta.items() if k not in ("vistas", "rotulos", "faros", "calles")}, vistas=meta.get("vistas", {}))
 def guardar_comunes():
     json.dump(tipos_json(), open(os.path.join(OUT, "casas.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     json.dump([dict(ramas=v["ramas"], copas=v["copas"]) for v in variantes()], open(os.path.join(OUT, "nogales.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
@@ -498,7 +499,7 @@ INDICE.append(guardar(E, dict(titulo="Modelo Nogal · fachada Horizonte", porque
 # ---------- 3 · Vista aérea del fraccionamiento (geometría real) ----------
 FC = json.load(open(f"{DAT}/confort.geojson")); SV = json.load(open(f"{DAT}/servicios.json")); ARB = json.load(open(f"{DAT}/arboles_confort.json"))
 LIM = next(f for f in FC["features"] if f["properties"]["capa"] == "limite"); _cs = LIM["geometry"]["coordinates"][0]
-_lon0 = sum(c[0] for c in _cs) / len(_cs); _lat0 = sum(c[1] for c in _cs) / len(_cs); _t = math.radians(SV["geo"]["th"])
+_lon0 = sum(c[0] for c in _cs) / len(_cs); _lat0 = sum(c[1] for c in _cs) / len(_cs); _t = math.radians(SV["geo"]["th"] + GIRO_CALLES)
 def uv(lon, lat):
     x = (lon - _lon0) * math.cos(math.radians(_lat0)) * 111320.0; y = (lat - _lat0) * 110574.0
     return x * math.cos(_t) + y * math.sin(_t), -x * math.sin(_t) + y * math.cos(_t)
@@ -670,7 +671,7 @@ for i, xx in enumerate(range(-140, 150, 13)): E.nogal(xx + E.rnd.uniform(-0.6, 0
 for i in range(11): E.lote(SEQ[(i + 3) % 9], -70 + i * LOTE_W, 14 + 25.8, math.pi, auto=False, detalle=False)
 for xx, c in ((-18, "#9b2226"), (-10, "#2a9d8f"), (12, "#f4f1de"), (40, "#3d5a80")): E.persona(xx, E.rnd.uniform(-1.5, 1.5), 1.7, c)
 E.cil(28, 0.8, 0.3, -0.34, 0.5, "#e9c46a", "gente", n=6); E.cil(28, 0.8, 0.18, 0.16, 0.9, "#222222", "gente", n=6); E.cil(28.7, 0.8, 0.35, -0.34, 0.7, "#222222", "gente", n=8); E.cil(27.3, 0.8, 0.35, -0.34, 0.7, "#222222", "gente", n=8)
-INDICE.append(guardar(E, dict(titulo="La pista, 3.3 km bajo los nogales", porque="Correr o caminar a la sombra, sin salir del fraccionamiento, con la barda y la ronda al lado. Vende el estilo de vida y la seguridad en una sola toma.",
+INDICE.append(guardar(E, dict(titulo="La pista, 3.4 km bajo los nogales", porque="Correr o caminar a la sombra, sin salir del fraccionamiento, con la barda y la ronda al lado. Vende el estilo de vida y la seguridad en una sola toma.",
     hora="tarde", centro=[0, 0, 1.8], dist=34, suelo_z=-0.32, contornos=0.55, bruma=[40, 160], cam=ojo((-36, 0.4, 1.7), (40, -0.5, 2.5), 58),
     vistas=dict(corredor=ojo((-36, 0.4, 1.7), (40, -0.5, 2.5), 58), alta=ojo((-40, -30, 20), (10, 4, 2), 55), barda=ojo((-20, 16, 1.7), (20, -4, 2.5), 60)))))
 

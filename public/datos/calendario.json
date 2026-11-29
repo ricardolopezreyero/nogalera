@@ -37,7 +37,7 @@
   "inicio": 2,
   "fin": 4,
   "responsable": "Inversionista",
-  "descripcion": "Monto ($568 millones de obra, nunca más de $246 millones a la vez), 15 % anual y calendario de aportaciones por etapa."
+  "descripcion": "Monto ($570 millones de obra, nunca más de $248 millones a la vez), 15 % anual y calendario de aportaciones por etapa."
  },
  {
   "fase": "Acuerdos",
@@ -189,7 +189,7 @@
   "inicio": 8,
   "fin": 33,
   "responsable": "Constructor desarrollador",
-  "descripcion": "Los 357 nogales que estorban se trasplantan en época de reposo; los nogales iluminados y las balizas van etapa por etapa."
+  "descripcion": "Los 360 nogales que estorban se trasplantan en época de reposo; los nogales iluminados y las balizas van etapa por etapa."
  },
  {
   "fase": "Obra",
@@ -253,7 +253,7 @@
   "inicio": 49,
   "fin": 50,
   "responsable": "Idea y desarrollo",
-  "descripcion": "51 lotes al precio de lista, cuando el inversionista ya recuperó."
+  "descripcion": "49 lotes al precio de lista, cuando el inversionista ya recuperó."
  },
  {
   "fase": "Operación",

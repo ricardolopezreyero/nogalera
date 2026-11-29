@@ -339,7 +339,7 @@ def resumen():
             ("servicios", "Servicios", "Drenaje pluvial y sanitario, planta de tratamiento, agua, luz y fibra, con especificaciones y presupuesto."),
             ("agua", "Agua: pozos, red y presión", "Dónde van los dos pozos, la red con su presión en cada esquina, la planta de tratamiento y el drenaje pluvial, dibujados."),
             ("iluminacion", "Iluminación", f"{f0(LZ['puntos'])} puntos de luz, cada uno en su lugar y con su clave: arbotantes, nogales iluminados, balizas y acceso."),
-            ("pista", "Pista y gimnasio", "La pista de 3.3 km bajo los nogales, con estaciones y vueltas, y el gimnasio del club social."),
+            ("pista", "Pista y gimnasio", "La pista de 3.4 km bajo los nogales, con estaciones y vueltas, y el gimnasio del club social."),
             ("numeros", "Números y fideicomiso", "Cómo opera el fideicomiso, qué recibe cada quien y el flujo de efectivo mes a mes."),
             ("porque", "Por qué $522 por m²", "Siete razones con números: es el máximo que el proyecto aguanta y más de lo que el dueño obtendría por cualquier otra vía."),
             ("inversionista", "Para el inversionista", "Por qué conviene poner la obra: capital máximo, mes en que recupera, rendimiento, escenarios, garantías y la hoja de una página."),
@@ -434,7 +434,7 @@ def plan():
   </div>
   <div class="notas">
     <p><b>Lotes de 12.7 × 25.9 m (328 m²)</b> sobre la cuadrícula de nogales. Calles entre hileras; los árboles quedan en los linderos.</p>
-    <p><b>Un acceso</b> frente a la Calzada José Vasconcelos, con el mini súper antes de las plumas. <b>Club</b> en la hilera vacía; <b>{len(PARQUES)} parques</b> repartidos a lo largo ({", ".join(x.replace("Parque ", "") for x in PARQUES)}), cada uno con sus cajones de visitas; <b>pista</b> de 3.3 km por el perímetro; <b>planta de tratamiento</b> en la punta oriente.</p>
+    <p><b>Un acceso</b> frente a la Calzada José Vasconcelos, con el mini súper antes de las plumas. <b>Club</b> en la hilera vacía; <b>{len(PARQUES)} parques</b> repartidos a lo largo ({", ".join(x.replace("Parque ", "") for x in PARQUES)}), cada uno con sus cajones de visitas; <b>pista</b> de 3.4 km por el perímetro; <b>planta de tratamiento</b> en la punta oriente.</p>
   </div>
 </section>
 """
@@ -444,11 +444,14 @@ def plan():
 # ======================= CALLES =======================
 def calles():
     C = SV["calles"]
+    try: URB = json.load(open(os.path.join(DAT, "urbano.json")))
+    except Exception: URB = {}
+    PS = dict(R["paseo"], macetones=URB.get("macetones", 0), orejas_3d=URB.get("orejas", R["paseo"]["orejas"]))
     por_calle = {}
     for p in LOTES: por_calle[p["dir"].rsplit(" ", 1)[0]] = por_calle.get(p["dir"].rsplit(" ", 1)[0], 0) + 1
     cuerpo = f"""
 {kpis([("Calles largas", "8", "nombre de árbol, de sur a norte"), ("Transversales", "9", "nombre de ave, de poniente a oriente"), ("Calles", f"{f1(C['L_total']/1000)} km", f"{f1(C['L_largo']/1000)} largas · {f1(C['L_cruce']/1000)} transversales · {f1(C['L_bul']/1000)} bulevar"),
-       ("Sección", "11 m", "7 m de arroyo y 2 banquetas de 2 m"), ("Bulevar Nogal", "30 m", "2 arroyos, camellón con sendero"), ("Cruces elevados", f"{C['mesas']}", "en el bulevar y frente al club"), ("Velocidad", "30 km/h", "en todo el fraccionamiento")])}
+       ("Sección", "11 m", "6 m de arroyo y 2 banquetas de 2.5 m, con 1.7 m libres"), ("Bulevar Nogal", "30 m", "2 arroyos, camellón con sendero"), ("Cruces elevados", f"{C['mesas']}", "en el bulevar y frente al club"), ("Velocidad", "30 km/h", "en todo el fraccionamiento")])}
 <figure><div class="dibujo">{plano_svg("calles", titulo="Calles con nombre")}</div><figcaption><b>Las calles largas llevan nombre de árbol y las transversales, de ave; las dos en orden alfabético.</b> Si sabes la letra, sabes dónde está la calle.</figcaption></figure>
 <h2 id="nombres">Nombres y direcciones</h2>
 <div class="dos">
@@ -472,15 +475,29 @@ def calles():
 <div class="scroll sec">{C['SEC_CALLE']}</div>
 <div class="scroll sec">{C['SEC_BUL']}</div>
 <ul>
-<li><b>Arroyo de 7.0 m</b> con 2 carriles de 3.5 m: se puede estacionar de un lado sin cerrar el paso. Concreto hidráulico de 15 cm (18 cm en el bulevar y el acceso) sobre base y subbase.</li>
-<li><b>Banquetas de 2 m</b> libres: los nogales quedan 85 cm adentro del lote, sobre el lindero. Rampas en todas las esquinas, radio de giro de 6 m (pasa el camión de bomberos).</li>
+<li><b>Arroyo de 6.0 m</b> con 2 carriles de 3.0 m, a 30 km/h. Con un auto estacionado quedan 3.8 m: pasa uno a la vez, y eso mismo baja la velocidad. Concreto hidráulico de 15 cm (18 cm en el bulevar y el acceso) sobre base y subbase.</li>
+<li><b>Banquetas de 2.5 m</b>: guarnición de 15 cm, franja de servicio de 60 cm y <b>{PS['seccion']['libre']:.2f} m libres</b> para caminar. Rampas en todas las esquinas, con radio de 2.5 m en la guarnición.</li>
 <li><b>Bulevar:</b> 2 arroyos de 7 m, camellón de 5.6 m con sendero de 2.4 m y 2 jardines de lluvia, banquetas de 5.2 m con los nogales.</li>
 <li><b>Todo por debajo de la banqueta:</b> agua, luz, fibra, riego y drenaje van ordenados en la sección, cada uno en su franja, para abrir sin romper lo demás.</li>
 <li><b>Cruces elevados</b> ({C['mesas']}): mesas de concreto de 3.5 m con rampas 1:10 en el bulevar y frente al club. Los niños cruzan al parque a nivel de banqueta.</li>
 </ul>
+<h2 id="banqueta">La banqueta es para caminar</h2>
+<p><b>La regla:</b> nada estorba en la banqueta libre. Todo lo que antes quedaba a media banqueta va ahora en una franja de servicio de 60 cm pegada a la guarnición, o fuera de la banqueta.</p>
+{tabla([("Arbotantes de calle", f0(PS['luminarias_movidas']), "Estaban a 4.6 m del eje, a media banqueta. Pasan a la franja de servicio, fuera de las cocheras y a más de 1.2 m de un tronco."),
+        ("Hidrantes", f0(PS['hidrantes_movidos']), "A la franja de servicio."),
+        ("Transformadores", f0(PS['transformadores_a_nicho']), "A un nicho de 1.7 × 1.3 m en el jardín del frente del lote más cercano (servidumbre), fuera de la banqueta."),
+        ("Señales, botes y registros de fibra", "todos", "En la franja de servicio."),
+        ("Nombre de la calle", f0(PS.get('macetones', 0)), "En macetones bajos de concreto con flores, en dos esquinas de cada cruce (las otras dos llevan la luminaria). Cada cruce tiene el nombre de sus dos calles, sin excepción; el bulevar lo lleva además en el camellón."),
+        ("Nogales en el paso", f0(PS.get('orejas_3d', PS['orejas'])), "Donde un tronco deja menos de 1.2 m, la banqueta sale 1.2 m al arroyo en 4 m de largo (oreja con bolardos) y se rodea por el lado de la calle. Todos llevan rejilla a nivel, que se puede pisar.")],
+       ["Qué", "Cuántos", "Dónde quedan"], "spec")}
+<ul>
+<li><b>Bahías de visitas:</b> los cajones de los parques se entran directo desde el arroyo y la banqueta pasa por detrás de los autos: nadie camina entre defensas.</li>
+<li><b>Pista de {f1(R['pista_km'])} km, continua.</b> Corre por la banda de 5 m junto a la barda, con 3 m de tartán, sin cruzar ninguna calle (las calles terminan en ella, con bolardos). Sólo tiene dos cruces con autos, los dos en la entrada y los dos a nivel de banqueta, con preferencia para quien corre: la mesa detrás de las plumas y la entrada del estacionamiento de visitas. Marca de distancia cada 100 m y baliza cada 20 m. Donde un nogal queda en el carril ({PS['nogales_en_pista']}), la pista se abre a toda la banda y lo rodea.</li>
+<li><b>Pendiente:</b> {PS['nogales_frente_cochera']} nogales de banqueta quedan justo frente a una cochera. La solución es voltear esa casa (cochera del otro lado), no quitar el árbol; falta decidirlo lote por lote.</li>
+</ul>
 <h2 id="visitas">Dónde se estacionan las visitas</h2>
 <p><b>La regla:</b> cada casa guarda sus dos autos en su cochera; la calle es de las visitas. Hay tres lugares para dejar el auto, del más cercano al más lejano.</p>
-{tabla([("Frente a la casa que visitas", f"≈ {f0(VIS['calle'])}", "En la calle, de un solo lado (el arroyo de 7 m deja libre el paso). Entre cochera y cochera cabe un auto: uno por cada dos casas, pintado en la guarnición.")]
+{tabla([("Frente a la casa que visitas", f"≈ {f0(VIS['calle'])}", "En la calle, de un solo lado (el arroyo de 6 m deja 3.8 m de paso). Entre cochera y cochera cabe un auto: uno por cada dos casas, pintado en la guarnición.")]
        + [(e(n), f0(c), "En batería de 2.5 × 5 m, remetidos en el costado del parque: no estorban la calle." if "Parque" in n else "Para el salón, el gimnasio y las canchas." if n.startswith("Club") else "Antes de las plumas: proveedores, visitas que esperan y clientes del súper.") for n, c in VIS["detalle"]],
        ["Dónde", "Cajones", "Cómo"], "spec", ("<b>Cajones marcados (sin contar la calle)</b>", f"<b>{f0(VIS['cajones'])}</b>", f"uno por cada {N / VIS['cajones']:.1f} casas; con la calle, {f0(VIS['cajones'] + VIS['calle'])}"))}
 <ul>
@@ -493,7 +510,7 @@ def calles():
 <p class="nota">Precios de 2026 sin IVA, de referencia. El detalle de todas las redes está en <a href="/servicios/">Servicios</a>.</p>
 """
     pagina("calles", "Calles y direcciones", "04 · Calles y direcciones", "Ocho calles largas con nombre de árbol, nueve transversales con nombre de ave y una dirección de una palabra y un número.", cuerpo,
-           [("nombres", "Nombres y direcciones"), ("numeros", "Cómo van los números"), ("secciones", "Secciones de calle"), ("visitas", "Visitas: dónde se estacionan"), ("presupuesto", "Lo que cuestan")])
+           [("nombres", "Nombres y direcciones"), ("numeros", "Cómo van los números"), ("secciones", "Secciones de calle"), ("banqueta", "La banqueta es para caminar"), ("visitas", "Visitas: dónde se estacionan"), ("presupuesto", "Lo que cuestan")])
 
 # ======================= CASA =======================
 def casa():

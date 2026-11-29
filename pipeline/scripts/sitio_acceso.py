@@ -91,7 +91,11 @@ def acceso():
 <ul>
 <li><b>Se queda:</b> plumas a {AC.CASETA_V} m para que la fila de la hora pico no salga a la calle; súper, estacionamiento de visitas y acopio de basura fuera de las plumas; retorno antes de la caseta; salida con la pluma arriba de 6:30 a 9:00 y cámara de placas.</li>
 <li><b>La calzada entra al proyecto.</b> Faltaba lo de afuera: carril de desaceleración de {AC.DESACEL} m para entrar por la derecha, bahía de vuelta izquierda de {AC.BAHIA} m para el que viene de Torreón y carril de aceleración de {AC.ACEL} m a la salida. Es proyecto vial con permiso municipal, y es lo que evita que la entrada se vuelva un cuello de botella en la calzada.</li>
-<li><b>Umbral con identidad:</b> muro de identidad de 3.0 m con el nombre en letras de acero, {AC.REJA} m de reja a cada lado para que desde la calzada se vean los nogales de la plaza, y un pórtico de {AC.PORTICO_H} m libres sobre los carriles (un camión de bomberos mide 4.2 m; una mudanza, 4.3).</li>
+<li><b>El nombre se ve tres veces antes de entrar.</b> «La Nogalera» va en letras de 1.3 m, encendidas de noche, sobre un muro de cantera de 3.4 m al oriente de la boca; en el muro del lindero poniente, para el que viene de Torreón; y en la trabe del pórtico, forrada de madera, de 30 m de claro entre dos hojas de cantera de 9 m, con {AC.PORTICO_H} m libres sobre los carriles (un camión de bomberos mide 4.2 m; una mudanza, 4.3). Después del muro sigue la reja, para que desde la calzada se vean los nogales de la plaza.</li>
+<li><b>Cada carril dice para quién es</b>, tres veces: pintado en el piso (Residentes, Visitas, Salida) con su flecha, en el letrero de la marquesina y en la raya de alto antes de la pluma. Las plumas y las dos casetas quedan bajo una marquesina de 27 × 10.5 m con plafón de madera y líneas de luz: el que llega de noche o con lluvia baja el vidrio bajo techo.</li>
+<li><b>Paseo de entrada para el que llega a pie:</b> 3.1 m de adoquín del lado oriente, del lindero hasta la calle Encino, separado de los carriles por una franja con bolardos, arbolitos y los postes, y de la pista por un seto. Lleva tótem de bienvenida, bancas, botes, luz peatonal cada 9 m y una puerta techada con torniquete e interfón a la altura de las casetas. La entrada al estacionamiento de visitas lo cruza a nivel de banqueta: el auto sube, el peatón no baja.</li>
+<li><b>La pista ya no cruza los carriles en el lindero.</b> Sube por las dos orillas del acceso y cruza por una mesa a nivel de banqueta detrás de las plumas, donde los autos van a vuelta de rueda. Por el hueco de las islas hay un cruce peatonal con refugio para ir del estacionamiento al súper.</li>
+<li><b>El mini súper se movió:</b> como estaba dibujado se salía del terreno por el lindero poniente. Queda dentro de la plaza, dando la cara al acceso, con su banqueta hasta la pista.</li>
 <li><b>Una caseta principal, no dos iguales:</b> de 3 × 6 m entre residentes y visitas, con baño, lockers, monitoreo y cristal laminado; la de salida es de 2 × 3 m. Bolardos fijos delante y detrás de cada una.</li>
 <li><b>Control sin fila:</b> el tag se lee a 10 m antes de la pluma (la pluma ya está abierta cuando el auto llega), cámara de placas en los 6 carriles, QR de la app para la visita registrada y lockers de paquetería en la plaza: el repartidor no entra. El segundo carril de visitas queda para proveedores y mudanzas.</li>
 <li><b>Peatones y bicis</b> tienen su puerta con torniquete de cuerpo completo y lector; el que llega caminando al súper entra desde adentro sin pasar por la caseta.</li>
@@ -114,7 +118,7 @@ def acceso():
 
 <h2 id="alzado">Alzado desde la calzada</h2>
 <div class="scroll sec alzado-acceso">{AC.alzado()}</div>
-<p>Lo que ve el que pasa por la calzada: el muro de identidad con el nombre, la reja con los nogales atrás, el pórtico con las letras y, al fondo, las casetas. Postes de 9 m en las dos orillas del acceso y el letrero iluminado (ya contados en <a href="/iluminacion/">Iluminación</a>).</p>
+<p>Lo que ve el que pasa por la calzada: el muro de cantera con el nombre encendido y su jardinera, las banderas, la reja con los nogales atrás, el pórtico con las letras y, al fondo, la marquesina de las casetas. Postes de 9 m en las dos orillas del acceso y el letrero iluminado (ya contados en <a href="/iluminacion/">Iluminación</a>).</p>
 
 <h2 id="control">Control y operación</h2>
 {tabla([("Residentes", "Tag RFID UHF en el parabrisas (uno por auto registrado); lectura a 10 m; la pluma abre antes de llegar. Si el tag falla, cámara de placas y lista blanca."),
@@ -138,7 +142,7 @@ def acceso():
 
 <h2 id="barda">La barda perimetral</h2>
 <figure><div class="scroll sec"><div class="dibujo">{plano_red_svg("Barda perimetral por tramos, cámaras cada 60 m, acceso, acceso de obra y salida de emergencia", _dib_barda, leyenda)}</div></div>
-<figcaption><b>{f0(barda_total)} m de barda y la pista por dentro.</b> Los 5 m de pista separan la barda de todos los lotes: ningún patio toca el muro, el rondín en bicicleta recorre los 3.3 km viendo el muro completo, y las {CAM_PERIM} cámaras en postes de 6 m miran a lo largo de él con analítica de cruce de línea.</figcaption></figure>
+<figcaption><b>{f0(barda_total)} m de barda y la pista por dentro.</b> Los 5 m de pista separan la barda de todos los lotes: ningún patio toca el muro, el rondín en bicicleta recorre los 3.4 km viendo el muro completo, y las {CAM_PERIM} cámaras en postes de 6 m miran a lo largo de él con analítica de cruce de línea.</figcaption></figure>
 {tabla(tramos, ["Tramo", "Solución", "Largo (m)", "Importe (MXN)"], "spec", ("<b>Total</b>", "", f"<b>{f0(barda_total)}</b>", f"<b>${f0((BT['sur'] - REJA_ACC) * 6800 + REJA_ACC * 9500 + (BT['poniente'] + BT['norte'] + BT['oriente']) * 5200)}</b>"))}
 <h3>Cómo está hecha</h3>
 <div class="scroll sec"><div class="dibujo">{corte_barda_svg()}</div></div>

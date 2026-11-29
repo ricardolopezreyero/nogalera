@@ -10,7 +10,7 @@ PIE_IMG = {"hero-noche": "La calle de noche: nogales iluminados desde abajo, arb
            "acceso-atardecer": "El acceso: pórtico, caseta y reja, al atardecer.", "acceso-noche": "El acceso de noche.", "acceso-adentro": "Entrando de noche: la calzada y el pórtico.",
            "bulevar-dia": "Bulevar Nogal: dos arroyos y un camellón con la hilera de nogales.", "bulevar-noche": "El bulevar de noche.", "bulevar-atardecer": "El bulevar y las cuadras al atardecer.",
            "parque-dia": "Parque Garza: una huerta que se quedó como parque.", "parque-pergola": "La pérgola del parque al atardecer.", "parque-noche": "El parque de noche, con la pista iluminada.",
-           "pista-tarde": "La pista de 3.3 km bajo los nogales, junto a la barda.", "pista-atardecer": "La pista al atardecer.", "club-tarde": "El club social: salón, gimnasio y plaza.", "club-noche": "El club de noche.",
+           "pista-tarde": "La pista de 3.4 km bajo los nogales, junto a la barda.", "pista-atardecer": "La pista al atardecer.", "club-tarde": "El club social: salón, gimnasio y plaza.", "club-noche": "El club de noche.",
            "interior-tarde": "Sala, comedor y cocina abiertos al portal y al jardín.", "interior-noche": "El interior al atardecer, con el jardín iluminado.", "interior-comedor": "El comedor y la cocina.",
            "portal-atardecer": "El portal y el jardín al atardecer.", "portal-noche": "El portal de noche."}
 LOTE_MIN = min(LOTES, key=lambda p: p["m2"]); PRECIO_MIN = precio_lote(LOTE_MIN) * LOTE_MIN["m2"]
@@ -112,7 +112,7 @@ def inicio():
       <p class="ojo">Preventa · Etapa 1 · Oriente de Torreón</p>
       <h1>Vivir entre nogales de cuarenta años.</h1>
       <p class="lede">{f0(N)} casas en una huerta de {ha(GROSS)} que se queda como huerta: {f0(QUEDAN)} nogales adultos en pie, calles bajo su sombra e iluminadas de noche, agua propia a presión y seguridad las 24 horas. Lujo de verdad, a un precio que sí se puede.</p>
-      <ul class="chips"><li>Lotes desde {mill(PRECIO_MIN, 2)}</li><li>Casa de {FI.M2_CASA:.0f} m² lista en 8 meses</li><li>Club, pista de 3.3 km y parques</li><li>A 15 minutos del oriente de Torreón</li></ul>
+      <ul class="chips"><li>Lotes desde {mill(PRECIO_MIN, 2)}</li><li>Casa de {FI.M2_CASA:.0f} m² lista en 8 meses</li><li>Club, pista de 3.4 km y parques</li><li>A 15 minutos del oriente de Torreón</li></ul>
     </div>
     <div class="hero-forma">{forma_brochure("forma-arriba")}</div>
   </div>
@@ -123,7 +123,7 @@ def inicio():
   <div><dt>Nogales adultos</dt><dd>{f0(QUEDAN)}<small>mapeados uno por uno, se quedan</small></dd></div>
   <div><dt>Hectáreas</dt><dd>{GROSS/1e4:,.0f}<small>una sola huerta, al oriente</small></dd></div>
   <div><dt>Casas</dt><dd>{f0(N)}<small>lotes de {LOTE_MIN['m2']:,.0f} a {max(p['m2'] for p in LOTES):,.0f} m²</small></dd></div>
-  <div><dt>Pista</dt><dd>3.3 km<small>bajo los nogales, iluminada</small></dd></div>
+  <div><dt>Pista</dt><dd>3.4 km<small>bajo los nogales, iluminada</small></dd></div>
   <div><dt>Fachadas</dt><dd>{len(NF.NOMBRES)}<small>una sola casa, nueve caras</small></dd></div>
   <div><dt>Seguridad</dt><dd>24 h<small>barda, cámaras y acceso con pórtico</small></dd></div>
 </dl></div></div>
@@ -154,7 +154,7 @@ def inicio():
 <section id="dia"><div class="ancho">
   <p class="ojo rev">Un día aquí</p><h2 class="rev">De la mañana a la noche.</h2>
   <div class="tres rev">
-    <div><span class="hora">7:30</span>{foto_c("completo-casa-frente", "Sales a correr por la pista, 3.3 km bajo los nogales, y regresas a desayunar en el portal.")}</div>
+    <div><span class="hora">7:30</span>{foto_c("completo-casa-frente", "Sales a correr por la pista, 3.4 km bajo los nogales, y regresas a desayunar en el portal.")}</div>
     <div><span class="hora">14:00</span>{foto_c("cuadra", "A mediodía la calle está en sombra completa: los niños van en bici al parque sin cruzar una sola avenida.")}</div>
     <div><span class="hora">21:00</span>{foto_c("calle-noche", "De noche, las lámparas bajas y los nogales iluminados. Caminas al club y regresas a la casa encendida.")}</div>
   </div>
@@ -172,7 +172,7 @@ def inicio():
     <li><b>Seguridad 24 horas</b><p>Barda perimetral con cámaras cada 60 m, acceso con pórtico, caseta, reja y control de visitas por app. Guardias y rondín las 24 horas.</p></li>
     <li><b>Agua propia, a presión</b><p>Dos pozos, cisterna y una red calculada esquina por esquina: 3 kg/cm² en la regadera a cualquier hora. Planta de tratamiento propia; los nogales se riegan con agua tratada.</p></li>
     <li><b>Club social y deportivo</b><p>Salón con oficinas, gimnasio de dos niveles, canchas de tenis y pádel, y tres parques dentro de la huerta: uno con pérgola y fuente, uno deportivo y uno de juegos para los niños.</p></li>
-    <li><b>La pista</b><p>3.3 km bajo los nogales, junto a la barda, con estaciones e iluminación: para correr o caminar sin salir del fraccionamiento.</p></li>
+    <li><b>La pista</b><p>3.4 km bajo los nogales, junto a la barda, con estaciones e iluminación: para correr o caminar sin salir del fraccionamiento.</p></li>
     <li><b>Calles de verdad</b><p>Bulevar de acceso con camellón de nogales, cruces elevados, banquetas anchas, alumbrado, fibra óptica y drenaje pluvial.</p></li>
     <li><b>Una operadora profesional</b><p>Mantenimiento, jardinería, pintura y seguridad con cuentas abiertas: cada mes sabes en qué se gasta tu cuota, y hay fondo de reserva.</p></li>
   </ul>

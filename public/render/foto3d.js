@@ -264,10 +264,13 @@ function centroRadio(pts) {
   let r = 0; for (const p of pts) r += Math.hypot(p[0] - cx, p[1] - cy); return [cx, cy, r / pts.length];
 }
 
+function enPoligono(x, y, P) {
+  let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c;
+}
 /* ---------- clasificación de materiales ---------- */
 const MAT_EXPL = { aplanado: "aplanado", ladrillo: "ladrillo", ladrillo_liso: "ladrillo_liso", cantera: "cantera", concreto_liso: "concreto_liso", metal: "metal", acero: "acero", madera: "madera",
-  vidrio: "vidrio", vidrio_lejos: "vidrio_lejos", luz: "luz", int: "interior", tela: "tela", piso: "piso", luz_int: "luz_int", azotea: "azotea", plastico: "plastico", panel: "panel", tierra: "tierra", adoquin: "adoquin", teja: "teja", lona: "lona" };
-const SUELOS = new Set(["pasto", "asfalto", "tierra", "adoquin", "concreto", "grava", "azotea", "piso"]);
+  vidrio: "vidrio", vidrio_lejos: "vidrio_lejos", luz: "luz", int: "interior", tela: "tela", piso: "piso", luz_int: "luz_int", azotea: "azotea", plastico: "plastico", panel: "panel", tierra: "tierra", adoquin: "adoquin", teja: "teja", lona: "lona", tartan: "tartan" };
+const SUELOS = new Set(["pasto", "asfalto", "tierra", "adoquin", "concreto", "grava", "azotea", "piso", "tartan"]);
 function clase(p) {
   const [pts, z, h, c, g, mat] = p;
   if (mat && MAT_EXPL[mat] && !(mat === "tierra" && g === "suelo")) return MAT_EXPL[mat];
@@ -299,7 +302,7 @@ function clase(p) {
 const _c = new THREE.Color();
 function tinte(k, hex) {
   _c.set(hex);
-  if (k === "pasto") _c.multiplyScalar(1.2); else if (k === "asfalto") _c.set(0x9a9a98); else if (k === "tierra" || k === "adoquin" || k === "concreto") _c.multiplyScalar(1.05);
+  if (k === "pasto") _c.multiplyScalar(1.2); else if (k === "asfalto") _c.set(0x9a9a98); else if (k === "tartan") _c.multiplyScalar(1.15); else if (k === "tierra" || k === "adoquin" || k === "concreto") _c.multiplyScalar(1.05);
   else if (k === "ladrillo") _c.set(0xffffff); else if (k === "cantera") _c.multiplyScalar(1.1); else if (k === "madera") _c.multiplyScalar(1.15); else if (k === "corteza") _c.multiplyScalar(1.7);
   else if (k === "vidrio") _c.multiplyScalar(0.8); else if (k === "arbusto" || k === "copa") _c.multiplyScalar(0.5);
   return [Math.min(255, Math.round(_c.r * 255)), Math.min(255, Math.round(_c.g * 255)), Math.min(255, Math.round(_c.b * 255))];
@@ -356,6 +359,7 @@ export class Foto3D {
     switch (k) {
       case "pasto": m = inyectar(std(Object.assign(t("pasto"), { roughness: 1 })), "suelo"); break;
       case "asfalto": m = inyectar(std(Object.assign(t("asfalto"), { roughness: 0.95 })), "suelo"); break;
+      case "tartan": m = inyectar(std({ roughness: 0.88, normalMap: TEX.asfalto[1] }), "suelo"); break;      // la pista: tartán rojo con el grano del asfalto
       case "tierra": case "grava": m = inyectar(std(Object.assign(t("tierra"), { roughness: 1 })), "suelo"); break;
       case "adoquin": m = inyectar(std(Object.assign(t("adoquin"), { roughness: 0.85 })), "suelo"); break;
       case "concreto": case "azotea": m = inyectar(std(Object.assign(t("concreto"), { roughness: 0.9 })), "suelo"); break;
@@ -387,13 +391,13 @@ export class Foto3D {
   sombrea(k) { return !(k === "vidrio" || k === "interior" || k === "tela" || k === "luz_int" || k === "mueble" || k === "piso" || SUELOS.has(k)); }
   /* ---------- carga ---------- */
   async cargar(esc) {
-    this.esc = esc; this.luces = (esc.luces || []).slice(); this.lamparas = []; this.pastos = []; this.clusters = []; this.detalles = []; this.verdes = []; this.matas = [];
+    this.esc = esc; this.luces = (esc.luces || []).slice(); this.lamparas = []; this.pastos = []; this.duros = new Map(); this.clusters = []; this.detalles = []; this.verdes = []; this.matas = [];
     this.scene = new THREE.Scene(); this.H = null; this.hojasMesh = null; this.nuecesMesh = null; this.lejosMesh = null; this.pastoMesh = null; this._lodPos = null;
     this.agregar(esc.prismas || []);
     this.tipos(esc.tipos || {}, esc.inst || []);
     this.arboles(esc.nogales || [], esc.arboles || []);
     for (const c of (esc.copas || [])) this.clusters.push([c[0], c[1], c[2], c[3], c[4], c[5], c[6].slice(0, 7), true]);
-    this.ramas(esc.ramas || []); this.suelo(); return this;
+    this.ramas(esc.ramas || []); this.suelo(); this.rotulos(esc.rotulos || []); this.faros(esc.faros || []); return this;
   }
   /* geometría fija: se reparte en celdas (base de 192 m, detalle de 64 m) y por clase de material. Se puede llamar varias veces (partes). */
   agregar(prismas) {
@@ -406,6 +410,11 @@ export class Foto3D {
       if (g === "arboles" && (this.esc.arboles || []).length && p[5] === "tronco") continue;      // el tronco de maqueta de un nogal instanciado
       const k = clase(p), [cx, cy, rad] = centroRadio(p[0]);
       if (k === "pasto") this.pastos.push([p[0], p[1] + p[2]]);
+      else if (SUELOS.has(k) && g === "suelo" && p[1] + p[2] > -0.5 && rad < 800) {             // piso duro (banqueta, asfalto, pista…): ahí no crece pasto aunque haya jardín debajo
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of p[0]) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+        const d = [x0, x1, y0, y1, p[1] + p[2], p[0].length === 4 && (Math.abs(p[0][0][0] - p[0][1][0]) < 0.01 || Math.abs(p[0][0][1] - p[0][1][1]) < 0.01) ? null : p[0]];
+        for (let gx = Math.floor(x0 / 8); gx <= Math.floor(x1 / 8); gx++) for (let gy = Math.floor(y0 / 8); gy <= Math.floor(y1 / 8); gy++) { const kk = gx + "|" + gy; let L = this.duros.get(kk); if (!L) { L = []; this.duros.set(kk, L); } L.push(d); }
+      }
       if (k === "copa" || k === "arbusto") { this.clusters.push([cx, cy, p[1] + p[2] / 2, rad, rad, p[2] / 2, p[3].slice(0, 7), rad >= 0.9]); this.matas.push(this.clusters[this.clusters.length - 1]); if (k === "arbusto") continue; }
       if (g === "luz" && (p[3] === "#e6e6e6" || p[3] === "#eaeaea") && p[0].length === 4) this.lamparas.push([cx, cy, p[1] - 0.15]);
       const verde = k === "copa" || k === "arbusto";
@@ -732,18 +741,99 @@ export class Foto3D {
     { const [ex, ey] = this.ojo(cam), d = Math.max(0.01, cam.dist), k = Math.min(1, 30 / d); this.acomodaLuces(ex + (cam.cx - ex) * k, ey + (cam.cy - ey) * k); }
     for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior || u.dentro) m.color.setScalar(0.6 + 0.4 * H.luces);
       if (u.interior) m.emissiveIntensity = 0.95 * u.interior * H.luces; else if (u.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (u.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (u.luz) m.emissiveIntensity = H.emis * H.luces; }
-    this.nocheMez = H.luces; this._lodPos = null;
+    this.nocheMez = H.luces; this._lodPos = null; this.noche(H.luces);
     const distRef = modo === "rt" || cam.fov ? Math.max(60, (cam.cz || 0) * 1.5) : Math.max(1, cam.dist);
     scene.fog = new THREE.FogExp2(H.nieblaCol, H.bruma * Math.min(1, 60 / distRef) * (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6)); this._brumaK = (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6);
     this.renderer.toneMappingExposure = H.expo; this.H = H;
   }
   acomodaLuces(cx, cy) {
     if (!this.pool || !this.pool.length) return; const H = this.H || { pl: 2.4, luces: 1 };
-    const calle = (this.esc.luces || []).length ? [] : this.lamparas.map(l => [l[0], l[1], l[2], 5.5, "#ffd9a0"]);
-    const masCerca = (L, n) => L.map(l => [(l[0] - cx) * (l[0] - cx) + (l[1] - cy) * (l[1] - cy), l]).sort((a, b) => a[0] - b[0]).slice(0, n);
+    const calle = (this.esc.luces || []).length ? [] : (this._faros && this._faros.length ? this._faros : this.lamparas.map(l => [l[0], l[1], l[2], 5.5, "#ffd9a0"]));
+    const masCerca = (L, n) => L.map(l => [((l[0] - cx) * (l[0] - cx) + (l[1] - cy) * (l[1] - cy)) / (l[3] * l[3]), l]).sort((a, b) => a[0] - b[0]).slice(0, n);
     const nCalle = Math.min(calle.length, Math.ceil(this.pool.length / 2)), cerca = masCerca(calle, nCalle).concat(masCerca(this.luces, this.pool.length - nCalle));
     this.pool.forEach((pl, i) => { const c = cerca[i]; if (!c) { pl.intensity = 0; return; } const l = c[1]; pl.color.set(l[4] || 0xffd9a0); pl.intensity = (this._pl || 2.4) * l[3] * (this._luces || 1); pl.distance = l[3] * 12; pl.position.set(l[0], l[1], l[2]); });
     this._lucesPos = [cx, cy];
+  }
+  /* ---------- letreros con texto ----------
+     [texto, x, y, z, ancho, alto, rumbo de la cara, estilo]: z es el borde de abajo; estilos: calle (placa verde de nomenclatura), lugar (placa café),
+     carril (verde de señal), pista (roja), piso (pintado en el piso; el rumbo es hacia donde mira quien lo lee) y letras (letras sueltas que
+     se encienden de noche: el nombre de la entrada). Un lienzo por texto y estilo, y todos sus planos en una sola malla. */
+  rotulos(lista) {
+    if (this.rotGrupo) this.scene.remove(this.rotGrupo); this.rotGrupo = new THREE.Group(); this.scene.add(this.rotGrupo); this._rotMats = [];
+    const EST = { calle: { fondo: "#1d4a35", tinta: "#f6f3ea", marco: 1 }, lugar: { fondo: "#3b2f24", tinta: "#f3ead8", marco: 1 }, carril: { fondo: "#12512c", tinta: "#ffffff" }, pista: { fondo: "#7a2f22", tinta: "#ffffff" }, piso: { tinta: "#f4f1ea" }, letras: { tinta: "#f8f1dc" } };
+    const grupos = new Map();
+    for (const r of lista) { const k = r[0] + "|" + r[7] + "|" + (r[4] / r[5]).toFixed(1); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(r); }
+    for (const rs of grupos.values()) {
+      const [txt, , , , an, al, , est] = rs[0], e = EST[est] || EST.calle, asp = an / al, Hc = est === "letras" ? 256 : 128, Wc = Math.max(64, Math.min(4096, Math.round(Hc * asp)));
+      const cv = document.createElement("canvas"); cv.width = Wc; cv.height = Hc; const g = cv.getContext("2d"); g.clearRect(0, 0, Wc, Hc);
+      if (e.fondo) { g.fillStyle = e.fondo; g.fillRect(0, 0, Wc, Hc); if (e.marco) { g.strokeStyle = e.tinta; g.lineWidth = Hc * 0.035; g.strokeRect(Hc * 0.07, Hc * 0.07, Wc - Hc * 0.14, Hc - Hc * 0.14); } }
+      let px = Hc * (est === "letras" ? 0.98 : est === "piso" ? 0.92 : 0.6); const fuente = (p) => `${est === "letras" ? 600 : 700} ${p}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      try { g.letterSpacing = (est === "letras" ? px * 0.16 : px * 0.06) + "px"; } catch (_) { /* navegadores sin letterSpacing */ }
+      g.font = fuente(px); const libre = Wc - Hc * (e.fondo ? 0.36 : 0.04), w = g.measureText(txt).width; if (w > libre) { px *= libre / w; try { g.letterSpacing = (est === "letras" ? px * 0.16 : px * 0.06) + "px"; } catch (_) { } g.font = fuente(px); }
+      g.fillStyle = e.tinta; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, Wc / 2 + (est === "letras" ? px * 0.08 : px * 0.03), Hc * (est === "letras" ? 0.54 : 0.53));
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      const suelto = !e.fondo, mat = new THREE.MeshStandardMaterial({ map: tex, transparent: suelto, alphaTest: suelto ? 0.4 : 0, roughness: est === "letras" ? 0.35 : 0.7, metalness: est === "letras" ? 0.25 : 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0,
+        side: est === "piso" ? THREE.DoubleSide : THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+      mat.userData.rotulo = est; this._rotMats.push(mat);
+      const pos = [], uv = [], nor = [], idx = [];
+      for (const r of rs) {
+        const [, x, y, z, a, h, az] = r, c = Math.cos(az), s = Math.sin(az), i0 = pos.length / 3;
+        if (est === "piso") {                            // tendido en el piso: el renglón corre hacia la derecha de quien lo lee de frente
+          const rx = s, ry = -c;
+          for (const [du, dv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { pos.push(x + rx * du * a / 2 + c * dv * h / 2, y + ry * du * a / 2 + s * dv * h / 2, z); nor.push(0, 0, 1); uv.push((du + 1) / 2, (dv + 1) / 2); }
+        } else {                                         // de pie: la cara mira hacia `az`; a la derecha del que la ve queda (−sen az, cos az)·(−1)
+          const rx = -s, ry = c;
+          for (const [du, dv] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { pos.push(x + rx * du * a / 2, y + ry * du * a / 2, z + dv * h); nor.push(c, s, 0); uv.push((du + 1) / 2, dv); }
+        }
+        idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+      }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+      const m = new THREE.Mesh(geo, mat); m.receiveShadow = est !== "letras"; m.castShadow = false; this.rotGrupo.add(m);
+    }
+  }
+  /* ---------- luminarias de noche ----------
+     [x, y, z, tipo]: cada una deja su charco de luz en el piso (un plano con degradado, aditivo) y un halo en la cabeza; los focos de piso de los
+     nogales encienden la copa. Así todo el fraccionamiento se ve alumbrado desde cualquier distancia; los focos de verdad (los que dan sombra y
+     brillo a los materiales) son los más cercanos a la cámara (acomodaLuces). */
+  faros(lista) {
+    if (this.faroGrupo) this.scene.remove(this.faroGrupo); this.faroGrupo = new THREE.Group(); this.scene.add(this.faroGrupo); this._faros = []; this._faroMats = [];
+    if (!lista.length) return;
+    //            radio del charco, color, fuerza del foco, tamaño del halo
+    const TIPO = { calle: [10, 0xffc27a, 5.5, 1.1], bulevar: [12.5, 0xffc885, 6.5, 1.3], acceso: [12, 0xffd49c, 4.2, 1.4], peatonal: [7, 0xffbd72, 3.2, 0.9], baliza: [3.0, 0xffb768, 1.3, 0.45],
+      nogal: [3.2, 0xffbf7a, 2.4, 0], estac: [10, 0xffdcb0, 5.5, 1.1], cancha: [17, 0xf3f6ff, 8.5, 1.8], letrero: [3.6, 0xffe2bd, 2.6, 0.3], caseta: [9, 0xffe6c4, 4.5, 0] };
+    const disco = (f) => { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const g = cv.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); f(gr); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const texCharco = disco(gr => { gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.18, "rgba(255,255,255,0.62)"); gr.addColorStop(0.45, "rgba(255,255,255,0.22)"); gr.addColorStop(0.75, "rgba(255,255,255,0.05)"); gr.addColorStop(1, "rgba(255,255,255,0)"); });
+    const texHalo = disco(gr => { gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.12, "rgba(255,255,255,0.85)"); gr.addColorStop(0.3, "rgba(255,255,255,0.25)"); gr.addColorStop(1, "rgba(255,255,255,0)"); });
+    const validos = lista.filter(f => TIPO[f[3]]);
+    // charcos de luz
+    const mc = new THREE.MeshBasicMaterial({ map: texCharco, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 });
+    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), mc, validos.length), M4 = new THREE.Matrix4(), C = new THREE.Color();
+    validos.forEach((f, i) => { const t = TIPO[f[3]]; M4.makeScale(t[0], t[0], 1); M4.setPosition(f[0], f[1], f[3] === "cancha" ? -0.22 : -0.305); im.setMatrixAt(i, M4); C.set(t[1]).multiplyScalar(f[3] === "baliza" || f[3] === "nogal" ? 0.7 : f[3] === "acceso" ? 0.38 : f[3] === "cancha" || f[3] === "caseta" ? 0.6 : 1); im.setColorAt(i, C); this._faros.push([f[0], f[1], Math.max(0.35, f[2]), t[2], "#" + new THREE.Color(t[1]).getHexString()]); });
+    im.frustumCulled = false; im.renderOrder = 2; mc.userData.k = 0.8; this.faroGrupo.add(im); this._faroMats.push(mc);
+    // halos en la cabeza de cada luminaria, por tamaño
+    const porTam = new Map();
+    for (const f of validos) { const t = TIPO[f[3]]; if (!t[3]) continue; if (!porTam.has(t[3])) porTam.set(t[3], []); porTam.get(t[3]).push(f); }
+    for (const [tam, fs] of porTam) {
+      const pos = new Float32Array(fs.length * 3), col = new Float32Array(fs.length * 3);
+      fs.forEach((f, i) => { pos.set([f[0], f[1], f[2] - 0.02], i * 3); C.set(TIPO[f[3]][1]); col.set([C.r, C.g, C.b], i * 3); });
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      const mp = new THREE.PointsMaterial({ size: tam, map: texHalo, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false });
+      const p = new THREE.Points(g, mp); p.frustumCulled = false; p.renderOrder = 3; mp.userData.k = 1.0; this.faroGrupo.add(p); this._faroMats.push(mp);
+    }
+    // nogales con foco de piso: la copa encendida por abajo
+    const ng = validos.filter(f => f[3] === "nogal");
+    if (ng.length) {
+      const pos = new Float32Array(ng.length * 3); ng.forEach((f, i) => pos.set([f[0], f[1], 4.6], i * 3));
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      const mp = new THREE.PointsMaterial({ size: 10, map: texCharco, color: 0xffb46a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false });
+      const p = new THREE.Points(g, mp); p.frustumCulled = false; p.renderOrder = 3; mp.userData.k = 0.2; this.faroGrupo.add(p); this._faroMats.push(mp);
+    }
+    this.faroGrupo.visible = false;
+  }
+  /* enciende o apaga lo que sólo se ve de noche: charcos, halos y letreros (0 de día, 1 de noche) */
+  noche(k) {
+    if (this.faroGrupo) { this.faroGrupo.visible = k > 0.03; for (const m of (this._faroMats || [])) m.opacity = Math.min(1, m.userData.k * k); }
+    for (const m of (this._rotMats || [])) { const e = m.userData.rotulo; m.emissiveIntensity = (e === "letras" ? 2.4 : e === "carril" ? 0.9 : e === "piso" ? 0.05 : 0.4) * k; }
   }
   estadistica() {
     const out = {}; this.scene.traverse(m => { if (!m.isMesh || !m.visible) return; let v = true, o = m; while (o) { if (!o.visible) v = false; o = o.parent; } if (!v) return;
@@ -780,6 +870,9 @@ export class Foto3D {
         const a = poly[tri[ti][0]], b = poly[tri[ti][1]], c = poly[tri[ti][2]]; let r1 = rnd(), r2 = rnd(); if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
         const px = a[0] + (b[0] - a[0]) * r1 + (c[0] - a[0]) * r2, py = a[1] + (b[1] - a[1]) * r1 + (c[1] - a[1]) * r2, d = Math.hypot(px - ex, py - ey);
         if (d > R || rnd() > Math.max(0.15, 1 - d / R)) continue;
+        const L = this.duros.get(Math.floor(px / 8) + "|" + Math.floor(py / 8)); let tapado = false;
+        if (L) for (const h of L) { if (px > h[0] && px < h[1] && py > h[2] && py < h[3] && h[4] >= z - 0.03 && (!h[5] || enPoligono(px, py, h[5]))) { tapado = true; break; } }
+        if (tapado) continue;
         pts.push(px, py, z);
       }
       if (pts.length / 3 > tope) break;

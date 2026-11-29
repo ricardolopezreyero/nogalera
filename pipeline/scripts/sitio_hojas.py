@@ -103,7 +103,7 @@ def inversionista():
 <li><b>Un banco reparte.</b> El fideicomiso cobra cada escritura y aplica la prelación del contrato; nadie toca el dinero antes. Comité técnico con un asiento tuyo y veto sobre cambios de precio, de presupuesto de obra y de reparto.</li>
 <li><b>Colateral real.</b> Los {f0(N)} lotes están en el fideicomiso; mientras no recuperes, los lotes sin vender responden por tu capital. El terreno vale hoy {mill(TERRENO_V)} como huerta y mucho más urbanizado.</li>
 <li><b>Producto probado.</b> Lotes urbanizados de {R['lote_mediana']} m² en el oriente de Torreón, donde ya se venden a $3,500–3,750/m²; la lista arranca en ${f0(PRECIO_BASE)} y sube {pct(FI.ESCALON_ETAPA, 0)} por etapa. Ritmo del modelo: {TE.RITMO} lotes al mes, un fraccionamiento que ya existe en la zona en tamaño y precio.</li>
-<li><b>Lo que no se ve en otros: la diferenciación.</b> {f0(QUEDAN)} nogales adultos en pie, una sola casa con nueve fachadas, agua propia a presión y pista de 3.3 km bajo los árboles. Es lo que sostiene el precio y el ritmo frente a los fraccionamientos de la misma zona.</li>
+<li><b>Lo que no se ve en otros: la diferenciación.</b> {f0(QUEDAN)} nogales adultos en pie, una sola casa con nueve fachadas, agua propia a presión y pista de 3.4 km bajo los árboles. Es lo que sostiene el precio y el ritmo frente a los fraccionamientos de la misma zona.</li>
 </ul>
 
 <h2 id="calendario">Qué pones y cuándo lo recuperas</h2>
@@ -238,7 +238,7 @@ def comercializador():
 <li><b>Una sola casa, nueve fachadas.</b> El Modelo Nogal de {FI.M2_CASA:.0f} m² en dos plantas, con la fachada asignada a cada lote: la calle se ve pareja y rica, y no hay casas raras al lado.</li>
 <li><b>Agua propia a presión.</b> Dos pozos, cisterna y red calculada esquina por esquina: 3 kg/cm² en la regadera a cualquier hora, planta de tratamiento propia y nogales regados con agua tratada.</li>
 <li><b>Seguridad de verdad.</b> Barda perimetral con cámaras cada 60 m, acceso con pórtico, reja y control de visitas por app, guardias las 24 horas. Está dibujado y presupuestado, no prometido.</li>
-<li><b>Club, pista y parques desde la etapa 1.</b> Club social con gimnasio, club deportivo y la pista de 3.3 km bajo los nogales, que se ven en la primera visita.</li>
+<li><b>Club, pista y parques desde la etapa 1.</b> Club social con gimnasio, club deportivo y la pista de 3.4 km bajo los nogales, que se ven en la primera visita.</li>
 <li><b>Compra en etapa 1, compra {pct(LISTA[3] / LISTA[0] - 1, 0)} más barato.</b> La lista sube {pct(FI.ESCALON_ETAPA, 0)} por etapa; el lote de hoy vale más en cuanto abre la siguiente.</li>
 <li><b>Fideicomiso con banco.</b> El comprador escritura con un fiduciario, no con una inmobiliaria: su lote existe, está libre y el dinero de la obra está comprometido.</li>
 <li><b>La casa en 8 meses, al precio del mercado, con garantía.</b> El mismo proyecto construye la casa con molde y cuadrillas en serie: se entrega en 8 meses, cobra por avance y da garantía.</li>
