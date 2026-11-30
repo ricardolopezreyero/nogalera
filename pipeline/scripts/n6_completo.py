@@ -79,7 +79,7 @@ for k in range(int((cb - ca) / 4)): E.caja(ca + k * 4, v_frente(ca) - 30.1, -0.5
 for xa_, xb_ in ((ca, U_ACC + ACC.ANCHO[0] - 1.4), (U_ACC + 11.2, cb)):                 # banqueta de la calzada, abierta en la boca del acceso
     E.caja(xa_, v_frente(ca) - 16, -0.47, (xb_ - xa_) / math.cos(ANG_FRENTE), 13, 0.07, COL["banqueta"], "suelo", "suelo", rot=ANG_FRENTE, px=ca, py=v_frente(ca))
 for xx in range(int(ca), int(cb), 15):                                                    # arbolado de la calzada: un árbol joven en su cajete cada 15 m, fuera de la boca del acceso
-    if abs(xx - U_ACC) < 20: continue
+    if -45 < xx - U_ACC < 42: continue                                                     # ni frente a los muros con el nombre
     E.arbol_joven(xx, v_frente(xx) - 4.2, 3.2 + r.random()); E.caja(xx - 0.7, v_frente(xx) - 4.9, -0.4, 1.4, 1.4, 0.012, "#5a4632", "suelo", "tierra")
 
 # ---------- 2 · los lotes: cada uno con su casa, su fachada, cochera, jardín y bardas ----------
@@ -495,7 +495,7 @@ CS = next(caja_de(poly(f)) for f in capa("comunal") if "social" in f["properties
 ex, ey = U_CRUCE["Gaviota"], V_CALLE["Fresno"]                                        # una esquina tipo
 (kx, ky), krumbo = M.punto_en(T.eje, 1480.0)                                           # un tramo de la pista
 VC = dict(
-    entrada=ojo((U_ACC - 8, VL - 27, 1.8), (U_ACC + 3.5, VL + 26, 4.8), 62),
+    entrada=ojo((U_ACC - 7.5, VL - 15.5, 2.1), (U_ACC + 2.5, VL + 24, 5.6), 72),
     entrada_frontal=ojo((U_ACC - 1.4, VL - 52, 2.2), (U_ACC - 1.4, VL + 30, 5), 46),
     entrada_alta=ojo((U_ACC - 62, VL - 80, 34), (U_ACC + 2, VL + 34, 2), 55),
     entrada_muro=ojo((U_ACC + 46, VL - 19, 1.7), (U_ACC + 22, VL + 1, 2.4), 58),
