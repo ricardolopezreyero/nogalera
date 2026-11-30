@@ -64,6 +64,14 @@ export function luzSolar(hora, dia, aj) {
   };
   return H;
 }
+/* La misma luz que luzSolar, pero continua al cruzar el crepúsculo (luzSolar cambia de golpe del sol a la luna y el color de las nubes):
+   sirve para animar el paso de una hora a otra. En las horas de los botones (mañana, mediodía, tarde, atardecer, noche) da lo mismo que luzSolar. */
+export function luzSuave(hora, dia, aj) {
+  const h = ((hora % 24) + 24) % 24, H = luzSolar(h, dia, aj), n = H.nocheF, sm = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  if (n > 0.5) H.int *= sm(0.5, 0.95, n);                                           // la luna sube poco a poco
+  H.nubesCol = lerpC(lerpC(0xffb088, 0xffffff, sm(-1, 14, H.elev)).getHex(), 0x24304a, sm(0.25, 0.85, n)).getHex();
+  return H;
+}
 const COPAS = new Set(["#4f8f3c", "#5a9a44", "#467f36", "#5f9e4b", "#7fae5a", "#9bbf6a", "#6a9c4e"]);
 const ARBUSTOS = new Set(["#6f9a4a", "#5f8c42", "#8aa85e", "#4f7d3a"]);
 
@@ -736,12 +744,15 @@ export class Foto3D {
     const hemi = new THREE.HemisphereLight(H.hemi[0], H.hemi[1], H.hemi[2]); hemi.position.set(0, 0, 1); L.add(hemi);
     // luces de la escena (noche y atardecer): una alberca fija de focos que se acomoda en los puntos de luz más cercanos a la cámara
     this._modoLuz = modo || "foto"; this.pool = []; const nL = H.luces > 0.05 ? (modo === "rt" ? this.RT.luces : this.FOTO.luces) : 0;
-    for (let i = 0; i < nL; i++) { const pl = new THREE.PointLight(0xffd9a0, 0, 20, 2); L.add(pl); this.pool.push(pl); }
+    const nP = Math.max(nL, this._poolFijo && modo === "rt" ? this.RT.luces : 0);        // _poolFijo: los focos existen aunque sea de día (apagados), para no recompilar a media transición
+    for (let i = 0; i < nP; i++) { const pl = new THREE.PointLight(0xffd9a0, 0, 20, 2); L.add(pl); this.pool.push(pl); }
     this._pl = H.pl; this._luces = H.luces;
     { const [ex, ey] = this.ojo(cam), d = Math.max(0.01, cam.dist), k = Math.min(1, 30 / d); this.acomodaLuces(ex + (cam.cx - ex) * k, ey + (cam.cy - ey) * k); }
     for (const k in this._mats) { const m = this._mats[k], u = m.userData; if (u.interior || u.dentro) m.color.setScalar(0.6 + 0.4 * H.luces);
       if (u.interior) m.emissiveIntensity = 0.95 * u.interior * H.luces; else if (u.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (u.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (u.luz) m.emissiveIntensity = H.emis * H.luces; }
     this.nocheMez = H.luces; this._lodPos = null; this.noche(H.luces);
+    if (this._env && this._env !== env) this._env.dispose();
+    this._sky = sky; this._skyEsc = skyScene; this._env = env; this._hemi = hemi; this._aj = aj; this._dia = dia || this.dia || 285;
     const distRef = modo === "rt" || cam.fov ? Math.max(60, (cam.cz || 0) * 1.5) : Math.max(1, cam.dist);
     scene.fog = new THREE.FogExp2(H.nieblaCol, H.bruma * Math.min(1, 60 / distRef) * (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6)); this._brumaK = (this.esc.bruma && this.esc.bruma[1] ? 1 : 0.6);
     this.renderer.toneMappingExposure = H.expo; this.H = H;
@@ -753,6 +764,40 @@ export class Foto3D {
     const nCalle = Math.min(calle.length, Math.ceil(this.pool.length / 2)), cerca = masCerca(calle, nCalle).concat(masCerca(this.luces, this.pool.length - nCalle));
     this.pool.forEach((pl, i) => { const c = cerca[i]; if (!c) { pl.intensity = 0; return; } const l = c[1]; pl.color.set(l[4] || 0xffd9a0); pl.intensity = (this._pl || 2.4) * l[3] * (this._luces || 1); pl.distance = l[3] * 12; pl.position.set(l[0], l[1], l[2]); });
     this._lucesPos = [cx, cy];
+  }
+  /* ---------- cambio de hora animado (recorrido 3D) ----------
+     Mueve la hora sin rehacer la escena de luz: el sol y su color, el cielo, las nubes, las estrellas, la niebla, la exposición, las ventanas y las
+     luminarias cambian en su sitio, así que se puede llamar en cada cuadro. `calido` (0 a 1) baña la escena de luz dorada a mitad del trayecto;
+     `conAmbiente` rehace el reflejo del cielo (es lo caro: basta cada pocos cuadros). Antes de animar, `focosFijos(true)` deja los focos de noche
+     creados y apagados para que encenderlos no detenga el cuadro; al terminar, `focosFijos(false)`. */
+  horaSuave(hN, cam, calido, conAmbiente) {
+    if (!this.luzGrupo || !this._sky || this._modoLuz !== "rt") return this.iluminar(hN, cam, this._dia, this._aj, "rt");
+    const aj = this._aj || {}, H = luzSuave(hN, this._dia || 285, aj), u = this._sky.material.uniforms, c = Math.max(0, Math.min(1, calido || 0)), scene = this.scene, K = new THREE.Color(), W = new THREE.Color();
+    const tibio = (hex, oro, k) => K.set(hex).lerp(W.set(oro), k * c);
+    u.brillo.value = H.cieloBrillo; u.turbidity.value = H.turb + 2.5 * c; u.rayleigh.value = H.ray + 0.5 * c; u.mieCoefficient.value = H.mie + 0.006 * c; u.mieDirectionalG.value = H.mieG;
+    const Sl = H.cieloSol; u.sunPosition.value.set(Sl[0], Sl[2], -Sl[1]); u.showSunDisc.value = H.elev > -0.3 ? 1 : 0;
+    if (this.nubesMesh) { const cob = aj.nubes === undefined ? 0.5 : aj.nubes; this.nubesMesh.material.color.copy(tibio(H.nubesCol, 0xffc296, 0.4)); this.nubesMesh.material.userData.u.uOp.value = H.nubesOp; }
+    if (this.estrellas) { this.estrellas.material.opacity = Math.max(0, Math.min(1, (H.nocheF - 0.25) / 0.6)) * (1 - 0.7 * (aj.nubes === undefined ? 0.5 : aj.nubes)); this.estrellas.visible = this.estrellas.material.opacity > 0.02; }
+    const niebla = new THREE.Color().copy(tibio(H.nieblaCol, 0xf0c49a, 0.35));
+    if (this.sierras) this.sierras.forEach((m, i) => m.material.color.set(H.sierrasCol).lerp(niebla, i ? 0.42 : 0.62));
+    if (this.sol) { this.sol.color.copy(tibio(H.colSol, 0xffb060, 0.38)); this.sol.intensity = H.int; }
+    if (this._hemi) { this._hemi.color.copy(tibio(H.hemi[0], 0xf2bd92, 0.3)); this._hemi.groundColor.set(H.hemi[1]); this._hemi.intensity = H.hemi[2]; }
+    if (scene.fog) scene.fog.color.copy(niebla);
+    this.renderer.toneMappingExposure = H.expo * (1 + 0.07 * c); scene.environmentIntensity = H.env * (1 + 0.5 * c);
+    if (conAmbiente && this._skyEsc) { const v = this._env; this._env = this.pmrem.fromScene(this._skyEsc, 0, 1, 100000); scene.environment = this._env.texture; if (v) v.dispose(); }
+    this.H = H; this.horaNum = ((hN % 24) + 24) % 24; this._pl = H.pl; this._luces = H.luces;
+    if (this.pool && this.pool.length) { const p = this._lucesPos || this.ojo(cam); this.acomodaLuces(p[0], p[1]); }
+    for (const k in this._mats) { const m = this._mats[k], d = m.userData; if (d.interior || d.dentro) m.color.setScalar(0.6 + 0.4 * H.luces);
+      if (d.interior) m.emissiveIntensity = 0.95 * d.interior * H.luces; else if (d.luzInt) m.emissiveIntensity = 3.0 * H.luces; else if (d.vidrioLejos) m.emissiveIntensity = 1.5 * H.luces; else if (d.luz) m.emissiveIntensity = H.emis * H.luces; }
+    this.nocheMez = H.luces; this.noche(H.luces);
+  }
+  focosFijos(si, cam) {
+    if (!!this._poolFijo === !!si) return; this._poolFijo = !!si;
+    const hay = this.pool && this.pool.length > 0, hace = si || (this.H && this.H.luces > 0.05);
+    if (hay !== !!hace && this.luzGrupo) {                                           // crea o quita los focos sin tocar lo demás
+      if (hace) { for (let i = 0; i < this.RT.luces; i++) { const pl = new THREE.PointLight(0xffd9a0, 0, 20, 2); this.luzGrupo.add(pl); this.pool.push(pl); } const p = this._lucesPos || this.ojo(cam); this.acomodaLuces(p[0], p[1]); }
+      else { for (const pl of this.pool) this.luzGrupo.remove(pl); this.pool = []; }
+    }
   }
   /* ---------- letreros con texto ----------
      [texto, x, y, z, ancho, alto, rumbo de la cara, estilo]: z es el borde de abajo; estilos: calle (placa verde de nomenclatura), lugar (placa café),

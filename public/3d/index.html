@@ -128,9 +128,16 @@ async function iniciar() {
 }
 
 /* ---------- hora ---------- */
-function ponHora(h, sinPintar) {
+/* El cambio de hora es un recorrido: el sol va de una hora a la otra por el camino más corto, con arranque y llegada suaves, y la escena
+   se baña de luz dorada a mitad del trayecto. `deGolpe` lo pone sin animar (al cargar y después de una foto). */
+let paseo = null;
+function ponHora(h, deGolpe) {
   hora = h; document.querySelectorAll("[data-hora]").forEach(b => b.classList.toggle("on", b.dataset.hora === h));
-  F.iluminar(isNaN(+h) ? h : +h, camMotor(), 285, { nubes: 0.45 }, "rt"); sucio = true;
+  const destino = horaPreset(isNaN(+h) ? h : +h, 285);
+  if (deGolpe || F.horaNum === undefined || !F.H || F._modoLuz !== "rt") { paseo = null; F.iluminar(destino, camMotor(), 285, { nubes: 0.45 }, "rt"); sucio = true; return; }
+  const de = F.horaNum; let d = ((destino - de) % 24 + 36) % 24 - 12; if (Math.abs(d) < 0.02) return;
+  F.focosFijos(true, camMotor());
+  paseo = { de, d, t: 0, dur: Math.max(3.2, Math.min(8, 2.8 + 0.45 * Math.abs(d))), n: 0 };
 }
 document.querySelectorAll("[data-hora]").forEach(b => b.addEventListener("click", () => ponHora(b.dataset.hora)));
 
@@ -223,7 +230,7 @@ $("foto").addEventListener("click", async () => {
   const w = 2560, h = Math.round(2560 * innerHeight / innerWidth);
   try { const url = F.imagen({ cam: camMotor(), hora: isNaN(+hora) ? hora : +hora, w, h, ajustes: { nubes: 0.45 }, calidad: 0.93 }); const a = document.createElement("a"); a.href = url; a.download = "la-nogalera.jpg"; a.click(); aviso("Foto guardada", 2500); }
   catch (e) { aviso("No se pudo tomar la foto", 3000); }
-  F.H = null; F._lodPos = null; ponHora(hora); tamano();
+  F.H = null; F._lodPos = null; ponHora(hora, true); tamano();
 });
 
 /* ---------- cuadro ---------- */
@@ -265,12 +272,17 @@ function cuadro(t) {
       if (limites) { C.x = Math.max(limites[0] - 300, Math.min(limites[2] + 300, C.x)); C.y = Math.max(limites[1] - 300, Math.min(limites[3] + 300, C.y)); }
     }
   }
+  if (paseo) {                                         // la hora avanza: cada cuadro mueve el sol; el reflejo del cielo, cada tres
+    paseo.t = Math.min(1, paseo.t + dt / paseo.dur); const k = paseo.t, s = k * k * k * (k * (k * 6 - 15) + 10), fin = k >= 1;
+    F.horaSuave(paseo.de + paseo.d * s, camMotor(), Math.sin(Math.PI * k), fin || (paseo.n++ % 3) === 0); sucio = true;
+    if (fin) { paseo = null; F.focosFijos(false, camMotor()); }
+  }
   if (movio) { tQuieto = 0; sucio = true; } else tQuieto += dt;
   if (t - tCalle > 220) { tCalle = t; const txt = dondeVoy(); if (txt !== calleTxt) { calleTxt = txt; $("calle").textContent = txt; } }
   // quieto: unos cuadros por segundo para que las hojas se muevan con el viento; al detenerse, un cuadro con la sombra al día
   tLento += dt; const animar = !movio && tQuieto > 0.4 && tLento > 0.09;
   if (!sucio && !animar) return; if (animar) tLento = 0;
-  const t0 = performance.now(); F.rapido(camMotor(), cv.width, cv.height, movio); sucio = false;
+  const t0 = performance.now(); F.rapido(camMotor(), cv.width, cv.height, movio && !paseo); sucio = false;
   if (movio || tQuieto < 0.5) pintaPlano();
   // calidad automática: si el cuadro tarda, baja el detalle y luego la resolución; si sobra, los sube
   if (movio) {
@@ -283,7 +295,7 @@ function cuadro(t) {
   } else { tMide = t; nCuadros = 0; }
 }
 iniciar().catch(e => { console.error(e); paso("No se pudo cargar el modelo: " + (e.message || e)); });
-window.R3D = { C, motor: () => F, ponModo, ponHora };
+window.R3D = { C, motor: () => F, ponModo, ponHora, paseo: () => paseo };
 </script>
 </body>
 </html>
