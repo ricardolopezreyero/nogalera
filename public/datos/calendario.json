@@ -229,7 +229,7 @@
   "inicio": 11,
   "fin": 62,
   "responsable": "Constructor de casas",
-  "descripcion": "Arranca 2 meses después de cada venta; en el pico hay 196 casas en obra a la vez. 757 casas en total."
+  "descripcion": "Arranca 2 meses después de cada venta; en el pico hay 280 casas en obra a la vez. 1081 casas en total."
  },
  {
   "fase": "Fideicomiso",
@@ -261,15 +261,15 @@
   "inicio": 12,
   "fin": 120,
   "responsable": "Idea y desarrollo",
-  "descripcion": "Arranca con la primera etapa entregada; costo fijo de $320,000 al mes desde el mes 12. Sigue más allá del año 10."
+  "descripcion": "Arranca con la primera etapa entregada, con 30 % de la plantilla; completa ($2,214,000 al mes) cuando vive gente en 55 % de las casas. Sigue más allá del año 10."
  },
  {
   "fase": "Operación",
   "actividad": "Cobro de cuotas y agua",
-  "inicio": 21,
+  "inicio": 19,
   "fin": 120,
   "responsable": "Idea y desarrollo",
-  "descripcion": "Desde la primera casa habitada (mes 21): $1,500 por casa, $1,000 por lote baldío y el agua por tarifa."
+  "descripcion": "Desde la primera casa habitada (mes 19): $3,400 por casa, $1,400 mientras está en obra y el agua por tarifa."
  },
  {
   "fase": "Operación",

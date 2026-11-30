@@ -943,7 +943,7 @@
  },
  {
   "id": "completo",
-  "prismas": 223788,
+  "prismas": 223746,
   "casas": 2034,
   "nogales": 6705,
   "titulo": "El fraccionamiento completo",
@@ -972,13 +972,13 @@
   },
   "vistas": {
    "entrada": {
-    "az": 0.2137,
-    "el": -0.0553,
-    "zoom": -0.98,
-    "dist": 54.32,
-    "cx": -344.83011777526383,
-    "cy": -243.6437506072865,
-    "cz": 4.8
+    "az": 0.248,
+    "el": -0.0857,
+    "zoom": -0.31,
+    "dist": 40.9,
+    "cx": -345.83011777526383,
+    "cy": -245.6437506072865,
+    "cz": 5.6
    },
    "entrada_frontal": {
     "az": 0.0,

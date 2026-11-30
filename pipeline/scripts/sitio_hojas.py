@@ -2,22 +2,21 @@
 # Todo sale de n6_fideicomiso.py (MOD, CON, ESCEN) y de los datos del plano (LOTES, SV). Pesos de 2026, antes de impuestos.
 FL = MOD["flujo"]; ULT = FL[-1]
 TARIFA_AGUA = FI.AGUA_FIJA + FI.AGUA_M3 * FI.CONSUMO_M3
-COSTO_FIJO_DET = [("Seguridad 24 horas", "2 guardias por turno en la caseta y 1 rondín, 3 turnos (9 personas), con prestaciones", 168_000),
-                  ("Monitoreo y app", f"central de cámaras ({SV['calles']['camaras_perim']} perimetrales + acceso), app de visitas y tarjetas", 22_000),
-                  ("Administración", "gerente de la operadora, contador, cobranza y atención a vecinos", 70_000),
-                  ("Seguros y legal", "responsabilidad civil, áreas comunes, equipo", 20_000),
-                  ("Vehículo, radios y uniformes", "camioneta de rondín, combustible, radios, uniformes", 20_000),
-                  ("Oficina e imprevistos", "oficina en el acceso, papelería, contingencias", 20_000)]
-assert abs(sum(c for *_, c in COSTO_FIJO_DET) - FI.COSTO_FIJO_OPER) < 1
-COSTO_VAR_DET = [("Jardinería y riego de los nogales", 110), ("Pintura y reparaciones: bardas, mobiliario, pórtico, señales", 120), ("Alumbrado: energía y mantenimiento", 100),
-                 ("Planta de tratamiento: operador, energía, químicos, lodos", 80), ("Club, pista y canchas", 40), ("Barrido y basura de áreas comunes", 40), ("Tecnología y cobranza", 30)]
-assert abs(sum(c for _, c in COSTO_VAR_DET) - FI.COSTO_VAR_CASA) < 1
+AREAS = []
+for _a, *_ in FI.PLANTILLA:
+    if _a not in AREAS: AREAS.append(_a)
+COSTO_AREA = {a: sum(n * c for ar, _, n, c, _ in FI.PLANTILLA if ar == a) for a in AREAS}
+COSTO_VAR_DET = FI.VARIABLES
 COSTO_AGUA_DET = [("Energía de bombeo (pozos y presión de red)", 95), ("Cloración y análisis de laboratorio", 25), ("Operador y mantenimiento de equipos", 60), ("Depreciación de pozos, cisterna y red a 25 años", 120)]
 assert abs(sum(c for _, c in COSTO_AGUA_DET) - FI.COSTO_AGUA_CASA) < 1
 M_CUOTA_INI = next(f["mes"] for f in FL if f["cuota_ing"] > 0)
 M_OPER_POS = next((f["mes"] for f in FL if f["mes"] >= 12 and f["oper_margen"] > 0 and all(g["oper_margen"] > 0 for g in FL[f["mes"]:f["mes"] + 6])), None)
 NUEZ_ANIO = FI.N_NOGALES * FI.NUEZ_KG_ARBOL * FI.PRECIO_NUEZ
 VALOR_OPER = OPER_ANIO * 6                 # referencia: una administradora con contrato se vende a 6 veces su margen anual
+_ac = 0.0; OPER_ARRANQUE = 0.0                                         # lo más que la operadora llega a deber antes de sostenerse sola
+for _f in FL: _ac += _f["oper_margen"]; OPER_ARRANQUE = min(OPER_ARRANQUE, _ac)
+OP_ANUAL, OP_UNA = FI.oportunidades(N, MOD["venta_total"] / N); OP_MARGEN = sum(x[2] * x[3] for x in OP_ANUAL); OP_UNA_MARGEN = sum(x[2] * x[3] for x in OP_UNA)
+CASAS_LISTA = FI.casas_con_lista(MOD["ventas"], N)
 
 def operadora_html():
     """La sección de la operadora dentro de Números y fideicomiso."""
@@ -28,34 +27,51 @@ def operadora_html():
         anios.append((f"Año {a + 1}", f0(fa[-1]["casas"]), f0(fa[-1]["baldios"]), fm(sum(f["cuota_ing"] for f in fa)), fm(sum(f["agua_ing"] for f in fa)), fm(sum(f["nuez"] for f in fa)),
                       fm(sum(f["oper_costo"] for f in fa)), fm(sum(f["reserva"] for f in fa)), f"<b>{fm(sum(f['oper_margen'] for f in fa))}</b>"))
     casa_mes = [("Cuota de mantenimiento y seguridad", f"${f0(FI.CUOTA_CASA)}"), ("Agua: ${:,.0f} fijos + ${:,.0f}/m³ × {:,.0f} m³".format(FI.AGUA_FIJA, FI.AGUA_M3, FI.CONSUMO_M3), f"${f0(TARIFA_AGUA)}"),
-                ("<b>Total que paga una casa al mes</b>", f"<b>${f0(FI.CUOTA_CASA + TARIFA_AGUA)}</b>"), ("Lote baldío (sin agua)", f"${f0(FI.CUOTA_LOTE)}")]
+                ("<b>Total que paga una casa al mes</b>", f"<b>${f0(FI.CUOTA_CASA + TARIFA_AGUA)}</b>"), ("Mientras la casa está en obra (sin agua)", f"${f0(FI.CUOTA_LOTE)}")]
     return f"""
-<p><b>La cuota no es un gasto que se reparte: es una empresa.</b> La operadora, nuestra, firma un contrato de administración con el fraccionamiento y cobra <b>${f0(FI.CUOTA_CASA)} al mes por casa habitada</b> y <b>${f0(FI.CUOTA_LOTE)} por lote baldío</b> (desde que se escritura: el lote ya tiene calle, luz, barda y nogales regados), más <b>el agua por tarifa</b>. A cambio da seguridad las 24 horas, el fraccionamiento pintado y reparado, los nogales regados y podados, el alumbrado, la planta, el club y la pista. Lo que cuesta dar eso está medido abajo, partida por partida; lo que sobra es el margen de la operadora, y el 10 % de la cuota va a un fondo de reserva que es de los vecinos.</p>
-{kpis([("Cuota por casa", f"${f0(FI.CUOTA_CASA)}", "al mes, más el agua"), ("Cuota por lote baldío", f"${f0(FI.CUOTA_LOTE)}", "al mes, desde la escritura"), ("Agua", f"${f0(TARIFA_AGUA)}", f"${f0(FI.AGUA_FIJA)} fijos + ${f0(FI.AGUA_M3)}/m³, casa de 30 m³"),
-       ("Cobro mensual lleno", mill(ULT["cuota_ing"] + ULT["agua_ing"], 2), f"{f0(N)} casas, mes {ULT['mes']}"), ("Costo mensual lleno", mill(ULT["oper_costo"], 2), "seguridad, mantenimiento y agua"), ("Margen lleno", mill(ULT["oper_margen"], 2), f"al mes · {pct(ULT['oper_margen'] / (ULT['cuota_ing'] + ULT['agua_ing']), 0)} del cobro"),
+<p><b>Colonia premium: la cuota es alta porque compra mucho, y se ve.</b> La operadora, nuestra, firma un contrato de administración con el fraccionamiento y cobra <b>${f0(FI.CUOTA_CASA)} al mes por casa habitada</b> (${f0(FI.CUOTA_LOTE)} mientras la casa está en obra), más <b>el agua por tarifa</b>. La cuota no se fijó a ojo: sale de la plantilla de abajo, puesto por puesto. Son {FI.PERSONAS} personas trabajando para el fraccionamiento: {FI.PUESTOS_24H} puestos de seguridad cubiertos día y noche (cuatro de ellos, guardias que caminan las calles), gente que organiza actividades para los niños en los parques, instructores en el gimnasio, el jardín del frente de cada casa, concierge y todo pintado y reparado. Sobre ese costo van el 10 % del fondo de reserva, que es de los vecinos, y el {pct(FI.MARGEN_OPER, 0)} de la operadora.</p>
+{kpis([("Cuota por casa", f"${f0(FI.CUOTA_CASA)}", "al mes, más el agua"), ("Casa en obra", f"${f0(FI.CUOTA_LOTE)}", "al mes, de la compra a la entrega"), ("Agua", f"${f0(TARIFA_AGUA)}", f"${f0(FI.AGUA_FIJA)} fijos + ${f0(FI.AGUA_M3)}/m³, casa de 30 m³"),
+       ("Cobro mensual lleno", mill(ULT["cuota_ing"] + ULT["agua_ing"], 2), f"{f0(N)} casas, mes {ULT['mes']}"), ("Costo mensual lleno", mill(ULT["oper_costo"], 2), f"{FI.PERSONAS} personas, servicios y agua"), ("Margen lleno", mill(ULT["oper_margen"], 2), f"al mes · {pct(ULT['oper_margen'] / (ULT['cuota_ing'] + ULT['agua_ing']), 0)} del cobro"),
        ("Margen a 10 años", mill(OPER_10), f"{mill(OPER_ANIO)} al año en crucero"), ("Lo que vale la operadora", mill(VALOR_OPER), "a 6 veces su margen anual, con contrato")])}
 <div class="dos">
 <div>
 <h3>Lo que paga el vecino</h3>
-<div class="scroll sec">{tabla(casa_mes, ["", "Al mes"], "compacta")}
-<p>La cuota arranca al {pct(FI.rampa(FI.RAMPA[0]), 0)} en el mes {FI.RAMPA[0]} (con el acceso, la barda y la etapa 1; todavía no hay club ni pista) y sube parejo hasta el 100 % en el mes {FI.RAMPA[1]}, cuando ya está todo. Después se actualiza cada enero con la inflación, por reglamento. Para el comprador son cifras de un fraccionamiento privado con seguridad y club del oriente de Torreón, y el agua va al nivel de un recibo doméstico; la diferencia es que aquí se ve en qué se gasta.</p>
+<div class="scroll sec">{tabla(casa_mes, ["", "Al mes"], "compacta")}</div>
+<p>La cuota arranca al {pct(FI.rampa(FI.RAMPA[0]), 0)} en el mes {FI.RAMPA[0]} (con el acceso, la barda y la etapa 1; todavía no hay club ni pista) y sube parejo hasta el 100 % en el mes {FI.RAMPA[1]}, cuando ya está todo. Después se actualiza cada enero con la inflación, por reglamento. Son ${f0((FI.CUOTA_CASA + TARIFA_AGUA) * 12)} al año por casa, {pct((FI.CUOTA_CASA + TARIFA_AGUA) * 12 / (FI.PRECIO_CASA + MOD["venta_total"] / N), 1)} del valor de la casa con su terreno. Hay que validarla contra lo que cobran hoy los privados con club de Torreón antes de publicarla: es la cifra que más pesa en la venta.</p>
+<h3>Lo que incluye: el lujo que se nota</h3>
+<ul>{"".join(f"<li><b>{e(a)}:</b> {e(b)}.</li>" for a, b in FI.LUJOS)}</ul>
 <h3>El agua, cobrada bien</h3>
 <p>Los pozos, la cisterna, la red a presión y la planta son del fraccionamiento, y la operadora los opera. Cada casa paga un cargo fijo de ${f0(FI.AGUA_FIJA)} por la red y el bombeo más ${f0(FI.AGUA_M3)} por m³ medido; la casa típica (4 personas, {f0(FI.CONSUMO_M3 * 1000 / 30)} litros al día) paga ${f0(TARIFA_AGUA)}. Darle esa agua cuesta ${f0(FI.COSTO_AGUA_CASA)}:</p>
 {tabla([(c, f"${f0(v)}") for c, v in COSTO_AGUA_DET], ["Costo del agua por casa al mes", ""], "compacta", ("<b>Total</b>", f"<b>${f0(FI.COSTO_AGUA_CASA)}</b>"))}
 <p>Quedan ${f0(TARIFA_AGUA - FI.COSTO_AGUA_CASA)} por casa al mes ({pct((TARIFA_AGUA - FI.COSTO_AGUA_CASA) / TARIFA_AGUA, 0)}), que incluyen la reposición de los pozos y la red: el agua se paga sola y deja. El riego de los nogales comunes sale del agua tratada, no de la potable, y por eso no se cobra.</p>
 </div>
 <div>
-<h3>Lo que cuesta operar</h3>
-{tabla([(c, d, f"${f0(v)}") for c, d, v in COSTO_FIJO_DET], ["Costo fijo al mes (desde el mes 12)", "", ""], "fijo", ("<b>Total fijo</b>", "", f"<b>${f0(FI.COSTO_FIJO_OPER)}</b>"))}
-{tabla([(c, f"${f0(v)}") for c, v in COSTO_VAR_DET], ["Costo por casa habitada al mes", ""], "compacta", ("<b>Total por casa</b>", f"<b>${f0(FI.COSTO_VAR_CASA)}</b>"))}
-<p>Más ${f0(FI.COSTO_VAR_LOTE)} por lote baldío (limpieza y riego de sus nogales). El costo fijo es la seguridad y la administración: no depende de cuántas casas hay, y por eso la operadora pierde dinero los primeros meses (mes 12 a {M_OPER_POS or "—"}) y gana cada vez más conforme se llena. El presupuesto de <a href="/servicios/">Servicios</a> (${f0(SV['cuota_casa'])} por casa) es lo mínimo para que el fraccionamiento funcione; la operadora presupuesta más porque pinta, repara y repone, y porque es una empresa con nómina formal.</p>
+<h3>Lo que cuesta operar: la plantilla</h3>
+{tabla([(f"<b>{e(a)}</b>" if k == 0 else "", e(c), (f"{n:.0f} × ${f0(u)}" if n > 1 else ""), f"${f0(n * u)}") for a in AREAS for k, (ar, c, n, u, nota) in enumerate([x for x in FI.PLANTILLA if x[0] == a])]
+       + [("<b>Por área</b>", " · ".join(f"{e(a)} ${f0(v)}" for a, v in COSTO_AREA.items()), "", "")],
+       ["Área", "Puesto o servicio", "", "Al mes"], "fijo", ("<b>Plantilla completa</b>", f"con el fraccionamiento lleno: ${f0(FI.COSTO_FIJO_OPER / N)} por casa", "", f"<b>${f0(FI.COSTO_FIJO_OPER)}</b>"))}
+{tabla([(c, f"${f0(v)}") for c, v in COSTO_VAR_DET], ["Además, por cada casa habitada al mes", ""], "compacta", ("<b>Total por casa</b>", f"<b>${f0(FI.COSTO_VAR_CASA)}</b>"))}
+{tabla([("Plantilla, repartida entre todas las casas", f"${f0(FI.COSTO_FIJO_OPER / N)}"), ("Servicios por casa", f"${f0(FI.COSTO_VAR_CASA)}"), ("<b>Costo de atender una casa</b>", f"<b>${f0(FI.COSTO_CASA_LLENO)}</b>"), (f"Fondo de reserva de los vecinos ({pct(FI.FONDO_RESERVA, 0)} de la cuota)", f"${f0(FI.FONDO_RESERVA * FI.CUOTA_CASA)}"),
+        (f"Margen de la operadora ({pct((FI.CUOTA_CASA * (1 - FI.FONDO_RESERVA) - FI.COSTO_CASA_LLENO) / FI.CUOTA_CASA, 0)} de la cuota)", f"${f0(FI.CUOTA_CASA * (1 - FI.FONDO_RESERVA) - FI.COSTO_CASA_LLENO)}")],
+       ["De dónde sale la cuota", "Por casa al mes"], "compacta", ("<b>Cuota</b>", f"<b>${f0(FI.CUOTA_CASA)}</b>"))}
+<p>Un «puesto de 24 h» es un lugar cubierto día y noche todo el año (4.2 personas con descansos y vacaciones). La plantilla no se contrata toda el primer día: arranca al {pct(FI.PLANTA_INICIO, 0)} en el mes 12 y está completa cuando vive gente en el {pct(FI.PLANTA_LLENA, 0)} de las casas. Aun así la operadora pierde al principio (hasta el mes {M_OPER_POS or "—"}): necesita <b>{mill(-OPER_ARRANQUE, 1)}</b> de arranque, que salen de la utilidad de las casas. Más ${f0(FI.COSTO_VAR_LOTE)} al mes por cada casa en obra. El presupuesto de <a href="/servicios/">Servicios</a> (${f0(SV['cuota_casa'])} por casa) es lo mínimo para que el fraccionamiento funcione; esto es otra cosa: servicio de hotel.</p>
 <h3>La nuez</h3>
 <p>Los {f0(FI.N_NOGALES)} nogales de las áreas comunes siguen dando nuez: a {f0(FI.NUEZ_KG_ARBOL)} kg por árbol (están entre casas, no en huerta) y ${f0(FI.PRECIO_NUEZ)}/kg, son {mill(NUEZ_ANIO, 1)} cada octubre desde el año {FI.ANIO_NUEZ}, con {pct(FI.COSTO_NUEZ, 0)} de costo de cosecha. La nuez de los nogales de cada lote es del vecino.</p>
 </div>
 </div>
 <h3>La operadora año por año</h3>
-<div class="scroll sec">{tabla(anios, ["", "Casas", "Lotes baldíos", "Cuotas", "Agua", "Nuez", "Costo", "Reserva (vecinos)", "Margen"], "", ("<b>10 años</b>", "", "", f"<b>{mill(sum(f['cuota_ing'] for f in FL))}</b>", f"<b>{mill(sum(f['agua_ing'] for f in FL))}</b>", f"<b>{mill(sum(f['nuez'] for f in FL))}</b>", f"<b>{mill(sum(f['oper_costo'] for f in FL))}</b>", f"<b>{mill(sum(f['reserva'] for f in FL))}</b>", f"<b>{mill(OPER_10)}</b>"))}</div>
+<div class="scroll sec">{tabla(anios, ["", "Casas habitadas", "Casas en obra", "Cuotas", "Agua", "Nuez", "Costo", "Reserva (vecinos)", "Margen"], "", ("<b>10 años</b>", "", "", f"<b>{mill(sum(f['cuota_ing'] for f in FL))}</b>", f"<b>{mill(sum(f['agua_ing'] for f in FL))}</b>", f"<b>{mill(sum(f['nuez'] for f in FL))}</b>", f"<b>{mill(sum(f['oper_costo'] for f in FL))}</b>", f"<b>{mill(sum(f['reserva'] for f in FL))}</b>", f"<b>{mill(OPER_10)}</b>"))}</div>
 <p>Casas y lotes al cierre de cada año. La operadora es un negocio que no termina con las ventas: con el fraccionamiento lleno deja {mill(OPER_ANIO)} al año, todos los años, y una administradora con contrato y {f0(N)} casas se vende a unas 6 veces ese margen. Es también lo que hace que el fraccionamiento siga valiendo: un privado bien cuidado se revende más caro, y eso se lo lleva el vecino.</p>
+<h3 id="rentabilidad">Espacios de rentabilidad</h3>
+<p>Nada de esto está en las cuentas de arriba. Son negocios que una colonia así de organizada permite, con supuestos conservadores y por validar. <b>A régimen suman {mill(OP_MARGEN, 1)} al año</b> para la operadora, más {mill(OP_UNA_MARGEN, 1)} de una sola vez.</p>
+<div class="scroll sec">{tabla([(e(a), e(b), mill(v, 2), f"<b>{mill(v * k, 2)}</b>") for a, b, v, k in OP_ANUAL], ["Cada año, con todo habitado", "Supuesto", "Se mueve", "Le queda a la operadora"], "", ("<b>Al año</b>", "", f"<b>{mill(sum(x[2] for x in OP_ANUAL), 1)}</b>", f"<b>{mill(OP_MARGEN, 1)}</b>"))}</div>
+<div class="scroll sec">{tabla([(e(a), e(b), mill(v, 1), f"<b>{mill(v * k, 1)}</b>") for a, b, v, k in OP_UNA] + [("Que la casa suba con la lista, igual que el terreno", f"{pct(FI.ESCALON_ETAPA, 0)} más en cada etapa de ventas; construirla cuesta lo mismo, así que todo es utilidad (se reparte entre las seis partes)", mill(CASAS_LISTA, 1), f"<b>{mill(CASAS_LISTA, 1)}</b>")],
+       ["Una sola vez", "Supuesto", "Se mueve", "Utilidad"], "", ("<b>Una sola vez</b>", "", "", f"<b>{mill(OP_UNA_MARGEN + CASAS_LISTA, 1)}</b>"))}</div>
+<ul>
+<li><b>Lo más grande es lo más fácil de olvidar:</b> las reventas y las rentas. Quien vende o renta una casa aquí ya tiene al comprador en la puerta (la operadora conoce cada casa y a cada vecino); una oficina inmobiliaria propia en el club se queda con esa comisión.</li>
+<li><b>El súper se renta, no se vende.</b> Un local de 906 m² con {f0(N)} casas cautivas vale más como renta de la operadora que como un lote vendido una vez.</li>
+<li><b>Lo que no conviene cobrar:</b> el gimnasio, las clases y las actividades de los niños van en la cuota. Cobrarlos aparte baja el uso, y un club vacío no vende casas.</li>
+</ul>
 <h3>Lo que hay que hacer para que funcione</h3>
 <ul class="decisiones">
 <li><b>Contrato desde el primer lote.</b> El reglamento y el contrato de administración (10 años, renovable) se firman con la escritura: la cuota no se vota, se paga; lo que se vota es el uso del fondo de reserva.</li>
@@ -209,7 +225,7 @@ def comercializador():
 {tabla([("Casa Modelo Nogal llave en mano", f"{mill(FI.PRECIO_CASA, 2)} (${f0(FI.PRECIO_M2_MERCADO)}/m² × {FI.M2_CASA:.0f} m²), con la fachada asignada al lote, entregada en {FI.DURACION_CASA} meses con garantía"),
         ("Cómo se paga la casa", f"{pct(FI.PAGO_CASA[0], 0)} al firmar, {pct(FI.PAGO_CASA[1], 0)} en estimaciones mensuales durante la obra, {pct(FI.PAGO_CASA[2], 0)} a la entrega; o con crédito hipotecario terreno + construcción"),
         ("Paquete lote típico + casa, etapa 1", f"<b>{mill(paquete, 2)}</b>: una casa nueva de {FI.M2_CASA:.0f} m² en {LOTE_TIPO} m² entre nogales, con club, pista y seguridad"),
-        ("Mantenimiento y agua", f"${f0(FI.CUOTA_CASA)} al mes por casa (seguridad 24 h, nogales, alumbrado, club, pista, pintura y reparaciones) + agua ${f0(TARIFA_AGUA)} típico; ${f0(FI.CUOTA_LOTE)} al mes mientras el lote está baldío")],
+        ("Mantenimiento y agua", f"${f0(FI.CUOTA_CASA)} al mes por casa (guardias a pie, actividades para niños, gimnasio con instructor, jardín del frente, concierge, alumbrado, club, pista, pintura y reparaciones) + agua ${f0(TARIFA_AGUA)} típico; ${f0(FI.CUOTA_LOTE)} al mes mientras la casa está en obra")],
        ["", ""], "spec")}</div>
 
 <h2 id="pago">Formas de pago</h2>
@@ -242,7 +258,7 @@ def comercializador():
 <li><b>Compra en etapa 1, compra {pct(LISTA[3] / LISTA[0] - 1, 0)} más barato.</b> La lista sube {pct(FI.ESCALON_ETAPA, 0)} por etapa; el lote de hoy vale más en cuanto abre la siguiente.</li>
 <li><b>Fideicomiso con banco.</b> El comprador escritura con un fiduciario, no con una inmobiliaria: su lote existe, está libre y el dinero de la obra está comprometido.</li>
 <li><b>La casa en 8 meses, al precio del mercado, con garantía.</b> El mismo proyecto construye la casa con molde y cuadrillas en serie: se entrega en 8 meses, cobra por avance y da garantía.</li>
-<li><b>Mantenimiento con cuentas abiertas.</b> ${f0(FI.CUOTA_CASA)} al mes por una operadora profesional que pinta, repara, riega y vigila, con estado de cuenta mensual y fondo de reserva de los vecinos.</li>
+<li><b>Servicio de colonia premium, con cuentas abiertas.</b> ${f0(FI.CUOTA_CASA)} al mes por una operadora profesional: guardias que caminan las calles, animadores en los parques, instructores en el gimnasio, el jardín del frente cuidado y concierge, con estado de cuenta mensual y fondo de reserva de los vecinos.</li>
 <li><b>A 15 minutos del oriente de Torreón</b> por la Calzada José Vasconcelos, en La Paz, en la zona a la que la ciudad está creciendo.</li>
 </ul>
 
@@ -250,7 +266,7 @@ def comercializador():
 {tabla([("«Está lejos.»", "Es la misma zona donde ya se venden lotes a $3,500–3,750/m²; estás comprando antes de que termine de llegar la ciudad, y por eso a este precio."),
         ("«Los nogales tiran mucha hoja y nuez.»", "Los nogales de las áreas comunes los barre y poda la operadora; los del lote, el vecino, y la nuez es suya. La sombra baja 6 °C la casa en verano: menos aire acondicionado."),
         ("«¿Y si no construyen el club?»", "El club social va en la etapa 1 y el deportivo en la 2, dentro del presupuesto que financia el inversionista a través del fideicomiso; el comprador puede ver el reporte de obra del fiduciario."),
-        ("«La cuota es alta.»", f"${f0(FI.CUOTA_CASA)} incluye seguridad 24 h con barda y cámaras, alumbrado, riego de nogales, club, pista, pintura y reparaciones. Un privado con lo mismo cobra eso o más; aquí además ves en qué se gasta cada mes."),
+        ("«La cuota es alta.»", f"${f0(FI.CUOTA_CASA)} pagan guardias a pie en cada cuadrante, actividades para los niños todas las tardes, gimnasio con instructor y clases, alberca con salvavidas, el jardín del frente de tu casa, basura en la puerta, concierge y todo pintado y reparado. Es servicio de hotel, y cada mes ves en qué se gastó."),
         ("«Quiero mi propia fachada.»", "El reglamento asigna una de nueve fachadas a cada lote para que la calle valga más; adentro la casa es libre, y puedes elegir lote por la fachada que te gusta."),
         ("«¿Hay agua?»", "Dos pozos con concesión, cisterna de regulación y red a presión calculada esquina por esquina, y planta de tratamiento propia. Está dibujado con diámetros y presiones en la sección Agua."),
         ("«Mejor espero a la siguiente etapa.»", f"La siguiente etapa sale {pct(FI.ESCALON_ETAPA, 0)} más cara y los lotes frente a parque y bulevar de esta ya no estarán."),
@@ -278,7 +294,7 @@ def comercializador():
 <dl><dt>Sube por etapa</dt><dd>+{pct(FI.ESCALON_ETAPA, 0)} al abrir cada etapa: {" · ".join(f"${f0(x)}" for x in LISTA)}.</dd></dl>
 <dl><dt>Casa</dt><dd>{mill(FI.PRECIO_CASA, 2)} llave en mano; paquete lote típico + casa {mill(paquete, 2)}. {pct(FI.PAGO_CASA[0], 0)} / {pct(FI.PAGO_CASA[1], 0)} / {pct(FI.PAGO_CASA[2], 0)}.</dd></dl>
 <dl><dt>Pago</dt><dd>Contado o banco a 30 días; plan directo 30 % + 18 meses al 1 % mensual; preventa de etapa con 10 %.</dd></dl>
-<dl><dt>Mantenimiento</dt><dd>${f0(FI.CUOTA_CASA)}/mes casa, ${f0(FI.CUOTA_LOTE)}/mes lote baldío, agua ${f0(TARIFA_AGUA)} típico. Operadora profesional con cuentas abiertas.</dd></dl>
+<dl><dt>Mantenimiento</dt><dd>${f0(FI.CUOTA_CASA)}/mes casa, ${f0(FI.CUOTA_LOTE)}/mes en obra, agua ${f0(TARIFA_AGUA)} típico. Operadora profesional con cuentas abiertas.</dd></dl>
 <dl><dt>Comisión</dt><dd>{pct(COMISION_DET[0][1], 1)} al que cierra (50 % contrato, 50 % escritura) + 0.5 % bono trimestral + 1 % sobre la casa.</dd></dl>
 <dl><dt>Meta</dt><dd>{TE.RITMO} lotes al mes, 4 por vendedor, 8 visitas por cierre; pico {ventas[pico_m]} en el mes {pico_m}; última venta mes {MOD['fin_ventas']}.</dd></dl>
 <dl><dt>Tres frases</dt><dd>Sombra de 40 años ya crecida. Agua propia a presión. Compra hoy {pct(LISTA[3] / LISTA[0] - 1, 0)} más barato que el último.</dd></dl>
