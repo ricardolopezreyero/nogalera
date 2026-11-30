@@ -36,20 +36,25 @@ def _git(*args):
     import subprocess
     return subprocess.run(["git", *args], cwd=os.path.dirname(PUB), capture_output=True, text=True).stdout
 def lotes_git():
-    """Lotes anteriores, del más nuevo al más viejo: [{id, fecha, fecha_txt, titulo, archivos:[nombre…]}]. El lote más reciente
-    del repositorio se omite cuando la carpeta img/ no tiene cambios sin subir (entonces ese lote es el que va hasta arriba)."""
+    """Lotes anteriores, del más nuevo al más viejo: [{id, fecha, fecha_txt, titulo, archivos:[nombre…]}]. De cada lote sólo cuentan
+    las imágenes que ya fueron reemplazadas: las que siguen vigentes son las que van hasta arriba."""
     from datetime import datetime
     try:
         from zoneinfo import ZoneInfo; tz = ZoneInfo("America/Monterrey")
     except Exception: tz = None
     rel = "public/renders/foto/img"; lotes = []
+    vigentes = {}
+    for f in sorted(os.listdir(os.path.join(RAIZ, rel))):
+        if f.endswith(".jpg"): vigentes[f[:-4]] = _git("hash-object", os.path.join(RAIZ, rel, f)).strip()
     for linea in _git("log", "--format=%h|%cI|%s", "--", rel).splitlines():
         h, iso, asunto = linea.split("|", 2)
         archivos = [os.path.basename(a)[:-4] for a in _git("show", "--name-only", "--diff-filter=AM", "--format=", h, "--", rel).split() if a.endswith(".jpg") and not os.path.basename(a).startswith("p-")]
+        # una imagen que sigue siendo la vigente no es historia: es la que está arriba (pasa cuando un lote se sube en varias partes)
+        blobs = {os.path.basename(x.split("\t")[1])[:-4]: x.split()[2] for x in _git("ls-tree", h, rel + "/").splitlines() if "\t" in x}
+        archivos = [n for n in archivos if blobs.get(n) != vigentes.get(n)]
         if not archivos: continue
         f = datetime.fromisoformat(iso); f = f.astimezone(tz) if tz else f
         lotes.append({"id": f.strftime("%Y%m%d-%H%M") + "-" + h, "hash": h, "fecha": f.isoformat(), "fecha_txt": f"{f.day} de {MESES_H[f.month - 1]} de {f.year}, {f:%H:%M}", "titulo": asunto.split(":")[0][:110], "archivos": archivos})
-    if lotes and not _git("status", "--porcelain", "--", rel).strip(): lotes = lotes[1:]
     return lotes
 def extraer_lotes(lotes):
     """Saca de git las imágenes de cada lote a historial/<lote>/ y hace miniaturas; escribe historial/index.json para la galería."""
@@ -69,6 +74,9 @@ def extraer_lotes(lotes):
         salida.append({**l, "archivos": arch})
     os.makedirs(HIST_DIR, exist_ok=True)
     json.dump(salida, open(os.path.join(HIST_DIR, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    import shutil
+    for d_ in os.listdir(HIST_DIR):                               # carpetas de lotes que ya no están en el historial
+        if os.path.isdir(os.path.join(HIST_DIR, d_)) and d_ not in {l["id"] for l in lotes}: shutil.rmtree(os.path.join(HIST_DIR, d_))
     return salida
 def historial_html():
     lotes = extraer_lotes(lotes_git())
