@@ -48,7 +48,7 @@ def menu(actual, sub):
 def pagina(slug, titulo, ojo, lede, cuerpo, sub=(), mapa=False, head="", script="", descripcion=""):
     leaflet = '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">' if mapa else ""
     cab = "" if mapa else f'<header class="cab"><p class="ojo">{e(ojo)}</p><h1>{titulo}</h1>{f"<p class=lede>{lede}</p>" if lede else ""}</header>'
-    cuerpo_html = f'<main class="contenido mapa">{cuerpo}</main>' if mapa else f'<main class="contenido"><div class="doc">{cab}{cuerpo}<p class="nota pie-doc">{NOMBRE} · {VERSION}. Anteproyecto: cifras de referencia, no cotizaciones ni avalúos. Todo se genera desde <code>pipeline/</code>.</p></div></main>'
+    cuerpo_html = f'<main class="contenido mapa">{cuerpo}</main>' if mapa else f'<main class="contenido"><div class="doc">{cab}{cuerpo}<p class="nota pie-doc">{NOMBRE} · {VERSION}. Anteproyecto: cifras de referencia, no cotizaciones ni avalúos. Todo se genera desde <code>pipeline/</code>. · <a href="/tienda/">La tienda: lista de productos</a></p></div></main>'
     html = f"""<!doctype html>
 <html lang="es-MX">
 <head>
@@ -67,6 +67,7 @@ def pagina(slug, titulo, ojo, lede, cuerpo, sub=(), mapa=False, head="", script=
   <p class="estado"><a href="/3d/">Recorrido 3D →</a></p>
   <p class="estado"><a href="/inicio/">Página del cliente →</a></p>
   <nav id="menu-nav" aria-label="Secciones del proyecto"><ul class="menu">{menu(slug, sub)}</ul></nav>
+  <p class="pie"><a href="/tienda/">La tienda: lista de productos</a></p>
   <p class="pie">Anteproyecto. Lindero por confirmar con catastro. Mapas: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
 </aside>
 {cuerpo_html}
@@ -718,6 +719,7 @@ exec(open(os.path.join(AQUI, "sitio_acceso.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_renders.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_hojas.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_inicio.py"), encoding="utf-8").read())
+exec(open(os.path.join(AQUI, "sitio_tienda.py"), encoding="utf-8").read())
 
 # ======================= NÚMEROS Y FIDEICOMISO =======================
 def esquema_fideicomiso(con=False):
@@ -1136,4 +1138,4 @@ def datos():
     pagina("datos", "Datos para descargar", "B · Datos", "Los archivos con los que está hecho el proyecto, para abrirlos en QGIS, Excel o cualquier otro programa.", cuerpo, [("como", "Cómo se hizo")])
 
 if __name__ == "__main__":
-    for fn in (resumen, terreno, plan, calles, acceso, casa, fachadas, renders, servicios, agua, iluminacion, pista, numeros, porque, inversionista, comercializador, etapas, nogaleras, datos, inicio): fn()
+    for fn in (resumen, terreno, plan, calles, acceso, casa, fachadas, renders, servicios, agua, iluminacion, pista, numeros, porque, inversionista, comercializador, etapas, nogaleras, datos, inicio, tienda): fn()

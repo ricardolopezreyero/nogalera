@@ -223,7 +223,7 @@ def inicio():
   </div>
 </div></section>
 
-<footer><div class="ancho"><span>{NOMBRE} · La Paz, Torreón, Coahuila. Anteproyecto: las imágenes son de la maqueta digital del proyecto, no fotografías; cifras de referencia.</span><span><a href="/">Proyecto técnico</a></span></div></footer>
+<footer><div class="ancho"><span>{NOMBRE} · La Paz, Torreón, Coahuila. Anteproyecto: las imágenes son de la maqueta digital del proyecto, no fotografías; cifras de referencia.</span><span><a href="/tienda/">La tienda</a> · <a href="/">Proyecto técnico</a></span></div></footer>
 <a class="boton fijo" href="#brochure">Descargar el brochure</a>
 <dialog class="visor" id="visor" aria-label="Imagen"><figure><img src="" alt=""><figcaption></figcaption></figure><button type="button" class="cerrar">Cerrar ✕</button><button type="button" class="flecha ant" aria-label="Anterior">‹</button><button type="button" class="flecha sig" aria-label="Siguiente">›</button></dialog>
 <script src="/inicio/inicio.js" defer></script>

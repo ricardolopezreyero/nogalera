@@ -1,0 +1,7134 @@
+[
+ {
+  "pasillo": "Frutas",
+  "nota": "Fresca, de temporada y de la región primero. Es lo que va en la entrada.",
+  "productos": [
+   {
+    "producto": "Plátano Tabasco",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Manzana roja",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Manzana verde",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Naranja para jugo",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Limón sin semilla",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Limón amarillo",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Toronja",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mandarina",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Papaya maradol",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Piña miel",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Melón chino",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Sandía",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Uva sin semilla",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fresa",
+    "presentacion": "454 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Arándano azul",
+    "presentacion": "170 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Frambuesa",
+    "presentacion": "170 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Zarzamora",
+    "presentacion": "170 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mango ataulfo",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pera",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Durazno",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ciruela",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Kiwi",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Guayaba",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Granada",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Higo",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tuna",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Coco fresco",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aguacate hass",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jitomate saladet",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jitomate cherry",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tomate verde",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Dátil medjool",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fruta picada del día",
+    "presentacion": "vaso 400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Coctel de fruta sin azúcar",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Verduras y hortalizas",
+  "nota": "Lo que más pesa en una dieta larga: hojas verdes, crucíferas y colores.",
+  "productos": [
+   {
+    "producto": "Cebolla blanca",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cebolla morada",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ajo",
+    "presentacion": "cabeza",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Papa blanca",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Camote",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Zanahoria",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Calabacita",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chayote",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pepino",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Brócoli",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Coliflor",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Col blanca",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Col morada",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Col rizada (kale)",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Espinaca",
+    "presentacion": "300 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Acelga",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lechuga romana",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lechuga orejona",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mezcla de lechugas lavada",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Arúgula",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Apio",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimiento morrón rojo",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimiento morrón verde",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimiento amarillo",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Champiñón",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Portobello",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Setas",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Elote",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ejote",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chícharo",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Betabel",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Rábano",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Nopal limpio",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Berenjena",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Espárrago",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Calabaza de castilla",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jícama",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Germinado de alfalfa",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Germinado de soya",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cebollita cambray",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Poro",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Verdura picada para caldo",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ensalada lista del día",
+    "presentacion": "300 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jengibre fresco",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cúrcuma fresca",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Hierbas frescas y chiles",
+  "nota": "Sabor sin sal ni azúcar.",
+  "productos": [
+   {
+    "producto": "Cilantro",
+    "presentacion": "manojo",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Perejil",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Hierbabuena",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Albahaca",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Epazote",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Romero",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tomillo",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Menta",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cebollín",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile serrano",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile jalapeño",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile habanero",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile poblano",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile güero",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile guajillo seco",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile ancho seco",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile pasilla seco",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile de árbol seco",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile chipotle seco",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Hoja de laurel fresca",
+    "presentacion": "manojo",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Frutos secos, semillas y fruta deshidratada",
+  "nota": "La nuez es de casa: la de los nogales del fraccionamiento va primero.",
+  "productos": [
+   {
+    "producto": "Nuez pecana de La Nogalera en mitades",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Nuez pecana de La Nogalera con cáscara",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Almendra natural",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Nuez de Castilla",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pistache natural sin sal",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Nuez de la India natural",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cacahuate natural sin sal",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Avellana",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Piñón",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mezcla de nueces sin sal",
+    "presentacion": "300 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Semilla de girasol sin sal",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pepita de calabaza",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ajonjolí",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chía",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Linaza molida",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Semilla de cáñamo",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Amaranto natural",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasa sin azúcar añadida",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Arándano deshidratado sin azúcar",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ciruela pasa",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chabacano deshidratado",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Coco rallado sin azúcar",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Higo seco",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mango deshidratado sin azúcar",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Barra de nuez y semillas sin azúcar añadida",
+    "presentacion": "40 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Leguminosas",
+  "nota": "El alimento más repetido en las zonas del mundo donde la gente vive más.",
+  "productos": [
+   {
+    "producto": "Frijol pinto",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Frijol negro",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Frijol bayo",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Frijol peruano",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lenteja",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lenteja roja",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Garbanzo",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Haba seca",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Alubia blanca",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chícharo seco partido",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Soya texturizada",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Frijoles de la olla listos (sin manteca)",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Frijoles refritos bajos en grasa",
+    "presentacion": "430 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Frijoles negros enteros en lata",
+    "presentacion": "560 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Garbanzo cocido en lata",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lentejas cocidas en lata",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Hummus natural",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Edamame congelado",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tofu firme",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tempeh",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Arroz, pastas y granos enteros",
+  "nota": "Integral como opción por defecto; el blanco se tiene porque se pide.",
+  "productos": [
+   {
+    "producto": "Arroz blanco",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Arroz integral",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Arroz basmati",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Arroz salvaje (mezcla)",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Quinoa",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Avena en hojuela entera",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Avena cortada (steel cut)",
+    "presentacion": "800 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cebada perla",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Trigo sarraceno",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cuscús integral",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bulgur",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Maíz pozolero precocido",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Maíz palomero natural",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Espagueti",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Espagueti integral",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasta corta (codo, pluma, fusilli)",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasta corta integral",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasta de lenteja o garbanzo",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fideo",
+    "presentacion": "200 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lasaña",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tallarín de arroz",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sopa de pasta para niños (letras, estrellas)",
+    "presentacion": "200 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Pan y tortillas",
+  "nota": "Pan del día por la mañana; tortilla caliente a mediodía.",
+  "productos": [
+   {
+    "producto": "Tortilla de maíz nixtamalizado",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tortilla de maíz azul",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tortilla de harina",
+    "presentacion": "10 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tortilla de harina integral",
+    "presentacion": "10 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tortilla de nopal",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tostada horneada",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Totopo horneado",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan de caja integral 100 %",
+    "presentacion": "680 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan de caja blanco",
+    "presentacion": "680 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan de masa madre",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan de granos y semillas",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolillo",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Telera",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan pita integral",
+    "presentacion": "6 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan para hamburguesa",
+    "presentacion": "8 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan para hot dog",
+    "presentacion": "8 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bagel integral",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan tostado integral",
+    "presentacion": "210 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan molido",
+    "presentacion": "210 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pan dulce del día (concha, cuerno)",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Galleta salada integral",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Galleta de arroz inflado",
+    "presentacion": "130 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Huevo y lácteos",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Huevo blanco",
+    "presentacion": "18 pzas",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Huevo blanco",
+    "presentacion": "30 pzas",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Huevo de gallina libre",
+    "presentacion": "12 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Claras de huevo",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche entera",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche semidescremada",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche deslactosada",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche deslactosada light",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche orgánica",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche en polvo",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche evaporada",
+    "presentacion": "360 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche condensada",
+    "presentacion": "387 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Media crema",
+    "presentacion": "225 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema ácida",
+    "presentacion": "450 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema ácida reducida en grasa",
+    "presentacion": "450 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Mantequilla sin sal",
+    "presentacion": "225 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Mantequilla con sal",
+    "presentacion": "225 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Ghee (mantequilla clarificada)",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Yogur natural sin azúcar",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Yogur griego natural sin azúcar",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Yogur griego individual",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Yogur bebible sin azúcar añadida",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Yogur para niños sin azúcar añadida",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Kéfir natural",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jocoque",
+    "presentacion": "450 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Requesón",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso cottage",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Gelatina sin azúcar lista",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Flan",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Quesos",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Queso panela",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso fresco",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso Oaxaca",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso Chihuahua (menonita)",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso manchego",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso asadero",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso cotija",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso crema",
+    "presentacion": "190 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso de cabra",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso feta",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso parmesano rallado",
+    "presentacion": "85 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso mozzarella fresco",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso gouda",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso amarillo en rebanadas",
+    "presentacion": "144 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Queso rallado para gratinar",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Queso de cuerda",
+    "presentacion": "6 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Carnes y aves",
+  "nota": "Cortes magros y porciones chicas; la carne roja, pocas veces por semana.",
+  "productos": [
+   {
+    "producto": "Pechuga de pollo sin piel",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pechuga de pollo fileteada",
+    "presentacion": "600 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Muslo y pierna de pollo",
+    "presentacion": "kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pollo entero",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pollo rostizado del día",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Molida de pollo o pavo",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pechuga de pavo natural",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Molida de res 90/10",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bistec de res",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Arrachera natural",
+    "presentacion": "600 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Rib eye",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Sirloin",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Diezmillo para asar",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Carne para deshebrar (falda)",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chambarete y hueso para caldo",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Milanesa de res",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lomo de cerdo",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chuleta de cerdo",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Costilla de cerdo",
+    "presentacion": "kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Carne seca (machaca)",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chorizo",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Hígado de res",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Caldo de huesos listo",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Pescados y mariscos",
+  "nota": "Dos veces por semana: los azules (salmón, sardina, atún) son los que más aportan.",
+  "productos": [
+   {
+    "producto": "Filete de salmón",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Filete de tilapia",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Filete de robalo",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Filete de huachinango",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Atún fresco en medallón",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Trucha",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Camarón mediano crudo",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Camarón cocido pelado",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pulpo cocido",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Surimi",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salmón ahumado",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ceviche del día",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Filete de pescado empanizado horneado",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Atún en agua",
+    "presentacion": "lata 140 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Atún en aceite de oliva",
+    "presentacion": "lata 140 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Sardina en aceite de oliva",
+    "presentacion": "lata 125 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Sardina en tomate",
+    "presentacion": "lata 425 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Salmón en lata",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Anchoas",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mejillones en escabeche",
+    "presentacion": "lata 110 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Salchichonería",
+  "nota": "Se tiene porque se pide. Las versiones naturales, sin nitritos, van al frente.",
+  "productos": [
+   {
+    "producto": "Jamón de pavo natural bajo en sodio",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pechuga de pavo en rebanadas sin nitritos",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jamón de pierna",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Jamón serrano",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Salchicha de pavo",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Tocino",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Tocino de pavo",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Salami",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Pepperoni",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chorizo español",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Paté",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Congelados",
+  "nota": "Verdura y fruta congelada: igual de buena que la fresca y no se echa a perder.",
+  "productos": [
+   {
+    "producto": "Mezcla de verduras congeladas",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Brócoli congelado",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Espinaca congelada",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chícharo congelado",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Elote desgranado congelado",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mezcla para salteado (wok)",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mezcla de frutos rojos congelados",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mango congelado en cubos",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fresa congelada",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Plátano congelado para licuado",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pulpa de açaí sin azúcar",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Hamburguesa de res",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hamburguesa de lenteja o garbanzo",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Nuggets de pollo horneados",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Papa a la francesa para horno",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Pizza congelada",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Pizza de masa de coliflor",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tamales",
+    "presentacion": "6 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hielo en cubo",
+    "presentacion": "5 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hielo en cubo",
+    "presentacion": "2 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Helado de vainilla",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Helado de fruta sin azúcar añadida",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Paletas de fruta natural",
+    "presentacion": "6 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Enlatados y conservas",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Puré de tomate",
+    "presentacion": "210 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Puré de tomate",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tomate triturado sin sal añadida",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasta de tomate",
+    "presentacion": "170 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa para pasta de tomate natural",
+    "presentacion": "680 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Elote en grano",
+    "presentacion": "lata 220 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chícharo y zanahoria",
+    "presentacion": "lata 220 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Champiñón rebanado",
+    "presentacion": "lata 186 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile jalapeño en rajas",
+    "presentacion": "lata 220 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile chipotle adobado",
+    "presentacion": "lata 215 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile en vinagre",
+    "presentacion": "lata 380 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceituna verde",
+    "presentacion": "240 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceituna negra",
+    "presentacion": "240 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Alcaparras",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pepinillos",
+    "presentacion": "473 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Palmito",
+    "presentacion": "lata 400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Corazones de alcachofa",
+    "presentacion": "390 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimiento morrón asado",
+    "presentacion": "215 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chucrut (col fermentada)",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Kimchi",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Duraznos en almíbar ligero",
+    "presentacion": "820 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Piña en su jugo",
+    "presentacion": "lata 560 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Coctel de frutas en su jugo",
+    "presentacion": "lata 850 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leche de coco",
+    "presentacion": "lata 400 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Caldo de pollo líquido bajo en sodio",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Caldo de verduras líquido",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Sopa de lentejas lista",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema de verduras lista",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Aceites, vinagres y grasas",
+  "nota": "Aceite de oliva extra virgen como el aceite de la casa.",
+  "productos": [
+   {
+    "producto": "Aceite de oliva extra virgen",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite de oliva extra virgen",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite de oliva extra virgen",
+    "presentacion": "3 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite de aguacate",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite de coco virgen",
+    "presentacion": "420 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite de ajonjolí",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite de canola",
+    "presentacion": "900 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite en aerosol de oliva",
+    "presentacion": "141 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Vinagre de manzana con madre",
+    "presentacion": "473 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Vinagre blanco",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vinagre balsámico",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Vinagre de arroz",
+    "presentacion": "300 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vinagre de vino tinto",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Manteca de cerdo",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Salsas, aderezos y condimentos",
+  "nota": "La cátsup y la mayonesa van en dos versiones: la de siempre y la que no tiene azúcar añadida o está hecha con aceite de aguacate.",
+  "productos": [
+   {
+    "producto": "Cátsup (ketchup)",
+    "presentacion": "397 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cátsup sin azúcar añadida",
+    "presentacion": "370 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mostaza amarilla",
+    "presentacion": "226 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Mostaza Dijon",
+    "presentacion": "215 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mostaza antigua (en grano)",
+    "presentacion": "210 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mayonesa",
+    "presentacion": "390 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Mayonesa de aceite de aguacate",
+    "presentacion": "350 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mayonesa con limón",
+    "presentacion": "390 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa de soya baja en sodio",
+    "presentacion": "290 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa inglesa",
+    "presentacion": "290 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jugo sazonador",
+    "presentacion": "100 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa picante de botella (tipo Valentina)",
+    "presentacion": "370 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa tipo Tabasco",
+    "presentacion": "60 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa habanera",
+    "presentacion": "150 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa macha",
+    "presentacion": "240 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa verde lista",
+    "presentacion": "450 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa roja lista",
+    "presentacion": "450 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa casera martajada del día",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pico de gallo del día",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Guacamole del día",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa BBQ",
+    "presentacion": "510 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Salsa BBQ sin azúcar añadida",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Salsa teriyaki",
+    "presentacion": "300 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Salsa para pizza",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pesto",
+    "presentacion": "190 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tahini",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Aderezo ranch",
+    "presentacion": "473 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Aderezo César",
+    "presentacion": "473 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vinagreta de aceite de oliva",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Mole en pasta",
+    "presentacion": "235 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pipián en pasta",
+    "presentacion": "235 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Adobo en pasta",
+    "presentacion": "235 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Achiote",
+    "presentacion": "110 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chamoy",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chile en polvo con limón (tipo Tajín)",
+    "presentacion": "142 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile en polvo bajo en sodio",
+    "presentacion": "142 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Miso",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Especias y sazonadores",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Sal de mar",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sal de mesa yodada",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sal rosa del Himalaya",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sal baja en sodio",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimienta negra molida",
+    "presentacion": "60 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimienta negra entera con molino",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ajo en polvo",
+    "presentacion": "80 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cebolla en polvo",
+    "presentacion": "80 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Comino molido",
+    "presentacion": "50 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Orégano seco",
+    "presentacion": "30 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Canela en raja",
+    "presentacion": "50 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Canela molida",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cúrcuma molida",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jengibre molido",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Paprika",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimentón ahumado",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Curry en polvo",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Clavo",
+    "presentacion": "30 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pimienta gorda",
+    "presentacion": "30 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Nuez moscada",
+    "presentacion": "40 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Laurel seco",
+    "presentacion": "15 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tomillo seco",
+    "presentacion": "20 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Romero seco",
+    "presentacion": "20 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Hierbas finas",
+    "presentacion": "30 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile quebrado",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chile piquín",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sazonador para carne",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sazonador para pollo bajo en sodio",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Caldo de pollo en polvo",
+    "presentacion": "450 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Consomé de tomate",
+    "presentacion": "450 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vainilla natural",
+    "presentacion": "120 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bicarbonato de sodio",
+    "presentacion": "220 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Azúcar, endulzantes, harinas y repostería",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Azúcar estándar",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Azúcar mascabado",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Azúcar glass",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Piloncillo",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Miel de abeja pura",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Miel de agave",
+    "presentacion": "330 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jarabe de maple puro",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Stevia en sobres",
+    "presentacion": "100 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fruta del monje (monk fruit)",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Eritritol",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina de trigo",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina de trigo integral",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina de maíz nixtamalizado",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina de avena",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina de almendra",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina para hot cakes",
+    "presentacion": "800 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Harina para hot cakes integral con avena",
+    "presentacion": "800 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fécula de maíz",
+    "presentacion": "425 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Polvo para hornear",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Levadura seca",
+    "presentacion": "3 sobres",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cocoa natural sin azúcar",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chocolate de mesa",
+    "presentacion": "540 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chispas de chocolate amargo",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Grenetina",
+    "presentacion": "4 sobres",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gelatina en polvo",
+    "presentacion": "140 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Gelatina en polvo sin azúcar",
+    "presentacion": "20 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Desayuno",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Granola sin azúcar añadida",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Muesli",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cereal de fibra de trigo",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cereal de hojuela de maíz",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cereal infantil",
+    "presentacion": "500 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cereal infantil bajo en azúcar",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Avena instantánea natural",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema de cacahuate natural (solo cacahuate)",
+    "presentacion": "340 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema de almendra",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema de avellana con cacao",
+    "presentacion": "350 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Mermelada de fresa",
+    "presentacion": "270 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Mermelada sin azúcar añadida",
+    "presentacion": "270 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cajeta",
+    "presentacion": "310 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Miel de maple para hot cakes",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Barra de avena",
+    "presentacion": "6 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Barra de proteína",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Proteína en polvo de suero",
+    "presentacion": "900 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Proteína vegetal en polvo",
+    "presentacion": "900 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Colágeno hidrolizado",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Café, té e infusiones",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Café de grano tostado de altura",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Café molido",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Café soluble",
+    "presentacion": "200 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Café descafeinado",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Café en cápsulas",
+    "presentacion": "10 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Café frío listo sin azúcar",
+    "presentacion": "300 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Filtros para cafetera",
+    "presentacion": "100 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Té verde",
+    "presentacion": "25 sobres",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té negro",
+    "presentacion": "25 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té matcha",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té de manzanilla",
+    "presentacion": "25 sobres",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té de hierbabuena",
+    "presentacion": "25 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té de jengibre y limón",
+    "presentacion": "25 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té de tila y pasiflora",
+    "presentacion": "25 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té de jamaica",
+    "presentacion": "25 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Flor de jamaica",
+    "presentacion": "250 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Té chai",
+    "presentacion": "20 sobres",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Té rooibos",
+    "presentacion": "20 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chocolate en polvo",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Sustituto de crema para café",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Agua y bebidas",
+  "nota": "El agua va primero y al precio más bajo de la tienda.",
+  "productos": [
+   {
+    "producto": "Agua purificada en garrafón",
+    "presentacion": "20 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua purificada",
+    "presentacion": "10 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua purificada",
+    "presentacion": "1.5 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua purificada",
+    "presentacion": "600 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua purificada",
+    "presentacion": "paquete 24 × 500 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua mineral",
+    "presentacion": "2 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua mineral",
+    "presentacion": "355 ml lata",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua mineral de manantial (tipo Topo Chico)",
+    "presentacion": "600 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua mineral con sabor sin azúcar",
+    "presentacion": "355 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua alcalina",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua de coco natural",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Suero oral",
+    "presentacion": "625 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida con electrolitos sin azúcar",
+    "presentacion": "600 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida deportiva",
+    "presentacion": "600 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Jugo de naranja recién exprimido",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jugo verde del día",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jugo de tomate",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jugo de manzana sin azúcar añadida",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Néctar de fruta",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Agua fresca del día sin azúcar (jamaica, pepino, limón)",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Kombucha",
+    "presentacion": "473 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Refresco de cola",
+    "presentacion": "600 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Refresco de cola",
+    "presentacion": "2.5 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Refresco de cola sin azúcar",
+    "presentacion": "600 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Refresco de sabor",
+    "presentacion": "2 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Bebida energética",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Bebida energética sin azúcar",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Té helado sin azúcar",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Concentrado de horchata",
+    "presentacion": "700 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Bebidas vegetales",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Bebida de almendra sin azúcar",
+    "presentacion": "946 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida de avena sin azúcar",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida de coco sin azúcar",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida de soya sin azúcar",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida de arroz",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bebida de almendra con vainilla",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Yogur de coco natural",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema vegetal para cocinar",
+    "presentacion": "200 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Vinos, cervezas y licores",
+  "nota": "Con medida. Se vende a mayores de edad, con horario.",
+  "productos": [
+   {
+    "producto": "Vino tinto de Parras",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vino tinto del Valle de Guadalupe",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vino tinto de mesa",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vino blanco",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vino rosado",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vino espumoso",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cerveza clara",
+    "presentacion": "6 × 355 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cerveza clara",
+    "presentacion": "12 × 355 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cerveza oscura",
+    "presentacion": "6 × 355 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cerveza ligera",
+    "presentacion": "6 × 355 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cerveza artesanal de la región",
+    "presentacion": "355 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cerveza sin alcohol",
+    "presentacion": "6 × 355 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tequila blanco",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Tequila reposado",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Mezcal",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Whisky",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Ron",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Vodka",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Ginebra",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Brandy",
+    "presentacion": "700 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Sotol de Coahuila",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Agua quina",
+    "presentacion": "355 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Clamato",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Sangrita",
+    "presentacion": "946 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Botanas y antojos",
+  "nota": "Las horneadas y las de nuez al frente; las fritas, atrás.",
+  "productos": [
+   {
+    "producto": "Palomitas naturales para microondas",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Palomitas con mantequilla",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Papas fritas",
+    "presentacion": "170 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Papas horneadas",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Totopos de maíz horneados con sal",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Frituras de maíz",
+    "presentacion": "170 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chicharrón de cerdo",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chips de vegetales horneados",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chips de plátano",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chips de kale",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cacahuate japonés",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Cacahuate enchilado",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Garbanzo tostado enchilado",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Habas enchiladas",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Galletas saladas",
+    "presentacion": "500 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Galletas María",
+    "presentacion": "170 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Galletas de avena",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Galletas de chocolate",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Galletas integrales con fibra",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Obleas de amaranto",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Alegría de amaranto",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Chocolates y dulces",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Chocolate amargo 70 % cacao",
+    "presentacion": "100 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chocolate amargo 85 % cacao",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Chocolate con leche",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chocolate con almendra",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chocolates surtidos de regalo",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Chicle sin azúcar",
+    "presentacion": "14 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pastillas de menta sin azúcar",
+    "presentacion": "20 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gomitas",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Paleta de caramelo",
+    "presentacion": "10 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Dulce de tamarindo",
+    "presentacion": "10 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Malvaviscos",
+    "presentacion": "255 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Ate con queso",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Comida lista y para llevar",
+  "nota": "Hecha en la cocina de la tienda, con receta corta y etiqueta de lo que lleva.",
+  "productos": [
+   {
+    "producto": "Guisado del día con arroz integral y verdura",
+    "presentacion": "450 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Caldo de pollo con verduras",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Sopa de lentejas",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema de calabaza",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ensalada con pollo a la plancha",
+    "presentacion": "350 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ensalada mediterránea de garbanzo",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bowl de salmón con quinoa",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Sándwich de pavo en pan integral",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Wrap de pollo y verduras",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Burrito de frijol y queso",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chilaquiles horneados",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tacos de guisado (orden de 3)",
+    "presentacion": "orden",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Arroz integral cocido",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pollo deshebrado",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Verduras al vapor",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fruta con yogur y granola",
+    "presentacion": "350 g",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Avena trasnochada con chía",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Licuado de proteína",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lonchera escolar del día",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Charola de botana (verdura, hummus y nuez)",
+    "presentacion": "600 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Charola de quesos y carnes frías",
+    "presentacion": "600 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   },
+   {
+    "producto": "Pastel del día",
+    "presentacion": "rebanada",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": true
+   }
+  ]
+ },
+ {
+  "pasillo": "Bebés y niños",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Pañal etapa recién nacido",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal etapa 1",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal etapa 2",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal etapa 3",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal etapa 4",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal etapa 5",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal etapa 6",
+    "presentacion": "36 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Calzón entrenador",
+    "presentacion": "22 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañal para alberca",
+    "presentacion": "12 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallitas húmedas para bebé",
+    "presentacion": "80 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fórmula infantil etapa 1",
+    "presentacion": "800 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fórmula infantil etapa 2",
+    "presentacion": "800 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fórmula infantil etapa 3",
+    "presentacion": "800 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fórmula sin lactosa",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cereal para bebé de avena",
+    "presentacion": "270 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papilla de fruta sin azúcar añadida",
+    "presentacion": "113 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papilla de verdura",
+    "presentacion": "113 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Puré de fruta en bolsita",
+    "presentacion": "90 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Galletas para bebé",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua para bebé",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema para rozaduras",
+    "presentacion": "110 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Champú para bebé",
+    "presentacion": "400 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jabón líquido para bebé",
+    "presentacion": "400 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aceite para bebé",
+    "presentacion": "200 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Biberón",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Chupón",
+    "presentacion": "2 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Protector solar infantil FPS 50",
+    "presentacion": "120 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Repelente de insectos infantil",
+    "presentacion": "120 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Suero oral pediátrico",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jugo infantil sin azúcar añadida",
+    "presentacion": "6 × 125 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Vitaminas y suplementos",
+  "nota": "Lo que más evidencia tiene, sin promesas. Junto al mostrador de la farmacia, para que se pregunte antes de comprar.",
+  "productos": [
+   {
+    "producto": "Multivitamínico para adulto",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Multivitamínico para mayores de 50",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Multivitamínico infantil",
+    "presentacion": "60 gomitas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vitamina D3",
+    "presentacion": "60 cápsulas",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Vitamina D3 con K2",
+    "presentacion": "60 cápsulas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Vitamina C",
+    "presentacion": "100 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vitamina C efervescente",
+    "presentacion": "20 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Complejo B",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vitamina B12",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Ácido fólico",
+    "presentacion": "90 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Omega 3 (aceite de pescado)",
+    "presentacion": "120 cápsulas",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Omega 3 vegetal (alga)",
+    "presentacion": "60 cápsulas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Magnesio (glicinato o citrato)",
+    "presentacion": "90 cápsulas",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Calcio con vitamina D",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Zinc",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hierro",
+    "presentacion": "30 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Potasio",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Probióticos",
+    "presentacion": "30 cápsulas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Fibra de psyllium",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Creatina monohidratada",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Colágeno con vitamina C",
+    "presentacion": "300 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Coenzima Q10",
+    "presentacion": "30 cápsulas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Melatonina",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Glucosamina con condroitina",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cúrcuma con pimienta negra",
+    "presentacion": "60 cápsulas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vitaminas prenatales",
+    "presentacion": "30 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Electrolitos en polvo sin azúcar",
+    "presentacion": "20 sobres",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Levadura nutricional",
+    "presentacion": "150 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Espirulina",
+    "presentacion": "100 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Biotina",
+    "presentacion": "60 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Botiquín y farmacia sin receta",
+  "nota": "Lo de todos los días y lo de una urgencia chica a las once de la noche.",
+  "productos": [
+   {
+    "producto": "Paracetamol 500 mg",
+    "presentacion": "20 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Paracetamol infantil",
+    "presentacion": "120 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Ibuprofeno 400 mg",
+    "presentacion": "20 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Ibuprofeno infantil",
+    "presentacion": "120 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Ácido acetilsalicílico",
+    "presentacion": "40 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Naproxeno",
+    "presentacion": "20 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antigripal",
+    "presentacion": "12 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antigripal infantil",
+    "presentacion": "120 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jarabe para la tos",
+    "presentacion": "120 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pastillas para la garganta",
+    "presentacion": "16 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Descongestionante nasal",
+    "presentacion": "20 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Solución salina nasal",
+    "presentacion": "100 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Antihistamínico (loratadina)",
+    "presentacion": "10 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antiácido masticable",
+    "presentacion": "50 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Omeprazol",
+    "presentacion": "14 cápsulas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sal de uvas",
+    "presentacion": "12 sobres",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antidiarreico",
+    "presentacion": "12 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Laxante suave",
+    "presentacion": "20 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antiespasmódico",
+    "presentacion": "20 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pastillas para el mareo",
+    "presentacion": "10 tabletas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gotas para los ojos",
+    "presentacion": "15 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pomada para golpes",
+    "presentacion": "60 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema antibiótica",
+    "presentacion": "15 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema con hidrocortisona",
+    "presentacion": "15 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gel de árnica",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Alcohol etílico 70 %",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua oxigenada",
+    "presentacion": "480 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antiséptico en aerosol",
+    "presentacion": "120 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Curitas surtidas",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gasas estériles",
+    "presentacion": "10 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Venda elástica",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cinta micropore",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Algodón",
+    "presentacion": "100 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Termómetro digital",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Oxímetro de pulso",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Baumanómetro digital",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Glucómetro y tiras",
+    "presentacion": "juego",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cubrebocas",
+    "presentacion": "10 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gel antibacterial",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Prueba de embarazo",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Preservativos",
+    "presentacion": "3 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsa de agua caliente",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Compresa fría y caliente",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Higiene personal",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Jabón de tocador en barra",
+    "presentacion": "4 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jabón neutro en barra",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Jabón líquido para manos",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jabón líquido corporal",
+    "presentacion": "750 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Champú",
+    "presentacion": "750 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Champú anticaspa",
+    "presentacion": "400 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Acondicionador",
+    "presentacion": "750 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema para peinar",
+    "presentacion": "300 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gel para cabello",
+    "presentacion": "250 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Desodorante en barra para hombre",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Desodorante en barra para mujer",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Desodorante en aerosol",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Desodorante sin aluminio",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Rastrillos desechables",
+    "presentacion": "5 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Repuestos para rastrillo",
+    "presentacion": "4 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Espuma para afeitar",
+    "presentacion": "200 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Loción para después de afeitar",
+    "presentacion": "100 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema corporal",
+    "presentacion": "400 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema corporal sin fragancia",
+    "presentacion": "400 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema para manos",
+    "presentacion": "75 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Talco",
+    "presentacion": "200 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hisopos de algodón",
+    "presentacion": "150 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cortaúñas",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Peine y cepillo",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Ligas y pasadores para cabello",
+    "presentacion": "paquete",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Esponja de baño",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tinte para cabello",
+    "presentacion": "caja",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aerosol fijador",
+    "presentacion": "300 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Perfume de bolsillo",
+    "presentacion": "30 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañuelos desechables",
+    "presentacion": "90 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pañuelos de bolsillo",
+    "presentacion": "6 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Cuidado bucal",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Pasta de dientes con flúor",
+    "presentacion": "150 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasta de dientes para niños",
+    "presentacion": "75 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pasta para dientes sensibles",
+    "presentacion": "100 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cepillo de dientes suave",
+    "presentacion": "2 pzas",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cepillo de dientes infantil",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cabezales para cepillo eléctrico",
+    "presentacion": "2 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hilo dental",
+    "presentacion": "50 m",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Enjuague bucal sin alcohol",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cepillos interdentales",
+    "presentacion": "6 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador de lengua",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Piel y sol",
+  "nota": "En Torreón, el protector solar es de diario.",
+  "productos": [
+   {
+    "producto": "Protector solar facial FPS 50",
+    "presentacion": "50 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Protector solar corporal FPS 50",
+    "presentacion": "200 ml",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Protector solar en barra",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Protector solar deportivo en aerosol",
+    "presentacion": "170 g",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Gel de sábila para después del sol",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bálsamo labial con FPS",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema facial hidratante",
+    "presentacion": "50 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador facial suave",
+    "presentacion": "200 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Agua micelar",
+    "presentacion": "400 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallitas desmaquillantes",
+    "presentacion": "25 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Repelente de insectos",
+    "presentacion": "200 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crema para picaduras",
+    "presentacion": "30 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Cuidado femenino",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Toallas femeninas regulares",
+    "presentacion": "14 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallas femeninas nocturnas",
+    "presentacion": "10 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pantiprotectores",
+    "presentacion": "40 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tampones",
+    "presentacion": "16 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Copa menstrual",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallitas íntimas",
+    "presentacion": "20 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jabón íntimo",
+    "presentacion": "200 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Analgésico para cólicos",
+    "presentacion": "10 tabletas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Papel y desechables",
+  "nota": "Lo que no puede faltar nunca: se mide todos los días.",
+  "productos": [
+   {
+    "producto": "Papel de baño",
+    "presentacion": "4 rollos",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel de baño",
+    "presentacion": "12 rollos",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel de baño",
+    "presentacion": "32 rollos",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel de baño húmedo",
+    "presentacion": "48 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallas de papel para cocina",
+    "presentacion": "2 rollos",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallas de papel para cocina",
+    "presentacion": "6 rollos",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Servilletas",
+    "presentacion": "500 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Servilletas de coctel",
+    "presentacion": "100 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Platos desechables biodegradables",
+    "presentacion": "20 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vasos desechables biodegradables",
+    "presentacion": "25 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cubiertos desechables compostables",
+    "presentacion": "24 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Vasos rojos para fiesta",
+    "presentacion": "25 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Popotes de papel",
+    "presentacion": "50 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Charolas de aluminio desechables",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Manteles desechables",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Velas de cumpleaños",
+    "presentacion": "paquete",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Globos",
+    "presentacion": "12 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas de regalo y moño",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Limpieza del hogar",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Cloro",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cloro",
+    "presentacion": "3.75 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador multiusos",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador multiusos biodegradable",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador de pisos con aroma",
+    "presentacion": "1 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador para pisos de madera",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador de vidrios",
+    "presentacion": "650 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador para baño",
+    "presentacion": "650 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Desinfectante en aerosol",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallitas desinfectantes",
+    "presentacion": "35 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Quitasarro",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Destapacaños",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Desengrasante para cocina",
+    "presentacion": "650 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador para horno y parrilla",
+    "presentacion": "400 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Limpiador para acero inoxidable",
+    "presentacion": "400 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pastillas para el sanitario",
+    "presentacion": "2 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aromatizante en aerosol",
+    "presentacion": "400 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Aromatizante eléctrico y repuesto",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Velas aromáticas",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Insecticida en aerosol",
+    "presentacion": "400 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Insecticida para cucarachas (gel)",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Trampa para moscas",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lavatrastes líquido",
+    "presentacion": "750 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lavatrastes líquido biodegradable",
+    "presentacion": "750 ml",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Detergente para lavavajillas en pastillas",
+    "presentacion": "30 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Abrillantador para lavavajillas",
+    "presentacion": "250 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sal para lavavajillas",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Esponja con fibra",
+    "presentacion": "3 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fibra metálica",
+    "presentacion": "2 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fibra para teflón",
+    "presentacion": "2 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Trapo de microfibra",
+    "presentacion": "3 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jerga",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Franela",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Guantes de látex para limpieza",
+    "presentacion": "par",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Escoba",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Recogedor",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Trapeador",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Repuesto de trapeador",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cubeta",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cepillo para sanitario",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Plumero",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Lavandería",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Detergente líquido para ropa",
+    "presentacion": "3 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Detergente líquido para ropa",
+    "presentacion": "5 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Detergente en polvo",
+    "presentacion": "3 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Detergente para ropa de bebé",
+    "presentacion": "1.5 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Detergente hipoalergénico sin fragancia",
+    "presentacion": "3 L",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Detergente para ropa oscura",
+    "presentacion": "1.5 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Suavizante de telas",
+    "presentacion": "2.8 L",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Suavizante para ropa de bebé",
+    "presentacion": "1.5 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Quitamanchas",
+    "presentacion": "650 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Blanqueador sin cloro",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Jabón de barra para ropa",
+    "presentacion": "400 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Almidón en aerosol",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pinzas para ropa",
+    "presentacion": "24 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsa para ropa delicada",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toallitas para secadora",
+    "presentacion": "40 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Cocina: bolsas, envolturas y utensilios",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Bolsas para basura grandes",
+    "presentacion": "30 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas para basura medianas",
+    "presentacion": "30 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas para basura chicas",
+    "presentacion": "30 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas compostables para orgánicos",
+    "presentacion": "20 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas resellables grandes",
+    "presentacion": "20 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas resellables medianas",
+    "presentacion": "25 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas para sándwich",
+    "presentacion": "50 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel aluminio",
+    "presentacion": "15 m",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Plástico adherente",
+    "presentacion": "30 m",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel encerado",
+    "presentacion": "20 m",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel para hornear",
+    "presentacion": "10 m",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Contenedores de vidrio con tapa",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Contenedores de plástico con tapa",
+    "presentacion": "5 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Termo de acero inoxidable",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Botella de agua reutilizable",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lonchera térmica",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Encendedor de cocina",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cerillos",
+    "presentacion": "10 cajas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Palillos de dientes",
+    "presentacion": "250 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Brochetas de madera",
+    "presentacion": "100 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Moldes para panqué de papel",
+    "presentacion": "50 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Filtro de agua de jarra (repuesto)",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Mascotas",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Croquetas para perro adulto",
+    "presentacion": "4 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Croquetas para perro adulto",
+    "presentacion": "15 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Croquetas para cachorro",
+    "presentacion": "4 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Croquetas para perro de raza pequeña",
+    "presentacion": "2 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Croquetas para perro senior",
+    "presentacion": "4 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Alimento húmedo para perro",
+    "presentacion": "lata 374 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Premios para perro",
+    "presentacion": "200 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hueso de carnaza",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Croquetas para gato adulto",
+    "presentacion": "3 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Croquetas para gatito",
+    "presentacion": "1.5 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Alimento húmedo para gato",
+    "presentacion": "sobre 85 g",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Arena para gato",
+    "presentacion": "10 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Bolsas para heces biodegradables",
+    "presentacion": "120 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Champú para perro",
+    "presentacion": "500 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Antipulgas en pipeta",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Collar antipulgas",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tapetes entrenadores",
+    "presentacion": "30 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Correa",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Plato para mascota",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Juguete para perro",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Alimento para peces",
+    "presentacion": "50 g",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Alimento para aves",
+    "presentacion": "1 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Ferretería y hogar básico",
+  "nota": "Para no salir del fraccionamiento por un foco.",
+  "productos": [
+   {
+    "producto": "Pilas AA",
+    "presentacion": "4 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pilas AAA",
+    "presentacion": "4 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pila 9 V",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pila de botón CR2032",
+    "presentacion": "2 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pilas recargables AA con cargador",
+    "presentacion": "juego",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Foco LED cálido 9 W",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Foco LED cálido 12 W",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Foco LED tipo vela",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Foco LED para exterior",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Extensión eléctrica",
+    "presentacion": "3 m",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Multicontacto con supresor",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Adaptador de clavija",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cable USB-C",
+    "presentacion": "1 m",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cable Lightning",
+    "presentacion": "1 m",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cargador de pared USB",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Batería portátil",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Audífonos básicos",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Linterna LED",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cinta adhesiva transparente",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cinta canela",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cinta de aislar",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cinta doble cara",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pegamento instantáneo",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Silicón para sellar",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Juego de desarmadores",
+    "presentacion": "juego",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Martillo",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Clavos y taquetes surtidos",
+    "presentacion": "paquete",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Candado",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lubricante en aerosol",
+    "presentacion": "100 ml",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fusibles y pastillas térmicas básicas",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Filtro para aire acondicionado",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Detector de humo",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Extintor chico para cocina",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Velas y veladoras",
+    "presentacion": "4 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Papelería y escuela",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Cuaderno profesional",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cuaderno de dibujo",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Hojas blancas tamaño carta",
+    "presentacion": "500 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lápices",
+    "presentacion": "10 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Plumas",
+    "presentacion": "4 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Colores de madera",
+    "presentacion": "24 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Crayones",
+    "presentacion": "24 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Plumones lavables",
+    "presentacion": "12 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Marcador permanente",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sacapuntas y goma",
+    "presentacion": "juego",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tijeras escolares",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Lápiz adhesivo",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Regla y juego de geometría",
+    "presentacion": "juego",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cartulina",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Papel para envolver",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sobres",
+    "presentacion": "10 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Calculadora básica",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Plastilina",
+    "presentacion": "10 barras",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tarjetas de felicitación",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Jardín, alberca y asador",
+  "nota": "",
+  "productos": [
+   {
+    "producto": "Carbón vegetal",
+    "presentacion": "3 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Carbón vegetal",
+    "presentacion": "8 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leña de mezquite",
+    "presentacion": "atado",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Leña de nogal",
+    "presentacion": "atado",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Encendedor de carbón",
+    "presentacion": "500 ml",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pastillas para encender",
+    "presentacion": "24 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Parrilla desechable",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cepillo para parrilla",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pinzas para asar",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Sal de grano para asar",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Cloro para alberca en tabletas",
+    "presentacion": "1 kg",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tiras para medir el agua de la alberca",
+    "presentacion": "50 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Alguicida",
+    "presentacion": "1 L",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Fertilizante para pasto",
+    "presentacion": "2 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tierra para maceta",
+    "presentacion": "5 kg",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Semillas de hortaliza",
+    "presentacion": "sobre",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Manguera",
+    "presentacion": "15 m",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Guantes de jardín",
+    "presentacion": "par",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Repelente para exterior (citronela)",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Flotador y goggles para alberca",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Deporte y bienestar",
+  "nota": "Para la pista, el gimnasio y la alberca del club.",
+  "productos": [
+   {
+    "producto": "Banda elástica de resistencia",
+    "presentacion": "juego",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Tapete para yoga",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Cuerda para saltar",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Rodillo de espuma",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Pelotas de tenis",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pelotas de pádel",
+    "presentacion": "3 pzas",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Overgrip para raqueta",
+    "presentacion": "3 pzas",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Balón de futbol",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gorra para nadar",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Calcetas deportivas",
+    "presentacion": "3 pares",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Gorra y visera con protección solar",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Toalla deportiva de microfibra",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Báscula de baño",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ },
+ {
+  "pasillo": "Servicios en el mostrador",
+  "nota": "Lo que hace que la tienda resuelva y no solo venda.",
+  "productos": [
+   {
+    "producto": "Entrega a domicilio dentro del fraccionamiento en carrito eléctrico",
+    "presentacion": "pedido",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Pedido por la app o por WhatsApp, con lista guardada",
+    "presentacion": "pedido",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Despensa recurrente semanal (se surte sola)",
+    "presentacion": "suscripción",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Canasta de fruta y verdura de la semana",
+    "presentacion": "suscripción",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Recarga y cambio de garrafón a domicilio",
+    "presentacion": "pieza",
+    "rotacion_alta": true,
+    "longevidad": true,
+    "con_medida": false
+   },
+   {
+    "producto": "Lockers de paquetería y recepción de envíos",
+    "presentacion": "servicio",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Recargas de celular y pago de servicios",
+    "presentacion": "servicio",
+    "rotacion_alta": true,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tintorería y lavandería (recepción y entrega)",
+    "presentacion": "servicio",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Llaves, copias y pilas de reloj",
+    "presentacion": "servicio",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Tanque de gas para asador (intercambio)",
+    "presentacion": "pieza",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Flores del día",
+    "presentacion": "ramo",
+    "rotacion_alta": false,
+    "longevidad": false,
+    "con_medida": false
+   },
+   {
+    "producto": "Toma de presión y glucosa en el mostrador de farmacia",
+    "presentacion": "servicio",
+    "rotacion_alta": false,
+    "longevidad": true,
+    "con_medida": false
+   }
+  ]
+ }
+]

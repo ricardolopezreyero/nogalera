@@ -1,0 +1,983 @@
+pasillo,producto,presentacion,rotacion_alta,longevidad,con_medida
+Frutas,Plátano Tabasco,kg,1,1,0
+Frutas,Manzana roja,kg,1,1,0
+Frutas,Manzana verde,kg,0,1,0
+Frutas,Naranja para jugo,kg,1,1,0
+Frutas,Limón sin semilla,kg,1,1,0
+Frutas,Limón amarillo,pieza,0,1,0
+Frutas,Toronja,kg,0,1,0
+Frutas,Mandarina,kg,0,1,0
+Frutas,Papaya maradol,kg,1,1,0
+Frutas,Piña miel,pieza,0,1,0
+Frutas,Melón chino,pieza,0,1,0
+Frutas,Sandía,kg,0,1,0
+Frutas,Uva sin semilla,500 g,0,1,0
+Frutas,Fresa,454 g,1,1,0
+Frutas,Arándano azul,170 g,0,1,0
+Frutas,Frambuesa,170 g,0,1,0
+Frutas,Zarzamora,170 g,0,1,0
+Frutas,Mango ataulfo,kg,0,1,0
+Frutas,Pera,kg,0,1,0
+Frutas,Durazno,kg,0,1,0
+Frutas,Ciruela,kg,0,1,0
+Frutas,Kiwi,pieza,0,1,0
+Frutas,Guayaba,kg,0,1,0
+Frutas,Granada,pieza,0,1,0
+Frutas,Higo,250 g,0,1,0
+Frutas,Tuna,kg,0,1,0
+Frutas,Coco fresco,pieza,0,1,0
+Frutas,Aguacate hass,kg,1,1,0
+Frutas,Jitomate saladet,kg,1,1,0
+Frutas,Jitomate cherry,250 g,0,1,0
+Frutas,Tomate verde,kg,0,1,0
+Frutas,Dátil medjool,250 g,0,1,0
+Frutas,Fruta picada del día,vaso 400 g,1,1,0
+Frutas,Coctel de fruta sin azúcar,1 kg,0,1,0
+Verduras y hortalizas,Cebolla blanca,kg,1,1,0
+Verduras y hortalizas,Cebolla morada,kg,0,1,0
+Verduras y hortalizas,Ajo,cabeza,1,1,0
+Verduras y hortalizas,Papa blanca,kg,1,0,0
+Verduras y hortalizas,Camote,kg,0,1,0
+Verduras y hortalizas,Zanahoria,kg,1,1,0
+Verduras y hortalizas,Calabacita,kg,1,1,0
+Verduras y hortalizas,Chayote,kg,0,1,0
+Verduras y hortalizas,Pepino,kg,1,1,0
+Verduras y hortalizas,Brócoli,pieza,1,1,0
+Verduras y hortalizas,Coliflor,pieza,0,1,0
+Verduras y hortalizas,Col blanca,pieza,0,1,0
+Verduras y hortalizas,Col morada,pieza,0,1,0
+Verduras y hortalizas,Col rizada (kale),manojo,0,1,0
+Verduras y hortalizas,Espinaca,300 g,1,1,0
+Verduras y hortalizas,Acelga,manojo,0,1,0
+Verduras y hortalizas,Lechuga romana,pieza,1,1,0
+Verduras y hortalizas,Lechuga orejona,pieza,0,1,0
+Verduras y hortalizas,Mezcla de lechugas lavada,300 g,0,1,0
+Verduras y hortalizas,Arúgula,150 g,0,1,0
+Verduras y hortalizas,Apio,pieza,0,1,0
+Verduras y hortalizas,Pimiento morrón rojo,kg,0,1,0
+Verduras y hortalizas,Pimiento morrón verde,kg,0,1,0
+Verduras y hortalizas,Pimiento amarillo,kg,0,1,0
+Verduras y hortalizas,Champiñón,400 g,1,1,0
+Verduras y hortalizas,Portobello,250 g,0,1,0
+Verduras y hortalizas,Setas,250 g,0,1,0
+Verduras y hortalizas,Elote,pieza,0,1,0
+Verduras y hortalizas,Ejote,500 g,0,1,0
+Verduras y hortalizas,Chícharo,500 g,0,1,0
+Verduras y hortalizas,Betabel,kg,0,1,0
+Verduras y hortalizas,Rábano,manojo,0,1,0
+Verduras y hortalizas,Nopal limpio,500 g,1,1,0
+Verduras y hortalizas,Berenjena,kg,0,1,0
+Verduras y hortalizas,Espárrago,manojo,0,1,0
+Verduras y hortalizas,Calabaza de castilla,kg,0,1,0
+Verduras y hortalizas,Jícama,kg,0,1,0
+Verduras y hortalizas,Germinado de alfalfa,100 g,0,1,0
+Verduras y hortalizas,Germinado de soya,250 g,0,1,0
+Verduras y hortalizas,Cebollita cambray,manojo,0,1,0
+Verduras y hortalizas,Poro,pieza,0,1,0
+Verduras y hortalizas,Verdura picada para caldo,500 g,1,1,0
+Verduras y hortalizas,Ensalada lista del día,300 g,1,1,0
+Verduras y hortalizas,Jengibre fresco,100 g,0,1,0
+Verduras y hortalizas,Cúrcuma fresca,100 g,0,1,0
+Hierbas frescas y chiles,Cilantro,manojo,1,1,0
+Hierbas frescas y chiles,Perejil,manojo,0,1,0
+Hierbas frescas y chiles,Hierbabuena,manojo,0,1,0
+Hierbas frescas y chiles,Albahaca,manojo,0,1,0
+Hierbas frescas y chiles,Epazote,manojo,0,1,0
+Hierbas frescas y chiles,Romero,manojo,0,1,0
+Hierbas frescas y chiles,Tomillo,manojo,0,1,0
+Hierbas frescas y chiles,Menta,manojo,0,1,0
+Hierbas frescas y chiles,Cebollín,manojo,0,1,0
+Hierbas frescas y chiles,Chile serrano,250 g,1,1,0
+Hierbas frescas y chiles,Chile jalapeño,250 g,1,1,0
+Hierbas frescas y chiles,Chile habanero,100 g,0,1,0
+Hierbas frescas y chiles,Chile poblano,kg,0,1,0
+Hierbas frescas y chiles,Chile güero,250 g,0,1,0
+Hierbas frescas y chiles,Chile guajillo seco,100 g,0,1,0
+Hierbas frescas y chiles,Chile ancho seco,100 g,0,1,0
+Hierbas frescas y chiles,Chile pasilla seco,100 g,0,1,0
+Hierbas frescas y chiles,Chile de árbol seco,50 g,0,1,0
+Hierbas frescas y chiles,Chile chipotle seco,100 g,0,1,0
+Hierbas frescas y chiles,Hoja de laurel fresca,manojo,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Nuez pecana de La Nogalera en mitades,250 g,1,1,0
+"Frutos secos, semillas y fruta deshidratada",Nuez pecana de La Nogalera con cáscara,1 kg,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Almendra natural,250 g,1,1,0
+"Frutos secos, semillas y fruta deshidratada",Nuez de Castilla,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Pistache natural sin sal,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Nuez de la India natural,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Cacahuate natural sin sal,250 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Avellana,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Piñón,100 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Mezcla de nueces sin sal,300 g,1,1,0
+"Frutos secos, semillas y fruta deshidratada",Semilla de girasol sin sal,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Pepita de calabaza,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Ajonjolí,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Chía,250 g,1,1,0
+"Frutos secos, semillas y fruta deshidratada",Linaza molida,250 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Semilla de cáñamo,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Amaranto natural,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Pasa sin azúcar añadida,250 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Arándano deshidratado sin azúcar,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Ciruela pasa,250 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Chabacano deshidratado,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Coco rallado sin azúcar,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Higo seco,200 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Mango deshidratado sin azúcar,150 g,0,1,0
+"Frutos secos, semillas y fruta deshidratada",Barra de nuez y semillas sin azúcar añadida,40 g,0,1,0
+Leguminosas,Frijol pinto,1 kg,1,1,0
+Leguminosas,Frijol negro,1 kg,1,1,0
+Leguminosas,Frijol bayo,1 kg,0,1,0
+Leguminosas,Frijol peruano,1 kg,0,1,0
+Leguminosas,Lenteja,500 g,1,1,0
+Leguminosas,Lenteja roja,500 g,0,1,0
+Leguminosas,Garbanzo,500 g,1,1,0
+Leguminosas,Haba seca,500 g,0,1,0
+Leguminosas,Alubia blanca,500 g,0,1,0
+Leguminosas,Chícharo seco partido,500 g,0,1,0
+Leguminosas,Soya texturizada,300 g,0,1,0
+Leguminosas,Frijoles de la olla listos (sin manteca),500 g,1,1,0
+Leguminosas,Frijoles refritos bajos en grasa,430 g,1,0,0
+Leguminosas,Frijoles negros enteros en lata,560 g,0,1,0
+Leguminosas,Garbanzo cocido en lata,400 g,0,1,0
+Leguminosas,Lentejas cocidas en lata,400 g,0,1,0
+Leguminosas,Hummus natural,250 g,1,1,0
+Leguminosas,Edamame congelado,400 g,0,1,0
+Leguminosas,Tofu firme,400 g,0,1,0
+Leguminosas,Tempeh,250 g,0,1,0
+"Arroz, pastas y granos enteros",Arroz blanco,1 kg,1,0,0
+"Arroz, pastas y granos enteros",Arroz integral,1 kg,1,1,0
+"Arroz, pastas y granos enteros",Arroz basmati,1 kg,0,1,0
+"Arroz, pastas y granos enteros",Arroz salvaje (mezcla),500 g,0,1,0
+"Arroz, pastas y granos enteros",Quinoa,500 g,0,1,0
+"Arroz, pastas y granos enteros",Avena en hojuela entera,1 kg,1,1,0
+"Arroz, pastas y granos enteros",Avena cortada (steel cut),800 g,0,1,0
+"Arroz, pastas y granos enteros",Cebada perla,500 g,0,1,0
+"Arroz, pastas y granos enteros",Trigo sarraceno,500 g,0,1,0
+"Arroz, pastas y granos enteros",Cuscús integral,500 g,0,1,0
+"Arroz, pastas y granos enteros",Bulgur,500 g,0,1,0
+"Arroz, pastas y granos enteros",Maíz pozolero precocido,1 kg,0,1,0
+"Arroz, pastas y granos enteros",Maíz palomero natural,500 g,0,1,0
+"Arroz, pastas y granos enteros",Espagueti,500 g,1,0,0
+"Arroz, pastas y granos enteros",Espagueti integral,500 g,0,1,0
+"Arroz, pastas y granos enteros","Pasta corta (codo, pluma, fusilli)",500 g,1,0,0
+"Arroz, pastas y granos enteros",Pasta corta integral,500 g,0,1,0
+"Arroz, pastas y granos enteros",Pasta de lenteja o garbanzo,250 g,0,1,0
+"Arroz, pastas y granos enteros",Fideo,200 g,1,0,0
+"Arroz, pastas y granos enteros",Lasaña,500 g,0,0,0
+"Arroz, pastas y granos enteros",Tallarín de arroz,400 g,0,0,0
+"Arroz, pastas y granos enteros","Sopa de pasta para niños (letras, estrellas)",200 g,1,0,0
+Pan y tortillas,Tortilla de maíz nixtamalizado,1 kg,1,1,0
+Pan y tortillas,Tortilla de maíz azul,500 g,0,1,0
+Pan y tortillas,Tortilla de harina,10 pzas,1,0,0
+Pan y tortillas,Tortilla de harina integral,10 pzas,0,1,0
+Pan y tortillas,Tortilla de nopal,500 g,0,1,0
+Pan y tortillas,Tostada horneada,200 g,0,1,0
+Pan y tortillas,Totopo horneado,250 g,0,0,0
+Pan y tortillas,Pan de caja integral 100 %,680 g,1,1,0
+Pan y tortillas,Pan de caja blanco,680 g,1,0,0
+Pan y tortillas,Pan de masa madre,pieza,0,1,0
+Pan y tortillas,Pan de granos y semillas,pieza,0,1,0
+Pan y tortillas,Bolillo,pieza,1,0,0
+Pan y tortillas,Telera,pieza,1,0,0
+Pan y tortillas,Pan pita integral,6 pzas,0,1,0
+Pan y tortillas,Pan para hamburguesa,8 pzas,0,0,0
+Pan y tortillas,Pan para hot dog,8 pzas,0,0,0
+Pan y tortillas,Bagel integral,4 pzas,0,1,0
+Pan y tortillas,Pan tostado integral,210 g,0,1,0
+Pan y tortillas,Pan molido,210 g,0,0,0
+Pan y tortillas,"Pan dulce del día (concha, cuerno)",pieza,0,0,1
+Pan y tortillas,Galleta salada integral,400 g,0,1,0
+Pan y tortillas,Galleta de arroz inflado,130 g,0,1,0
+Huevo y lácteos,Huevo blanco,18 pzas,1,1,0
+Huevo y lácteos,Huevo blanco,30 pzas,1,1,0
+Huevo y lácteos,Huevo de gallina libre,12 pzas,0,1,0
+Huevo y lácteos,Claras de huevo,500 ml,0,1,0
+Huevo y lácteos,Leche entera,1 L,1,0,0
+Huevo y lácteos,Leche semidescremada,1 L,1,0,0
+Huevo y lácteos,Leche deslactosada,1 L,1,0,0
+Huevo y lácteos,Leche deslactosada light,1 L,1,0,0
+Huevo y lácteos,Leche orgánica,1 L,0,1,0
+Huevo y lácteos,Leche en polvo,500 g,0,0,0
+Huevo y lácteos,Leche evaporada,360 g,0,0,0
+Huevo y lácteos,Leche condensada,387 g,0,0,1
+Huevo y lácteos,Media crema,225 g,0,0,0
+Huevo y lácteos,Crema ácida,450 ml,1,0,0
+Huevo y lácteos,Crema ácida reducida en grasa,450 ml,0,0,0
+Huevo y lácteos,Mantequilla sin sal,225 g,1,0,0
+Huevo y lácteos,Mantequilla con sal,225 g,0,0,0
+Huevo y lácteos,Ghee (mantequilla clarificada),250 g,0,1,0
+Huevo y lácteos,Yogur natural sin azúcar,1 kg,1,1,0
+Huevo y lácteos,Yogur griego natural sin azúcar,1 kg,1,1,0
+Huevo y lácteos,Yogur griego individual,150 g,0,1,0
+Huevo y lácteos,Yogur bebible sin azúcar añadida,1 L,0,1,0
+Huevo y lácteos,Yogur para niños sin azúcar añadida,4 pzas,0,1,0
+Huevo y lácteos,Kéfir natural,1 L,0,1,0
+Huevo y lácteos,Jocoque,450 g,0,1,0
+Huevo y lácteos,Requesón,400 g,0,1,0
+Huevo y lácteos,Queso cottage,400 g,0,1,0
+Huevo y lácteos,Gelatina sin azúcar lista,4 pzas,0,0,0
+Huevo y lácteos,Flan,4 pzas,0,0,1
+Quesos,Queso panela,400 g,1,1,0
+Quesos,Queso fresco,400 g,1,1,0
+Quesos,Queso Oaxaca,400 g,1,0,0
+Quesos,Queso Chihuahua (menonita),400 g,1,0,0
+Quesos,Queso manchego,400 g,1,0,0
+Quesos,Queso asadero,400 g,0,0,0
+Quesos,Queso cotija,250 g,0,0,0
+Quesos,Queso crema,190 g,1,0,0
+Quesos,Queso de cabra,150 g,0,1,0
+Quesos,Queso feta,200 g,0,1,0
+Quesos,Queso parmesano rallado,85 g,0,0,0
+Quesos,Queso mozzarella fresco,200 g,0,0,0
+Quesos,Queso gouda,200 g,0,0,0
+Quesos,Queso amarillo en rebanadas,144 g,0,0,1
+Quesos,Queso rallado para gratinar,250 g,0,0,0
+Quesos,Queso de cuerda,6 pzas,0,0,0
+Carnes y aves,Pechuga de pollo sin piel,kg,1,1,0
+Carnes y aves,Pechuga de pollo fileteada,600 g,1,1,0
+Carnes y aves,Muslo y pierna de pollo,kg,1,0,0
+Carnes y aves,Pollo entero,kg,0,0,0
+Carnes y aves,Pollo rostizado del día,pieza,1,0,0
+Carnes y aves,Molida de pollo o pavo,500 g,0,1,0
+Carnes y aves,Pechuga de pavo natural,500 g,0,1,0
+Carnes y aves,Molida de res 90/10,500 g,1,0,0
+Carnes y aves,Bistec de res,500 g,1,0,0
+Carnes y aves,Arrachera natural,600 g,0,0,0
+Carnes y aves,Rib eye,400 g,0,0,1
+Carnes y aves,Sirloin,400 g,0,0,0
+Carnes y aves,Diezmillo para asar,kg,0,0,0
+Carnes y aves,Carne para deshebrar (falda),kg,0,0,0
+Carnes y aves,Chambarete y hueso para caldo,kg,0,1,0
+Carnes y aves,Milanesa de res,500 g,0,0,0
+Carnes y aves,Lomo de cerdo,kg,0,0,0
+Carnes y aves,Chuleta de cerdo,500 g,0,0,0
+Carnes y aves,Costilla de cerdo,kg,0,0,1
+Carnes y aves,Carne seca (machaca),100 g,0,0,0
+Carnes y aves,Chorizo,250 g,0,0,1
+Carnes y aves,Hígado de res,500 g,0,1,0
+Carnes y aves,Caldo de huesos listo,1 L,0,1,0
+Pescados y mariscos,Filete de salmón,400 g,1,1,0
+Pescados y mariscos,Filete de tilapia,500 g,1,0,0
+Pescados y mariscos,Filete de robalo,400 g,0,1,0
+Pescados y mariscos,Filete de huachinango,400 g,0,1,0
+Pescados y mariscos,Atún fresco en medallón,300 g,0,1,0
+Pescados y mariscos,Trucha,pieza,0,1,0
+Pescados y mariscos,Camarón mediano crudo,500 g,1,0,0
+Pescados y mariscos,Camarón cocido pelado,400 g,0,0,0
+Pescados y mariscos,Pulpo cocido,400 g,0,1,0
+Pescados y mariscos,Surimi,250 g,0,0,0
+Pescados y mariscos,Salmón ahumado,100 g,0,1,0
+Pescados y mariscos,Ceviche del día,300 g,0,1,0
+Pescados y mariscos,Filete de pescado empanizado horneado,400 g,0,0,0
+Pescados y mariscos,Atún en agua,lata 140 g,1,1,0
+Pescados y mariscos,Atún en aceite de oliva,lata 140 g,0,1,0
+Pescados y mariscos,Sardina en aceite de oliva,lata 125 g,1,1,0
+Pescados y mariscos,Sardina en tomate,lata 425 g,0,1,0
+Pescados y mariscos,Salmón en lata,150 g,0,1,0
+Pescados y mariscos,Anchoas,50 g,0,1,0
+Pescados y mariscos,Mejillones en escabeche,lata 110 g,0,1,0
+Salchichonería,Jamón de pavo natural bajo en sodio,250 g,1,0,0
+Salchichonería,Pechuga de pavo en rebanadas sin nitritos,250 g,0,1,0
+Salchichonería,Jamón de pierna,250 g,0,0,1
+Salchichonería,Jamón serrano,100 g,0,0,1
+Salchichonería,Salchicha de pavo,500 g,0,0,1
+Salchichonería,Tocino,250 g,0,0,1
+Salchichonería,Tocino de pavo,250 g,0,0,1
+Salchichonería,Salami,100 g,0,0,1
+Salchichonería,Pepperoni,100 g,0,0,1
+Salchichonería,Chorizo español,200 g,0,0,1
+Salchichonería,Paté,100 g,0,0,1
+Congelados,Mezcla de verduras congeladas,500 g,1,1,0
+Congelados,Brócoli congelado,500 g,0,1,0
+Congelados,Espinaca congelada,500 g,0,1,0
+Congelados,Chícharo congelado,500 g,0,1,0
+Congelados,Elote desgranado congelado,500 g,0,1,0
+Congelados,Mezcla para salteado (wok),500 g,0,1,0
+Congelados,Mezcla de frutos rojos congelados,500 g,1,1,0
+Congelados,Mango congelado en cubos,500 g,0,1,0
+Congelados,Fresa congelada,500 g,0,1,0
+Congelados,Plátano congelado para licuado,500 g,0,1,0
+Congelados,Pulpa de açaí sin azúcar,400 g,0,1,0
+Congelados,Hamburguesa de res,4 pzas,0,0,0
+Congelados,Hamburguesa de lenteja o garbanzo,4 pzas,0,1,0
+Congelados,Nuggets de pollo horneados,500 g,0,0,1
+Congelados,Papa a la francesa para horno,1 kg,0,0,1
+Congelados,Pizza congelada,pieza,0,0,1
+Congelados,Pizza de masa de coliflor,pieza,0,0,0
+Congelados,Tamales,6 pzas,0,0,0
+Congelados,Hielo en cubo,5 kg,1,0,0
+Congelados,Hielo en cubo,2 kg,1,0,0
+Congelados,Helado de vainilla,1 L,0,0,1
+Congelados,Helado de fruta sin azúcar añadida,500 ml,0,0,0
+Congelados,Paletas de fruta natural,6 pzas,0,1,0
+Enlatados y conservas,Puré de tomate,210 g,1,0,0
+Enlatados y conservas,Puré de tomate,1 kg,1,0,0
+Enlatados y conservas,Tomate triturado sin sal añadida,400 g,0,1,0
+Enlatados y conservas,Pasta de tomate,170 g,0,0,0
+Enlatados y conservas,Salsa para pasta de tomate natural,680 g,0,0,0
+Enlatados y conservas,Elote en grano,lata 220 g,1,0,0
+Enlatados y conservas,Chícharo y zanahoria,lata 220 g,0,0,0
+Enlatados y conservas,Champiñón rebanado,lata 186 g,0,0,0
+Enlatados y conservas,Chile jalapeño en rajas,lata 220 g,1,0,0
+Enlatados y conservas,Chile chipotle adobado,lata 215 g,1,0,0
+Enlatados y conservas,Chile en vinagre,lata 380 g,0,0,0
+Enlatados y conservas,Aceituna verde,240 g,0,1,0
+Enlatados y conservas,Aceituna negra,240 g,0,1,0
+Enlatados y conservas,Alcaparras,100 g,0,1,0
+Enlatados y conservas,Pepinillos,473 g,0,0,0
+Enlatados y conservas,Palmito,lata 400 g,0,1,0
+Enlatados y conservas,Corazones de alcachofa,390 g,0,1,0
+Enlatados y conservas,Pimiento morrón asado,215 g,0,1,0
+Enlatados y conservas,Chucrut (col fermentada),500 g,0,1,0
+Enlatados y conservas,Kimchi,400 g,0,1,0
+Enlatados y conservas,Duraznos en almíbar ligero,820 g,0,0,1
+Enlatados y conservas,Piña en su jugo,lata 560 g,0,0,0
+Enlatados y conservas,Coctel de frutas en su jugo,lata 850 g,0,0,0
+Enlatados y conservas,Leche de coco,lata 400 ml,0,1,0
+Enlatados y conservas,Caldo de pollo líquido bajo en sodio,1 L,1,0,0
+Enlatados y conservas,Caldo de verduras líquido,1 L,0,1,0
+Enlatados y conservas,Sopa de lentejas lista,400 g,0,1,0
+Enlatados y conservas,Crema de verduras lista,500 ml,0,1,0
+"Aceites, vinagres y grasas",Aceite de oliva extra virgen,500 ml,1,1,0
+"Aceites, vinagres y grasas",Aceite de oliva extra virgen,1 L,1,1,0
+"Aceites, vinagres y grasas",Aceite de oliva extra virgen,3 L,0,1,0
+"Aceites, vinagres y grasas",Aceite de aguacate,500 ml,1,1,0
+"Aceites, vinagres y grasas",Aceite de coco virgen,420 ml,0,0,0
+"Aceites, vinagres y grasas",Aceite de ajonjolí,250 ml,0,1,0
+"Aceites, vinagres y grasas",Aceite de canola,900 ml,1,0,0
+"Aceites, vinagres y grasas",Aceite en aerosol de oliva,141 g,0,1,0
+"Aceites, vinagres y grasas",Vinagre de manzana con madre,473 ml,0,1,0
+"Aceites, vinagres y grasas",Vinagre blanco,1 L,1,0,0
+"Aceites, vinagres y grasas",Vinagre balsámico,250 ml,0,1,0
+"Aceites, vinagres y grasas",Vinagre de arroz,300 ml,0,0,0
+"Aceites, vinagres y grasas",Vinagre de vino tinto,500 ml,0,1,0
+"Aceites, vinagres y grasas",Manteca de cerdo,500 g,0,0,1
+"Salsas, aderezos y condimentos",Cátsup (ketchup),397 g,1,0,0
+"Salsas, aderezos y condimentos",Cátsup sin azúcar añadida,370 g,0,1,0
+"Salsas, aderezos y condimentos",Mostaza amarilla,226 g,1,0,0
+"Salsas, aderezos y condimentos",Mostaza Dijon,215 g,0,1,0
+"Salsas, aderezos y condimentos",Mostaza antigua (en grano),210 g,0,1,0
+"Salsas, aderezos y condimentos",Mayonesa,390 g,1,0,0
+"Salsas, aderezos y condimentos",Mayonesa de aceite de aguacate,350 g,0,1,0
+"Salsas, aderezos y condimentos",Mayonesa con limón,390 g,0,0,0
+"Salsas, aderezos y condimentos",Salsa de soya baja en sodio,290 ml,1,0,0
+"Salsas, aderezos y condimentos",Salsa inglesa,290 ml,1,0,0
+"Salsas, aderezos y condimentos",Jugo sazonador,100 ml,0,0,0
+"Salsas, aderezos y condimentos",Salsa picante de botella (tipo Valentina),370 ml,1,0,0
+"Salsas, aderezos y condimentos",Salsa tipo Tabasco,60 ml,0,0,0
+"Salsas, aderezos y condimentos",Salsa habanera,150 ml,0,0,0
+"Salsas, aderezos y condimentos",Salsa macha,240 g,0,1,0
+"Salsas, aderezos y condimentos",Salsa verde lista,450 g,1,0,0
+"Salsas, aderezos y condimentos",Salsa roja lista,450 g,1,0,0
+"Salsas, aderezos y condimentos",Salsa casera martajada del día,250 g,1,1,0
+"Salsas, aderezos y condimentos",Pico de gallo del día,250 g,0,1,0
+"Salsas, aderezos y condimentos",Guacamole del día,250 g,0,1,0
+"Salsas, aderezos y condimentos",Salsa BBQ,510 g,0,0,1
+"Salsas, aderezos y condimentos",Salsa BBQ sin azúcar añadida,400 g,0,0,0
+"Salsas, aderezos y condimentos",Salsa teriyaki,300 ml,0,0,1
+"Salsas, aderezos y condimentos",Salsa para pizza,400 g,0,0,0
+"Salsas, aderezos y condimentos",Pesto,190 g,0,1,0
+"Salsas, aderezos y condimentos",Tahini,300 g,0,1,0
+"Salsas, aderezos y condimentos",Aderezo ranch,473 ml,0,0,1
+"Salsas, aderezos y condimentos",Aderezo César,473 ml,0,0,1
+"Salsas, aderezos y condimentos",Vinagreta de aceite de oliva,250 ml,0,1,0
+"Salsas, aderezos y condimentos",Mole en pasta,235 g,0,0,0
+"Salsas, aderezos y condimentos",Pipián en pasta,235 g,0,0,0
+"Salsas, aderezos y condimentos",Adobo en pasta,235 g,0,0,0
+"Salsas, aderezos y condimentos",Achiote,110 g,0,0,0
+"Salsas, aderezos y condimentos",Chamoy,500 ml,0,0,1
+"Salsas, aderezos y condimentos",Chile en polvo con limón (tipo Tajín),142 g,1,0,0
+"Salsas, aderezos y condimentos",Chile en polvo bajo en sodio,142 g,0,0,0
+"Salsas, aderezos y condimentos",Miso,300 g,0,1,0
+Especias y sazonadores,Sal de mar,1 kg,1,0,0
+Especias y sazonadores,Sal de mesa yodada,1 kg,1,0,0
+Especias y sazonadores,Sal rosa del Himalaya,400 g,0,0,0
+Especias y sazonadores,Sal baja en sodio,300 g,0,1,0
+Especias y sazonadores,Pimienta negra molida,60 g,1,0,0
+Especias y sazonadores,Pimienta negra entera con molino,50 g,0,1,0
+Especias y sazonadores,Ajo en polvo,80 g,1,0,0
+Especias y sazonadores,Cebolla en polvo,80 g,0,0,0
+Especias y sazonadores,Comino molido,50 g,1,0,0
+Especias y sazonadores,Orégano seco,30 g,1,1,0
+Especias y sazonadores,Canela en raja,50 g,1,1,0
+Especias y sazonadores,Canela molida,60 g,0,1,0
+Especias y sazonadores,Cúrcuma molida,60 g,0,1,0
+Especias y sazonadores,Jengibre molido,50 g,0,1,0
+Especias y sazonadores,Paprika,60 g,0,1,0
+Especias y sazonadores,Pimentón ahumado,60 g,0,1,0
+Especias y sazonadores,Curry en polvo,60 g,0,1,0
+Especias y sazonadores,Clavo,30 g,0,0,0
+Especias y sazonadores,Pimienta gorda,30 g,0,0,0
+Especias y sazonadores,Nuez moscada,40 g,0,0,0
+Especias y sazonadores,Laurel seco,15 g,0,1,0
+Especias y sazonadores,Tomillo seco,20 g,0,1,0
+Especias y sazonadores,Romero seco,20 g,0,1,0
+Especias y sazonadores,Hierbas finas,30 g,0,1,0
+Especias y sazonadores,Chile quebrado,50 g,0,0,0
+Especias y sazonadores,Chile piquín,50 g,0,0,0
+Especias y sazonadores,Sazonador para carne,150 g,0,0,0
+Especias y sazonadores,Sazonador para pollo bajo en sodio,150 g,0,0,0
+Especias y sazonadores,Caldo de pollo en polvo,450 g,1,0,0
+Especias y sazonadores,Consomé de tomate,450 g,0,0,0
+Especias y sazonadores,Vainilla natural,120 ml,0,1,0
+Especias y sazonadores,Bicarbonato de sodio,220 g,1,0,0
+"Azúcar, endulzantes, harinas y repostería",Azúcar estándar,1 kg,1,0,1
+"Azúcar, endulzantes, harinas y repostería",Azúcar mascabado,1 kg,0,0,1
+"Azúcar, endulzantes, harinas y repostería",Azúcar glass,500 g,0,0,1
+"Azúcar, endulzantes, harinas y repostería",Piloncillo,250 g,0,0,1
+"Azúcar, endulzantes, harinas y repostería",Miel de abeja pura,500 g,1,0,0
+"Azúcar, endulzantes, harinas y repostería",Miel de agave,330 g,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Jarabe de maple puro,250 ml,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Stevia en sobres,100 pzas,1,0,0
+"Azúcar, endulzantes, harinas y repostería",Fruta del monje (monk fruit),200 g,0,1,0
+"Azúcar, endulzantes, harinas y repostería",Eritritol,400 g,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Harina de trigo,1 kg,1,0,0
+"Azúcar, endulzantes, harinas y repostería",Harina de trigo integral,1 kg,0,1,0
+"Azúcar, endulzantes, harinas y repostería",Harina de maíz nixtamalizado,1 kg,1,1,0
+"Azúcar, endulzantes, harinas y repostería",Harina de avena,500 g,0,1,0
+"Azúcar, endulzantes, harinas y repostería",Harina de almendra,400 g,0,1,0
+"Azúcar, endulzantes, harinas y repostería",Harina para hot cakes,800 g,1,0,0
+"Azúcar, endulzantes, harinas y repostería",Harina para hot cakes integral con avena,800 g,0,1,0
+"Azúcar, endulzantes, harinas y repostería",Fécula de maíz,425 g,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Polvo para hornear,100 g,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Levadura seca,3 sobres,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Cocoa natural sin azúcar,200 g,0,1,0
+"Azúcar, endulzantes, harinas y repostería",Chocolate de mesa,540 g,0,0,1
+"Azúcar, endulzantes, harinas y repostería",Chispas de chocolate amargo,250 g,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Grenetina,4 sobres,0,0,0
+"Azúcar, endulzantes, harinas y repostería",Gelatina en polvo,140 g,0,0,1
+"Azúcar, endulzantes, harinas y repostería",Gelatina en polvo sin azúcar,20 g,0,0,0
+Desayuno,Granola sin azúcar añadida,500 g,1,1,0
+Desayuno,Muesli,500 g,0,1,0
+Desayuno,Cereal de fibra de trigo,400 g,0,1,0
+Desayuno,Cereal de hojuela de maíz,500 g,1,0,0
+Desayuno,Cereal infantil,500 g,0,0,1
+Desayuno,Cereal infantil bajo en azúcar,400 g,0,0,0
+Desayuno,Avena instantánea natural,400 g,0,1,0
+Desayuno,Crema de cacahuate natural (solo cacahuate),340 g,1,1,0
+Desayuno,Crema de almendra,250 g,0,1,0
+Desayuno,Crema de avellana con cacao,350 g,0,0,1
+Desayuno,Mermelada de fresa,270 g,0,0,1
+Desayuno,Mermelada sin azúcar añadida,270 g,0,0,0
+Desayuno,Cajeta,310 g,0,0,1
+Desayuno,Miel de maple para hot cakes,500 ml,0,0,1
+Desayuno,Barra de avena,6 pzas,0,0,1
+Desayuno,Barra de proteína,60 g,0,0,0
+Desayuno,Proteína en polvo de suero,900 g,0,0,0
+Desayuno,Proteína vegetal en polvo,900 g,0,1,0
+Desayuno,Colágeno hidrolizado,300 g,0,0,0
+"Café, té e infusiones",Café de grano tostado de altura,500 g,1,1,0
+"Café, té e infusiones",Café molido,400 g,1,1,0
+"Café, té e infusiones",Café soluble,200 g,1,0,0
+"Café, té e infusiones",Café descafeinado,250 g,0,0,0
+"Café, té e infusiones",Café en cápsulas,10 pzas,1,0,0
+"Café, té e infusiones",Café frío listo sin azúcar,300 ml,0,0,0
+"Café, té e infusiones",Filtros para cafetera,100 pzas,1,0,0
+"Café, té e infusiones",Té verde,25 sobres,1,1,0
+"Café, té e infusiones",Té negro,25 sobres,0,1,0
+"Café, té e infusiones",Té matcha,50 g,0,1,0
+"Café, té e infusiones",Té de manzanilla,25 sobres,1,1,0
+"Café, té e infusiones",Té de hierbabuena,25 sobres,0,1,0
+"Café, té e infusiones",Té de jengibre y limón,25 sobres,0,1,0
+"Café, té e infusiones",Té de tila y pasiflora,25 sobres,0,1,0
+"Café, té e infusiones",Té de jamaica,25 sobres,0,1,0
+"Café, té e infusiones",Flor de jamaica,250 g,1,1,0
+"Café, té e infusiones",Té chai,20 sobres,0,0,0
+"Café, té e infusiones",Té rooibos,20 sobres,0,1,0
+"Café, té e infusiones",Chocolate en polvo,400 g,0,0,1
+"Café, té e infusiones",Sustituto de crema para café,400 g,0,0,1
+Agua y bebidas,Agua purificada en garrafón,20 L,1,1,0
+Agua y bebidas,Agua purificada,10 L,1,1,0
+Agua y bebidas,Agua purificada,1.5 L,1,1,0
+Agua y bebidas,Agua purificada,600 ml,1,1,0
+Agua y bebidas,Agua purificada,paquete 24 × 500 ml,1,1,0
+Agua y bebidas,Agua mineral,2 L,1,1,0
+Agua y bebidas,Agua mineral,355 ml lata,1,1,0
+Agua y bebidas,Agua mineral de manantial (tipo Topo Chico),600 ml,1,1,0
+Agua y bebidas,Agua mineral con sabor sin azúcar,355 ml,0,1,0
+Agua y bebidas,Agua alcalina,1 L,0,0,0
+Agua y bebidas,Agua de coco natural,1 L,0,1,0
+Agua y bebidas,Suero oral,625 ml,1,0,0
+Agua y bebidas,Bebida con electrolitos sin azúcar,600 ml,0,1,0
+Agua y bebidas,Bebida deportiva,600 ml,0,0,1
+Agua y bebidas,Jugo de naranja recién exprimido,1 L,1,0,0
+Agua y bebidas,Jugo verde del día,500 ml,0,1,0
+Agua y bebidas,Jugo de tomate,1 L,0,1,0
+Agua y bebidas,Jugo de manzana sin azúcar añadida,1 L,0,0,0
+Agua y bebidas,Néctar de fruta,1 L,0,0,1
+Agua y bebidas,"Agua fresca del día sin azúcar (jamaica, pepino, limón)",1 L,1,1,0
+Agua y bebidas,Kombucha,473 ml,0,1,0
+Agua y bebidas,Refresco de cola,600 ml,1,0,1
+Agua y bebidas,Refresco de cola,2.5 L,1,0,1
+Agua y bebidas,Refresco de cola sin azúcar,600 ml,1,0,0
+Agua y bebidas,Refresco de sabor,2 L,0,0,1
+Agua y bebidas,Bebida energética,250 ml,0,0,1
+Agua y bebidas,Bebida energética sin azúcar,250 ml,0,0,1
+Agua y bebidas,Té helado sin azúcar,500 ml,0,0,0
+Agua y bebidas,Concentrado de horchata,700 ml,0,0,1
+Bebidas vegetales,Bebida de almendra sin azúcar,946 ml,1,1,0
+Bebidas vegetales,Bebida de avena sin azúcar,946 ml,0,1,0
+Bebidas vegetales,Bebida de coco sin azúcar,946 ml,0,1,0
+Bebidas vegetales,Bebida de soya sin azúcar,946 ml,0,1,0
+Bebidas vegetales,Bebida de arroz,946 ml,0,0,0
+Bebidas vegetales,Bebida de almendra con vainilla,946 ml,0,0,0
+Bebidas vegetales,Yogur de coco natural,150 g,0,1,0
+Bebidas vegetales,Crema vegetal para cocinar,200 ml,0,0,0
+"Vinos, cervezas y licores",Vino tinto de Parras,750 ml,0,0,1
+"Vinos, cervezas y licores",Vino tinto del Valle de Guadalupe,750 ml,0,0,1
+"Vinos, cervezas y licores",Vino tinto de mesa,750 ml,0,0,1
+"Vinos, cervezas y licores",Vino blanco,750 ml,0,0,1
+"Vinos, cervezas y licores",Vino rosado,750 ml,0,0,1
+"Vinos, cervezas y licores",Vino espumoso,750 ml,0,0,1
+"Vinos, cervezas y licores",Cerveza clara,6 × 355 ml,1,0,1
+"Vinos, cervezas y licores",Cerveza clara,12 × 355 ml,1,0,1
+"Vinos, cervezas y licores",Cerveza oscura,6 × 355 ml,0,0,1
+"Vinos, cervezas y licores",Cerveza ligera,6 × 355 ml,0,0,1
+"Vinos, cervezas y licores",Cerveza artesanal de la región,355 ml,0,0,1
+"Vinos, cervezas y licores",Cerveza sin alcohol,6 × 355 ml,0,0,0
+"Vinos, cervezas y licores",Tequila blanco,750 ml,0,0,1
+"Vinos, cervezas y licores",Tequila reposado,750 ml,0,0,1
+"Vinos, cervezas y licores",Mezcal,750 ml,0,0,1
+"Vinos, cervezas y licores",Whisky,750 ml,0,0,1
+"Vinos, cervezas y licores",Ron,750 ml,0,0,1
+"Vinos, cervezas y licores",Vodka,750 ml,0,0,1
+"Vinos, cervezas y licores",Ginebra,750 ml,0,0,1
+"Vinos, cervezas y licores",Brandy,700 ml,0,0,1
+"Vinos, cervezas y licores",Sotol de Coahuila,750 ml,0,0,1
+"Vinos, cervezas y licores",Agua quina,355 ml,0,0,1
+"Vinos, cervezas y licores",Clamato,946 ml,0,0,1
+"Vinos, cervezas y licores",Sangrita,946 ml,0,0,1
+Botanas y antojos,Palomitas naturales para microondas,3 pzas,0,1,0
+Botanas y antojos,Palomitas con mantequilla,3 pzas,0,0,1
+Botanas y antojos,Papas fritas,170 g,1,0,1
+Botanas y antojos,Papas horneadas,150 g,0,0,0
+Botanas y antojos,Totopos de maíz horneados con sal,200 g,0,0,0
+Botanas y antojos,Frituras de maíz,170 g,0,0,1
+Botanas y antojos,Chicharrón de cerdo,100 g,0,0,1
+Botanas y antojos,Chips de vegetales horneados,100 g,0,0,0
+Botanas y antojos,Chips de plátano,150 g,0,0,0
+Botanas y antojos,Chips de kale,60 g,0,1,0
+Botanas y antojos,Cacahuate japonés,200 g,0,0,1
+Botanas y antojos,Cacahuate enchilado,200 g,0,0,1
+Botanas y antojos,Garbanzo tostado enchilado,150 g,0,1,0
+Botanas y antojos,Habas enchiladas,150 g,0,1,0
+Botanas y antojos,Galletas saladas,500 g,1,0,0
+Botanas y antojos,Galletas María,170 g,1,0,0
+Botanas y antojos,Galletas de avena,300 g,0,0,1
+Botanas y antojos,Galletas de chocolate,300 g,0,0,1
+Botanas y antojos,Galletas integrales con fibra,250 g,0,0,0
+Botanas y antojos,Obleas de amaranto,100 g,0,1,0
+Botanas y antojos,Alegría de amaranto,4 pzas,0,1,0
+Chocolates y dulces,Chocolate amargo 70 % cacao,100 g,1,1,0
+Chocolates y dulces,Chocolate amargo 85 % cacao,100 g,0,1,0
+Chocolates y dulces,Chocolate con leche,100 g,0,0,1
+Chocolates y dulces,Chocolate con almendra,100 g,0,0,1
+Chocolates y dulces,Chocolates surtidos de regalo,200 g,0,0,1
+Chocolates y dulces,Chicle sin azúcar,14 pzas,1,0,0
+Chocolates y dulces,Pastillas de menta sin azúcar,20 g,1,0,0
+Chocolates y dulces,Gomitas,150 g,0,0,1
+Chocolates y dulces,Paleta de caramelo,10 pzas,0,0,1
+Chocolates y dulces,Dulce de tamarindo,10 pzas,0,0,1
+Chocolates y dulces,Malvaviscos,255 g,0,0,1
+Chocolates y dulces,Ate con queso,250 g,0,0,1
+Comida lista y para llevar,Guisado del día con arroz integral y verdura,450 g,1,1,0
+Comida lista y para llevar,Caldo de pollo con verduras,1 L,1,1,0
+Comida lista y para llevar,Sopa de lentejas,500 ml,0,1,0
+Comida lista y para llevar,Crema de calabaza,500 ml,0,1,0
+Comida lista y para llevar,Ensalada con pollo a la plancha,350 g,1,1,0
+Comida lista y para llevar,Ensalada mediterránea de garbanzo,300 g,0,1,0
+Comida lista y para llevar,Bowl de salmón con quinoa,400 g,0,1,0
+Comida lista y para llevar,Sándwich de pavo en pan integral,pieza,1,0,0
+Comida lista y para llevar,Wrap de pollo y verduras,pieza,0,1,0
+Comida lista y para llevar,Burrito de frijol y queso,pieza,1,0,0
+Comida lista y para llevar,Chilaquiles horneados,400 g,0,0,0
+Comida lista y para llevar,Tacos de guisado (orden de 3),orden,1,0,0
+Comida lista y para llevar,Arroz integral cocido,400 g,0,1,0
+Comida lista y para llevar,Pollo deshebrado,400 g,1,1,0
+Comida lista y para llevar,Verduras al vapor,400 g,0,1,0
+Comida lista y para llevar,Fruta con yogur y granola,350 g,1,1,0
+Comida lista y para llevar,Avena trasnochada con chía,300 g,0,1,0
+Comida lista y para llevar,Licuado de proteína,500 ml,0,1,0
+Comida lista y para llevar,Lonchera escolar del día,pieza,1,1,0
+Comida lista y para llevar,"Charola de botana (verdura, hummus y nuez)",600 g,0,1,0
+Comida lista y para llevar,Charola de quesos y carnes frías,600 g,0,0,1
+Comida lista y para llevar,Pastel del día,rebanada,0,0,1
+Bebés y niños,Pañal etapa recién nacido,40 pzas,1,0,0
+Bebés y niños,Pañal etapa 1,40 pzas,1,0,0
+Bebés y niños,Pañal etapa 2,40 pzas,1,0,0
+Bebés y niños,Pañal etapa 3,40 pzas,1,0,0
+Bebés y niños,Pañal etapa 4,40 pzas,1,0,0
+Bebés y niños,Pañal etapa 5,40 pzas,1,0,0
+Bebés y niños,Pañal etapa 6,36 pzas,1,0,0
+Bebés y niños,Calzón entrenador,22 pzas,0,0,0
+Bebés y niños,Pañal para alberca,12 pzas,0,0,0
+Bebés y niños,Toallitas húmedas para bebé,80 pzas,1,0,0
+Bebés y niños,Fórmula infantil etapa 1,800 g,1,0,0
+Bebés y niños,Fórmula infantil etapa 2,800 g,1,0,0
+Bebés y niños,Fórmula infantil etapa 3,800 g,1,0,0
+Bebés y niños,Fórmula sin lactosa,400 g,0,0,0
+Bebés y niños,Cereal para bebé de avena,270 g,0,0,0
+Bebés y niños,Papilla de fruta sin azúcar añadida,113 g,1,0,0
+Bebés y niños,Papilla de verdura,113 g,0,0,0
+Bebés y niños,Puré de fruta en bolsita,90 g,1,0,0
+Bebés y niños,Galletas para bebé,150 g,0,0,0
+Bebés y niños,Agua para bebé,1 L,0,0,0
+Bebés y niños,Crema para rozaduras,110 g,1,0,0
+Bebés y niños,Champú para bebé,400 ml,0,0,0
+Bebés y niños,Jabón líquido para bebé,400 ml,0,0,0
+Bebés y niños,Aceite para bebé,200 ml,0,0,0
+Bebés y niños,Biberón,pieza,0,0,0
+Bebés y niños,Chupón,2 pzas,0,0,0
+Bebés y niños,Protector solar infantil FPS 50,120 ml,0,1,0
+Bebés y niños,Repelente de insectos infantil,120 ml,0,0,0
+Bebés y niños,Suero oral pediátrico,500 ml,1,0,0
+Bebés y niños,Jugo infantil sin azúcar añadida,6 × 125 ml,0,0,0
+Vitaminas y suplementos,Multivitamínico para adulto,60 tabletas,1,0,0
+Vitaminas y suplementos,Multivitamínico para mayores de 50,60 tabletas,0,1,0
+Vitaminas y suplementos,Multivitamínico infantil,60 gomitas,0,0,0
+Vitaminas y suplementos,Vitamina D3,60 cápsulas,1,1,0
+Vitaminas y suplementos,Vitamina D3 con K2,60 cápsulas,0,1,0
+Vitaminas y suplementos,Vitamina C,100 tabletas,1,0,0
+Vitaminas y suplementos,Vitamina C efervescente,20 tabletas,1,0,0
+Vitaminas y suplementos,Complejo B,60 tabletas,1,0,0
+Vitaminas y suplementos,Vitamina B12,60 tabletas,0,1,0
+Vitaminas y suplementos,Ácido fólico,90 tabletas,0,0,0
+Vitaminas y suplementos,Omega 3 (aceite de pescado),120 cápsulas,1,1,0
+Vitaminas y suplementos,Omega 3 vegetal (alga),60 cápsulas,0,1,0
+Vitaminas y suplementos,Magnesio (glicinato o citrato),90 cápsulas,1,1,0
+Vitaminas y suplementos,Calcio con vitamina D,60 tabletas,0,0,0
+Vitaminas y suplementos,Zinc,60 tabletas,0,0,0
+Vitaminas y suplementos,Hierro,30 tabletas,0,0,0
+Vitaminas y suplementos,Potasio,60 tabletas,0,0,0
+Vitaminas y suplementos,Probióticos,30 cápsulas,0,1,0
+Vitaminas y suplementos,Fibra de psyllium,400 g,0,1,0
+Vitaminas y suplementos,Creatina monohidratada,300 g,0,1,0
+Vitaminas y suplementos,Colágeno con vitamina C,300 g,0,0,0
+Vitaminas y suplementos,Coenzima Q10,30 cápsulas,0,0,0
+Vitaminas y suplementos,Melatonina,60 tabletas,0,0,0
+Vitaminas y suplementos,Glucosamina con condroitina,60 tabletas,0,0,0
+Vitaminas y suplementos,Cúrcuma con pimienta negra,60 cápsulas,0,0,0
+Vitaminas y suplementos,Vitaminas prenatales,30 tabletas,0,0,0
+Vitaminas y suplementos,Electrolitos en polvo sin azúcar,20 sobres,0,1,0
+Vitaminas y suplementos,Levadura nutricional,150 g,0,1,0
+Vitaminas y suplementos,Espirulina,100 tabletas,0,0,0
+Vitaminas y suplementos,Biotina,60 tabletas,0,0,0
+Botiquín y farmacia sin receta,Paracetamol 500 mg,20 tabletas,1,0,0
+Botiquín y farmacia sin receta,Paracetamol infantil,120 ml,1,0,0
+Botiquín y farmacia sin receta,Ibuprofeno 400 mg,20 tabletas,1,0,0
+Botiquín y farmacia sin receta,Ibuprofeno infantil,120 ml,0,0,0
+Botiquín y farmacia sin receta,Ácido acetilsalicílico,40 tabletas,0,0,0
+Botiquín y farmacia sin receta,Naproxeno,20 tabletas,0,0,0
+Botiquín y farmacia sin receta,Antigripal,12 tabletas,1,0,0
+Botiquín y farmacia sin receta,Antigripal infantil,120 ml,0,0,0
+Botiquín y farmacia sin receta,Jarabe para la tos,120 ml,1,0,0
+Botiquín y farmacia sin receta,Pastillas para la garganta,16 pzas,1,0,0
+Botiquín y farmacia sin receta,Descongestionante nasal,20 ml,0,0,0
+Botiquín y farmacia sin receta,Solución salina nasal,100 ml,0,1,0
+Botiquín y farmacia sin receta,Antihistamínico (loratadina),10 tabletas,1,0,0
+Botiquín y farmacia sin receta,Antiácido masticable,50 tabletas,1,0,0
+Botiquín y farmacia sin receta,Omeprazol,14 cápsulas,0,0,0
+Botiquín y farmacia sin receta,Sal de uvas,12 sobres,1,0,0
+Botiquín y farmacia sin receta,Antidiarreico,12 tabletas,0,0,0
+Botiquín y farmacia sin receta,Laxante suave,20 tabletas,0,0,0
+Botiquín y farmacia sin receta,Antiespasmódico,20 tabletas,0,0,0
+Botiquín y farmacia sin receta,Pastillas para el mareo,10 tabletas,0,0,0
+Botiquín y farmacia sin receta,Gotas para los ojos,15 ml,0,0,0
+Botiquín y farmacia sin receta,Pomada para golpes,60 g,0,0,0
+Botiquín y farmacia sin receta,Crema antibiótica,15 g,0,0,0
+Botiquín y farmacia sin receta,Crema con hidrocortisona,15 g,0,0,0
+Botiquín y farmacia sin receta,Gel de árnica,100 g,0,0,0
+Botiquín y farmacia sin receta,Alcohol etílico 70 %,500 ml,1,0,0
+Botiquín y farmacia sin receta,Agua oxigenada,480 ml,0,0,0
+Botiquín y farmacia sin receta,Antiséptico en aerosol,120 ml,0,0,0
+Botiquín y farmacia sin receta,Curitas surtidas,40 pzas,1,0,0
+Botiquín y farmacia sin receta,Gasas estériles,10 pzas,0,0,0
+Botiquín y farmacia sin receta,Venda elástica,pieza,0,0,0
+Botiquín y farmacia sin receta,Cinta micropore,pieza,0,0,0
+Botiquín y farmacia sin receta,Algodón,100 g,0,0,0
+Botiquín y farmacia sin receta,Termómetro digital,pieza,0,1,0
+Botiquín y farmacia sin receta,Oxímetro de pulso,pieza,0,1,0
+Botiquín y farmacia sin receta,Baumanómetro digital,pieza,0,1,0
+Botiquín y farmacia sin receta,Glucómetro y tiras,juego,0,1,0
+Botiquín y farmacia sin receta,Cubrebocas,10 pzas,0,0,0
+Botiquín y farmacia sin receta,Gel antibacterial,500 ml,1,0,0
+Botiquín y farmacia sin receta,Prueba de embarazo,pieza,0,0,0
+Botiquín y farmacia sin receta,Preservativos,3 pzas,1,0,0
+Botiquín y farmacia sin receta,Bolsa de agua caliente,pieza,0,0,0
+Botiquín y farmacia sin receta,Compresa fría y caliente,pieza,0,0,0
+Higiene personal,Jabón de tocador en barra,4 pzas,1,0,0
+Higiene personal,Jabón neutro en barra,3 pzas,0,1,0
+Higiene personal,Jabón líquido para manos,500 ml,1,0,0
+Higiene personal,Jabón líquido corporal,750 ml,1,0,0
+Higiene personal,Champú,750 ml,1,0,0
+Higiene personal,Champú anticaspa,400 ml,0,0,0
+Higiene personal,Acondicionador,750 ml,1,0,0
+Higiene personal,Crema para peinar,300 ml,0,0,0
+Higiene personal,Gel para cabello,250 g,0,0,0
+Higiene personal,Desodorante en barra para hombre,pieza,1,0,0
+Higiene personal,Desodorante en barra para mujer,pieza,1,0,0
+Higiene personal,Desodorante en aerosol,pieza,1,0,0
+Higiene personal,Desodorante sin aluminio,pieza,0,0,0
+Higiene personal,Rastrillos desechables,5 pzas,1,0,0
+Higiene personal,Repuestos para rastrillo,4 pzas,0,0,0
+Higiene personal,Espuma para afeitar,200 ml,0,0,0
+Higiene personal,Loción para después de afeitar,100 ml,0,0,0
+Higiene personal,Crema corporal,400 ml,1,0,0
+Higiene personal,Crema corporal sin fragancia,400 ml,0,1,0
+Higiene personal,Crema para manos,75 ml,0,0,0
+Higiene personal,Talco,200 g,0,0,0
+Higiene personal,Hisopos de algodón,150 pzas,1,0,0
+Higiene personal,Cortaúñas,pieza,0,0,0
+Higiene personal,Peine y cepillo,pieza,0,0,0
+Higiene personal,Ligas y pasadores para cabello,paquete,0,0,0
+Higiene personal,Esponja de baño,pieza,0,0,0
+Higiene personal,Tinte para cabello,caja,0,0,0
+Higiene personal,Aerosol fijador,300 ml,0,0,0
+Higiene personal,Perfume de bolsillo,30 ml,0,0,0
+Higiene personal,Pañuelos desechables,90 pzas,1,0,0
+Higiene personal,Pañuelos de bolsillo,6 pzas,1,0,0
+Cuidado bucal,Pasta de dientes con flúor,150 ml,1,1,0
+Cuidado bucal,Pasta de dientes para niños,75 ml,1,0,0
+Cuidado bucal,Pasta para dientes sensibles,100 ml,0,0,0
+Cuidado bucal,Cepillo de dientes suave,2 pzas,1,1,0
+Cuidado bucal,Cepillo de dientes infantil,pieza,1,0,0
+Cuidado bucal,Cabezales para cepillo eléctrico,2 pzas,0,0,0
+Cuidado bucal,Hilo dental,50 m,1,1,0
+Cuidado bucal,Enjuague bucal sin alcohol,500 ml,1,0,0
+Cuidado bucal,Cepillos interdentales,6 pzas,0,1,0
+Cuidado bucal,Limpiador de lengua,pieza,0,1,0
+Piel y sol,Protector solar facial FPS 50,50 ml,1,1,0
+Piel y sol,Protector solar corporal FPS 50,200 ml,1,1,0
+Piel y sol,Protector solar en barra,pieza,0,1,0
+Piel y sol,Protector solar deportivo en aerosol,170 g,0,1,0
+Piel y sol,Gel de sábila para después del sol,250 ml,0,0,0
+Piel y sol,Bálsamo labial con FPS,pieza,1,0,0
+Piel y sol,Crema facial hidratante,50 ml,0,0,0
+Piel y sol,Limpiador facial suave,200 ml,0,0,0
+Piel y sol,Agua micelar,400 ml,0,0,0
+Piel y sol,Toallitas desmaquillantes,25 pzas,0,0,0
+Piel y sol,Repelente de insectos,200 ml,1,0,0
+Piel y sol,Crema para picaduras,30 g,0,0,0
+Cuidado femenino,Toallas femeninas regulares,14 pzas,1,0,0
+Cuidado femenino,Toallas femeninas nocturnas,10 pzas,1,0,0
+Cuidado femenino,Pantiprotectores,40 pzas,1,0,0
+Cuidado femenino,Tampones,16 pzas,1,0,0
+Cuidado femenino,Copa menstrual,pieza,0,0,0
+Cuidado femenino,Toallitas íntimas,20 pzas,0,0,0
+Cuidado femenino,Jabón íntimo,200 ml,0,0,0
+Cuidado femenino,Analgésico para cólicos,10 tabletas,1,0,0
+Papel y desechables,Papel de baño,4 rollos,1,0,0
+Papel y desechables,Papel de baño,12 rollos,1,0,0
+Papel y desechables,Papel de baño,32 rollos,1,0,0
+Papel y desechables,Papel de baño húmedo,48 pzas,0,0,0
+Papel y desechables,Toallas de papel para cocina,2 rollos,1,0,0
+Papel y desechables,Toallas de papel para cocina,6 rollos,1,0,0
+Papel y desechables,Servilletas,500 pzas,1,0,0
+Papel y desechables,Servilletas de coctel,100 pzas,0,0,0
+Papel y desechables,Platos desechables biodegradables,20 pzas,1,0,0
+Papel y desechables,Vasos desechables biodegradables,25 pzas,1,0,0
+Papel y desechables,Cubiertos desechables compostables,24 pzas,0,0,0
+Papel y desechables,Vasos rojos para fiesta,25 pzas,0,0,0
+Papel y desechables,Popotes de papel,50 pzas,0,0,0
+Papel y desechables,Charolas de aluminio desechables,3 pzas,0,0,0
+Papel y desechables,Manteles desechables,pieza,0,0,0
+Papel y desechables,Velas de cumpleaños,paquete,1,0,0
+Papel y desechables,Globos,12 pzas,0,0,0
+Papel y desechables,Bolsas de regalo y moño,pieza,0,0,0
+Limpieza del hogar,Cloro,1 L,1,0,0
+Limpieza del hogar,Cloro,3.75 L,1,0,0
+Limpieza del hogar,Limpiador multiusos,1 L,1,0,0
+Limpieza del hogar,Limpiador multiusos biodegradable,1 L,0,1,0
+Limpieza del hogar,Limpiador de pisos con aroma,1 L,1,0,0
+Limpieza del hogar,Limpiador para pisos de madera,1 L,0,0,0
+Limpieza del hogar,Limpiador de vidrios,650 ml,1,0,0
+Limpieza del hogar,Limpiador para baño,650 ml,1,0,0
+Limpieza del hogar,Desinfectante en aerosol,400 g,1,0,0
+Limpieza del hogar,Toallitas desinfectantes,35 pzas,1,0,0
+Limpieza del hogar,Quitasarro,500 ml,0,0,0
+Limpieza del hogar,Destapacaños,1 L,0,0,0
+Limpieza del hogar,Desengrasante para cocina,650 ml,1,0,0
+Limpieza del hogar,Limpiador para horno y parrilla,400 g,0,0,0
+Limpieza del hogar,Limpiador para acero inoxidable,400 ml,0,0,0
+Limpieza del hogar,Pastillas para el sanitario,2 pzas,0,0,0
+Limpieza del hogar,Aromatizante en aerosol,400 ml,1,0,0
+Limpieza del hogar,Aromatizante eléctrico y repuesto,pieza,0,0,0
+Limpieza del hogar,Velas aromáticas,pieza,0,0,0
+Limpieza del hogar,Insecticida en aerosol,400 ml,1,0,0
+Limpieza del hogar,Insecticida para cucarachas (gel),pieza,0,0,0
+Limpieza del hogar,Trampa para moscas,pieza,0,0,0
+Limpieza del hogar,Lavatrastes líquido,750 ml,1,0,0
+Limpieza del hogar,Lavatrastes líquido biodegradable,750 ml,0,1,0
+Limpieza del hogar,Detergente para lavavajillas en pastillas,30 pzas,1,0,0
+Limpieza del hogar,Abrillantador para lavavajillas,250 ml,0,0,0
+Limpieza del hogar,Sal para lavavajillas,1 kg,0,0,0
+Limpieza del hogar,Esponja con fibra,3 pzas,1,0,0
+Limpieza del hogar,Fibra metálica,2 pzas,0,0,0
+Limpieza del hogar,Fibra para teflón,2 pzas,0,0,0
+Limpieza del hogar,Trapo de microfibra,3 pzas,1,0,0
+Limpieza del hogar,Jerga,pieza,1,0,0
+Limpieza del hogar,Franela,pieza,0,0,0
+Limpieza del hogar,Guantes de látex para limpieza,par,1,0,0
+Limpieza del hogar,Escoba,pieza,0,0,0
+Limpieza del hogar,Recogedor,pieza,0,0,0
+Limpieza del hogar,Trapeador,pieza,0,0,0
+Limpieza del hogar,Repuesto de trapeador,pieza,0,0,0
+Limpieza del hogar,Cubeta,pieza,0,0,0
+Limpieza del hogar,Cepillo para sanitario,pieza,0,0,0
+Limpieza del hogar,Plumero,pieza,0,0,0
+Lavandería,Detergente líquido para ropa,3 L,1,0,0
+Lavandería,Detergente líquido para ropa,5 L,1,0,0
+Lavandería,Detergente en polvo,3 kg,1,0,0
+Lavandería,Detergente para ropa de bebé,1.5 L,0,0,0
+Lavandería,Detergente hipoalergénico sin fragancia,3 L,0,1,0
+Lavandería,Detergente para ropa oscura,1.5 L,0,0,0
+Lavandería,Suavizante de telas,2.8 L,1,0,0
+Lavandería,Suavizante para ropa de bebé,1.5 L,0,0,0
+Lavandería,Quitamanchas,650 ml,1,0,0
+Lavandería,Blanqueador sin cloro,1 L,0,0,0
+Lavandería,Jabón de barra para ropa,400 g,1,0,0
+Lavandería,Almidón en aerosol,500 ml,0,0,0
+Lavandería,Pinzas para ropa,24 pzas,0,0,0
+Lavandería,Bolsa para ropa delicada,pieza,0,0,0
+Lavandería,Toallitas para secadora,40 pzas,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas para basura grandes,30 pzas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas para basura medianas,30 pzas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas para basura chicas,30 pzas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas compostables para orgánicos,20 pzas,0,1,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas resellables grandes,20 pzas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas resellables medianas,25 pzas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Bolsas para sándwich,50 pzas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Papel aluminio,15 m,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Plástico adherente,30 m,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Papel encerado,20 m,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Papel para hornear,10 m,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Contenedores de vidrio con tapa,3 pzas,0,1,0
+"Cocina: bolsas, envolturas y utensilios",Contenedores de plástico con tapa,5 pzas,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Termo de acero inoxidable,pieza,0,1,0
+"Cocina: bolsas, envolturas y utensilios",Botella de agua reutilizable,pieza,0,1,0
+"Cocina: bolsas, envolturas y utensilios",Lonchera térmica,pieza,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Encendedor de cocina,pieza,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Cerillos,10 cajas,1,0,0
+"Cocina: bolsas, envolturas y utensilios",Palillos de dientes,250 pzas,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Brochetas de madera,100 pzas,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Moldes para panqué de papel,50 pzas,0,0,0
+"Cocina: bolsas, envolturas y utensilios",Filtro de agua de jarra (repuesto),pieza,0,1,0
+Mascotas,Croquetas para perro adulto,4 kg,1,0,0
+Mascotas,Croquetas para perro adulto,15 kg,1,0,0
+Mascotas,Croquetas para cachorro,4 kg,1,0,0
+Mascotas,Croquetas para perro de raza pequeña,2 kg,0,0,0
+Mascotas,Croquetas para perro senior,4 kg,0,0,0
+Mascotas,Alimento húmedo para perro,lata 374 g,1,0,0
+Mascotas,Premios para perro,200 g,1,0,0
+Mascotas,Hueso de carnaza,3 pzas,0,0,0
+Mascotas,Croquetas para gato adulto,3 kg,1,0,0
+Mascotas,Croquetas para gatito,1.5 kg,0,0,0
+Mascotas,Alimento húmedo para gato,sobre 85 g,1,0,0
+Mascotas,Arena para gato,10 kg,1,0,0
+Mascotas,Bolsas para heces biodegradables,120 pzas,1,0,0
+Mascotas,Champú para perro,500 ml,0,0,0
+Mascotas,Antipulgas en pipeta,pieza,0,0,0
+Mascotas,Collar antipulgas,pieza,0,0,0
+Mascotas,Tapetes entrenadores,30 pzas,0,0,0
+Mascotas,Correa,pieza,0,0,0
+Mascotas,Plato para mascota,pieza,0,0,0
+Mascotas,Juguete para perro,pieza,0,0,0
+Mascotas,Alimento para peces,50 g,0,0,0
+Mascotas,Alimento para aves,1 kg,0,0,0
+Ferretería y hogar básico,Pilas AA,4 pzas,1,0,0
+Ferretería y hogar básico,Pilas AAA,4 pzas,1,0,0
+Ferretería y hogar básico,Pila 9 V,pieza,0,0,0
+Ferretería y hogar básico,Pila de botón CR2032,2 pzas,1,0,0
+Ferretería y hogar básico,Pilas recargables AA con cargador,juego,0,1,0
+Ferretería y hogar básico,Foco LED cálido 9 W,pieza,1,0,0
+Ferretería y hogar básico,Foco LED cálido 12 W,pieza,1,0,0
+Ferretería y hogar básico,Foco LED tipo vela,pieza,0,0,0
+Ferretería y hogar básico,Foco LED para exterior,pieza,0,0,0
+Ferretería y hogar básico,Extensión eléctrica,3 m,1,0,0
+Ferretería y hogar básico,Multicontacto con supresor,pieza,0,0,0
+Ferretería y hogar básico,Adaptador de clavija,pieza,0,0,0
+Ferretería y hogar básico,Cable USB-C,1 m,1,0,0
+Ferretería y hogar básico,Cable Lightning,1 m,1,0,0
+Ferretería y hogar básico,Cargador de pared USB,pieza,1,0,0
+Ferretería y hogar básico,Batería portátil,pieza,0,0,0
+Ferretería y hogar básico,Audífonos básicos,pieza,0,0,0
+Ferretería y hogar básico,Linterna LED,pieza,0,0,0
+Ferretería y hogar básico,Cinta adhesiva transparente,pieza,1,0,0
+Ferretería y hogar básico,Cinta canela,pieza,0,0,0
+Ferretería y hogar básico,Cinta de aislar,pieza,0,0,0
+Ferretería y hogar básico,Cinta doble cara,pieza,0,0,0
+Ferretería y hogar básico,Pegamento instantáneo,pieza,1,0,0
+Ferretería y hogar básico,Silicón para sellar,pieza,0,0,0
+Ferretería y hogar básico,Juego de desarmadores,juego,0,0,0
+Ferretería y hogar básico,Martillo,pieza,0,0,0
+Ferretería y hogar básico,Clavos y taquetes surtidos,paquete,0,0,0
+Ferretería y hogar básico,Candado,pieza,0,0,0
+Ferretería y hogar básico,Lubricante en aerosol,100 ml,0,0,0
+Ferretería y hogar básico,Fusibles y pastillas térmicas básicas,pieza,0,0,0
+Ferretería y hogar básico,Filtro para aire acondicionado,pieza,0,1,0
+Ferretería y hogar básico,Detector de humo,pieza,0,1,0
+Ferretería y hogar básico,Extintor chico para cocina,pieza,0,1,0
+Ferretería y hogar básico,Velas y veladoras,4 pzas,1,0,0
+Papelería y escuela,Cuaderno profesional,pieza,1,0,0
+Papelería y escuela,Cuaderno de dibujo,pieza,0,0,0
+Papelería y escuela,Hojas blancas tamaño carta,500 pzas,1,0,0
+Papelería y escuela,Lápices,10 pzas,1,0,0
+Papelería y escuela,Plumas,4 pzas,1,0,0
+Papelería y escuela,Colores de madera,24 pzas,1,0,0
+Papelería y escuela,Crayones,24 pzas,0,0,0
+Papelería y escuela,Plumones lavables,12 pzas,0,0,0
+Papelería y escuela,Marcador permanente,pieza,0,0,0
+Papelería y escuela,Sacapuntas y goma,juego,1,0,0
+Papelería y escuela,Tijeras escolares,pieza,0,0,0
+Papelería y escuela,Lápiz adhesivo,pieza,1,0,0
+Papelería y escuela,Regla y juego de geometría,juego,0,0,0
+Papelería y escuela,Cartulina,pieza,1,0,0
+Papelería y escuela,Papel para envolver,pieza,0,0,0
+Papelería y escuela,Sobres,10 pzas,0,0,0
+Papelería y escuela,Calculadora básica,pieza,0,0,0
+Papelería y escuela,Plastilina,10 barras,0,0,0
+Papelería y escuela,Tarjetas de felicitación,pieza,0,0,0
+"Jardín, alberca y asador",Carbón vegetal,3 kg,1,0,0
+"Jardín, alberca y asador",Carbón vegetal,8 kg,1,0,0
+"Jardín, alberca y asador",Leña de mezquite,atado,1,0,0
+"Jardín, alberca y asador",Leña de nogal,atado,0,0,0
+"Jardín, alberca y asador",Encendedor de carbón,500 ml,1,0,0
+"Jardín, alberca y asador",Pastillas para encender,24 pzas,0,0,0
+"Jardín, alberca y asador",Parrilla desechable,pieza,0,0,0
+"Jardín, alberca y asador",Cepillo para parrilla,pieza,0,0,0
+"Jardín, alberca y asador",Pinzas para asar,pieza,0,0,0
+"Jardín, alberca y asador",Sal de grano para asar,1 kg,1,0,0
+"Jardín, alberca y asador",Cloro para alberca en tabletas,1 kg,1,0,0
+"Jardín, alberca y asador",Tiras para medir el agua de la alberca,50 pzas,0,0,0
+"Jardín, alberca y asador",Alguicida,1 L,0,0,0
+"Jardín, alberca y asador",Fertilizante para pasto,2 kg,0,0,0
+"Jardín, alberca y asador",Tierra para maceta,5 kg,0,0,0
+"Jardín, alberca y asador",Semillas de hortaliza,sobre,0,1,0
+"Jardín, alberca y asador",Manguera,15 m,0,0,0
+"Jardín, alberca y asador",Guantes de jardín,par,0,0,0
+"Jardín, alberca y asador",Repelente para exterior (citronela),pieza,0,0,0
+"Jardín, alberca y asador",Flotador y goggles para alberca,pieza,0,0,0
+Deporte y bienestar,Banda elástica de resistencia,juego,0,1,0
+Deporte y bienestar,Tapete para yoga,pieza,0,1,0
+Deporte y bienestar,Cuerda para saltar,pieza,0,1,0
+Deporte y bienestar,Rodillo de espuma,pieza,0,1,0
+Deporte y bienestar,Pelotas de tenis,3 pzas,0,0,0
+Deporte y bienestar,Pelotas de pádel,3 pzas,1,0,0
+Deporte y bienestar,Overgrip para raqueta,3 pzas,0,0,0
+Deporte y bienestar,Balón de futbol,pieza,0,0,0
+Deporte y bienestar,Gorra para nadar,pieza,0,0,0
+Deporte y bienestar,Calcetas deportivas,3 pares,0,0,0
+Deporte y bienestar,Gorra y visera con protección solar,pieza,0,1,0
+Deporte y bienestar,Toalla deportiva de microfibra,pieza,0,0,0
+Deporte y bienestar,Báscula de baño,pieza,0,1,0
+Servicios en el mostrador,Entrega a domicilio dentro del fraccionamiento en carrito eléctrico,pedido,1,0,0
+Servicios en el mostrador,"Pedido por la app o por WhatsApp, con lista guardada",pedido,1,0,0
+Servicios en el mostrador,Despensa recurrente semanal (se surte sola),suscripción,1,1,0
+Servicios en el mostrador,Canasta de fruta y verdura de la semana,suscripción,1,1,0
+Servicios en el mostrador,Recarga y cambio de garrafón a domicilio,pieza,1,1,0
+Servicios en el mostrador,Lockers de paquetería y recepción de envíos,servicio,1,0,0
+Servicios en el mostrador,Recargas de celular y pago de servicios,servicio,1,0,0
+Servicios en el mostrador,Tintorería y lavandería (recepción y entrega),servicio,0,0,0
+Servicios en el mostrador,"Llaves, copias y pilas de reloj",servicio,0,0,0
+Servicios en el mostrador,Tanque de gas para asador (intercambio),pieza,0,0,0
+Servicios en el mostrador,Flores del día,ramo,0,0,0
+Servicios en el mostrador,Toma de presión y glucosa en el mostrador de farmacia,servicio,0,1,0
