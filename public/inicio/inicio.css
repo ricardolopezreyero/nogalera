@@ -184,3 +184,60 @@ details.planos { margin-top: 1.5rem; } details.planos summary { cursor: pointer;
 .recorrido .acciones { margin: 1.25rem 0 1rem; }
 .vistazo { display: block; text-decoration: none; position: relative; }
 .vistazo::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--oro); color: var(--noche); display: grid; place-items: center; font-size: 1.5rem; padding-left: 0.25rem; box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5); }
+
+/* ---------- home: fotos de entrada que cambian solas ---------- */
+.hero .slides, .hero .slide { position: absolute; inset: 0; margin: 0; z-index: -2; }
+.hero .slide { opacity: 0; transition: opacity 2.2s ease; overflow: hidden; }
+.hero .slide.on { opacity: 1; }
+.hero .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transform: scale(1.04); }
+.hero .slide.on img { animation: acerca 9s ease-out forwards; }
+@keyframes acerca { from { transform: scale(1.04); } to { transform: scale(1.13); } }
+@media (prefers-reduced-motion: reduce) { .hero .slide.on img { animation: none; } }
+.pie-slide { position: absolute; right: 1rem; bottom: 1.25rem; margin: 0; font-size: 0.75rem; letter-spacing: 0.08em; color: rgba(244, 239, 228, 0.7); transition: opacity 0.6s; max-width: none; }
+@media (max-width: 40rem) { .pie-slide { display: none; } }
+.hero .acciones .boton.linea { color: var(--crema); border-color: rgba(244, 239, 228, 0.7); }
+.nav .proy { font-weight: 600; opacity: 1; border-bottom: 1px solid var(--oro); padding-bottom: 0.1rem; }
+@media (max-width: 48rem) { .nav a.proy { display: inline; } }
+
+/* ---------- recorrido 3D incrustado: se carga al picar ---------- */
+.visor3d { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; margin-top: 2rem; box-shadow: 0 2rem 4rem -2rem rgba(0, 0, 0, 0.6); }
+@media (max-width: 40rem) { .visor3d { aspect-ratio: 3 / 4; } }
+.visor3d img, .visor3d iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.visor3d img { filter: brightness(0.7); transition: filter 0.5s, transform 1.2s; }
+.visor3d:hover img { filter: brightness(0.6); transform: scale(1.02); }
+.iniciar { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.6rem; background: none; border: 0; color: var(--crema); cursor: pointer; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3rem); text-align: center; padding: 1rem; }
+.iniciar .play { display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--oro); color: var(--noche); font-size: 1.8rem; padding-left: 0.3rem; font-family: Inter, system-ui, sans-serif; transition: transform 0.3s, background 0.3s; box-shadow: 0 0 0 0.6rem rgba(201, 166, 92, 0.25); }
+.iniciar:hover .play, .iniciar:focus-visible .play { transform: scale(1.08); background: var(--oro2); }
+.iniciar small { font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; opacity: 0.8; }
+
+/* ---------- ¿Te interesa vivir en La Nogalera? ---------- */
+.interes { position: relative; isolation: isolate; color: var(--crema); overflow: hidden; }
+.interes .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.interes::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 18, 15, 0.93) 0%, rgba(14, 18, 15, 0.8) 55%, rgba(14, 18, 15, 0.58) 100%); }
+.interes .ancho { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.interes .ojo { color: var(--oro2); } .interes h2 { font-size: clamp(2.3rem, 1.5rem + 3.2vw, 4.2rem); margin-bottom: 1.25rem; }
+.forma { background: var(--crema); color: var(--tinta); padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 1.1rem; }
+.forma fieldset { border: 0; padding: 0; margin: 0; }
+.forma legend, .forma .leyenda { font-weight: 600; margin: 0 0 0.6rem; font-size: 0.9375rem; padding: 0; }
+.forma .elige { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.75rem; }
+.forma .elige legend { grid-column: 1 / -1; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; }
+.forma .carta { position: relative; display: flex; flex-direction: column; gap: 0.2rem; padding: 1.1rem 1.1rem 1.1rem 3rem; border: 1px solid #c9c2b2; background: #fff; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
+.forma .carta input { position: absolute; left: 1.1rem; top: 1.3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--nogal); margin: 0; }
+.forma .carta b { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; line-height: 1; } .forma .carta span { font-size: 0.875rem; color: var(--gris); }
+.forma .carta:has(input:checked) { border-color: var(--nogal); box-shadow: inset 0 0 0 2px var(--nogal); }
+.forma .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.forma .opciones label { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.85rem; border: 1px solid #c9c2b2; background: #fff; cursor: pointer; font-size: 0.9375rem; font-weight: 400; }
+.forma .opciones label:has(input:checked) { border-color: var(--nogal); box-shadow: inset 0 0 0 1px var(--nogal); }
+.forma .opciones input { accent-color: var(--nogal); margin: 0; }
+.forma .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; }
+.forma > .resto > label, .forma .campos label { display: grid; gap: 0.3rem; font-size: 0.875rem; font-weight: 500; }
+.forma input[type=text], .forma input[type=tel], .forma input[type=email], .forma textarea { font: inherit; font-size: 1rem; padding: 0.75rem 0.85rem; border: 1px solid #c9c2b2; background: #fff; border-radius: 0; width: 100%; color: var(--tinta); }
+.forma input:focus, .forma textarea:focus { outline: 2px solid var(--nogal); outline-offset: 0; border-color: var(--nogal); }
+.forma .resto { display: grid; gap: 1.1rem; }
+.forma .resto[hidden], .forma .presu[hidden], .forma .gracias[hidden] { display: none; }
+.forma .estado { margin: 0; min-height: 1.2em; font-size: 0.9375rem; } .forma .estado.error { color: #a12a1a; font-weight: 500; }
+.forma .privacidad { margin: 0; font-size: 0.75rem; color: var(--gris); }
+.forma .gracias h3 { font-size: 2.2rem; margin-bottom: 0.5rem; } .forma .gracias a { color: var(--nogal); font-weight: 600; }
+.forma .boton.grande { justify-content: center; }
+.hero .pie-slide { bottom: 3.4rem; }
+@media (max-width: 48rem) { .hero::after { background: linear-gradient(180deg, rgba(14, 18, 15, 0.6) 0%, rgba(14, 18, 15, 0.35) 22%, rgba(14, 18, 15, 0.72) 48%, rgba(14, 18, 15, 0.95) 100%); } }

@@ -1,5 +1,7 @@
-# ======================= LA PÁGINA DEL CLIENTE: /inicio/ (se ejecuta dentro de sitio.py) =======================
-# Una sola página, aparte del tablero del proyecto: lo que ve quien quiere comprar. Imágenes: public/inicio/img/ (maqueta, renders.js --lista renders_inicio.json)
+# ======================= EL HOME: / (se ejecuta dentro de sitio.py) =======================
+# La página del cliente es la raíz del sitio; /inicio/ redirige aquí. Arriba, «Proyecto» lleva al tablero técnico (/proyecto/) y «Descargas»
+# al brochure. Lleva las fotos de entrada que cambian solas, el recorrido 3D que se carga al picar «Iniciar recorrido» y el formulario
+# «¿Te interesa vivir en La Nogalera?» (comprar o rentar, con el presupuesto filtrado; ver sitio_portada.py). Lo que ve quien quiere comprar. Imágenes: public/inicio/img/ (maqueta, renders.js --lista renders_inicio.json)
 # y los renders fotorrealistas de public/renders/foto/img/ (reducidos a public/inicio/img/c/). Llamado principal: descargar el brochure dejando nombre, celular y correo.
 INICIO_IMGS = {n: (esc_, hora, vista) for n, esc_, hora, vista in json.load(open(os.path.join(AQUI, "renders_inicio.json"), encoding="utf-8"))}
 PIE_IMG = {"hero-noche": "La calle de noche: nogales iluminados desde abajo, arbotantes bajos y las casas encendidas.",
@@ -81,7 +83,9 @@ def inicio():
     fachadas = "".join(f'<figure>{CD.fachada(n)}<figcaption><b>{e(n)}</b>{e(CD.TEXTO[n])}</figcaption></figure>' for n in NF.NOMBRES)
     todas_c = [n for n in TEXTO_C if os.path.exists(os.path.join(FOTO_DIR, n + ".jpg")) and not n.startswith("fachada-") or n in ("fachada-frente", "fachada-atardecer", "fachada-noche")]
     todas = [n for n in INICIO_IMGS if n != "hero-noche"]
-    hero = reducir("completo-entrada", 2560) or "/inicio/img/hero-noche.jpg"
+    hero = img_portada(HERO_SLIDES[0][0], 2400) or reducir("completo-entrada", 2560) or "/inicio/img/hero-noche.jpg"
+    slides = "".join(f'<figure class="slide{" on" if k == 0 else ""}" data-pie="{e(t)}">{fondo(n, t, lazy=k > 0, clase="")}</figure>' for k, (n, t) in enumerate(HERO_SLIDES) if img_portada(n, 1280))
+    poster = img_portada("completo-cuadra-dron", 2400)
     html = f"""<!doctype html>
 <html lang="es-MX">
 <head>
@@ -96,26 +100,28 @@ def inicio():
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/inicio/inicio.css">
-<link rel="preload" as="image" href="{hero}">
+<link rel="stylesheet" href="/inicio/inicio.css?v={int(os.path.getmtime(os.path.join(PUB, "inicio", "inicio.css")))}">
+<link rel="preload" as="image" href="{img_portada(HERO_SLIDES[0][0], 1280)}" imagesrcset="{img_portada(HERO_SLIDES[0][0], 1280)} 1280w, {hero} 2400w" imagesizes="100vw">
+<link rel="canonical" href="https://nogalera.capitaltorreon.com/">
 </head>
 <body>
 <header class="cab"><div class="ancho">
-  <a class="marca" href="/inicio/"><b>{NOMBRE}</b><span>La Paz · Torreón</span></a>
-  <nav class="nav" aria-label="Secciones"><a href="#huerta">La huerta</a><a href="#casa">La casa</a><a href="#dia">Un día aquí</a><a href="#noches">Las noches</a><a href="#precios">Precios</a><a href="/3d/">Recorrido 3D</a><a class="boton" href="#brochure">Descargar el brochure</a></nav>
+  <a class="marca" href="/"><b>{NOMBRE}</b><span>La Paz · Torreón</span></a>
+  <nav class="nav" aria-label="Secciones"><a href="#huerta">La huerta</a><a href="#casa">La casa</a><a href="#noches">Las noches</a><a href="#precios">Precios</a><a href="#recorrido">Recorrido 3D</a><a class="proy" href="/proyecto/">Proyecto</a><a class="boton" href="#descargas">Descargas</a></nav>
 </div></header>
 
 <section class="hero">
-  <img src="{hero}" alt="" fetchpriority="high">
+  <div class="slides" aria-hidden="true">{slides}</div>
   <div class="ancho hero-grid">
     <div class="hero-texto">
       <p class="ojo">Preventa · Etapa 1 · Oriente de Torreón</p>
       <h1>Vivir entre nogales de cuarenta años.</h1>
       <p class="lede">{f0(N)} casas en una huerta de {ha(GROSS)} que se queda como huerta: {f0(QUEDAN)} nogales adultos en pie, calles bajo su sombra e iluminadas de noche, agua propia a presión y seguridad las 24 horas. Lujo de verdad, a un precio que sí se puede.</p>
       <ul class="chips"><li>Lotes desde {mill(PRECIO_MIN, 2)}</li><li>Casa de {FI.M2_CASA:.0f} m² lista en 8 meses</li><li>Club, pista de 3.4 km y parques</li><li>A 15 minutos del oriente de Torreón</li></ul>
+      <div class="acciones"><a class="boton" href="#interes">Quiero vivir aquí</a><a class="boton linea" href="#recorrido">Iniciar recorrido 3D</a><a class="boton linea" href="#descargas">Descargar el brochure</a></div>
     </div>
-    <div class="hero-forma">{forma_brochure("forma-arriba")}</div>
   </div>
+  <p class="pie-slide" id="pie-slide">{e(HERO_SLIDES[0][1])}</p>
   <span class="bajar">Baja ↓</span>
 </section>
 
@@ -201,9 +207,11 @@ def inicio():
   <div class="dos">
     <div class="texto rev"><p class="ojo">Recorrido 3D</p><h2>Entra y camínalo.</h2>
       <p class="lede">El modelo completo del fraccionamiento, casa por casa y nogal por nogal. Se abre con una toma aérea; con las flechas del teclado vuelas, bajas a la calle y caminas hasta la puerta de tu casa. De día, al atardecer o de noche.</p>
-      <div class="acciones"><a class="boton" href="/3d/">Abrir el recorrido 3D</a></div>
-      <p class="nota">Mejor en computadora. En el teléfono se maneja con el dedo.</p></div>
-    <a class="rev vistazo" href="/3d/" aria-label="Abrir el recorrido 3D">{foto_c("completo-aereo").replace("<a ", "<span ").replace("</a>", "</span>")}</a>
+      <p class="nota">Con las flechas del teclado te mueves; con el ratón miras. En el teléfono, con el dedo. <a href="/3d/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></p></div>
+  </div>
+  <div class="visor3d rev" id="visor3d">
+    <img src="{poster}" alt="Vista aérea del modelo 3D de {NOMBRE}" loading="lazy">
+    <button type="button" class="iniciar" id="iniciar3d"><span class="play" aria-hidden="true">▶</span><span>Iniciar recorrido</span><small>Se descarga el modelo completo: tarda unos segundos</small></button>
   </div>
 </div></section>
 
@@ -213,9 +221,11 @@ def inicio():
   <div class="galeria rev" style="margin-top:2rem">{"".join(foto_c(n) for n in todas_c)}{"".join(foto(n) for n in todas)}</div>
 </div></section>
 
-<section id="brochure" class="contacto"><div class="ancho">
+{interes_html()}
+
+<section id="descargas" class="contacto"><div class="ancho">
   <div class="dos">
-    <div class="texto rev"><p class="ojo">El brochure</p><h2>Llévate La Nogalera en el bolsillo.</h2>
+    <div class="texto rev"><p class="ojo">Descargas</p><h2>El brochure de {NOMBRE}.</h2>
       <p class="lede">El brochure trae el plano con los lotes de la etapa 1 y sus nogales, la lista de precios, la casa Modelo Nogal con sus nueve fachadas, lo que incluye el fraccionamiento y cómo se compra.</p>
       <ul class="lista-brochure"><li>Plano con lotes disponibles y precio de cada uno</li><li>La casa: plantas, fachadas y acabados</li><li>Club, pista, parques, agua y seguridad</li><li>Formas de pago y pasos para comprar</li></ul>
       <p class="nota">Contestamos el mismo día. Tus datos solo los usa el equipo de ventas de {NOMBRE}.</p></div>
@@ -223,13 +233,16 @@ def inicio():
   </div>
 </div></section>
 
-<footer><div class="ancho"><span>{NOMBRE} · La Paz, Torreón, Coahuila. Anteproyecto: las imágenes son de la maqueta digital del proyecto, no fotografías; cifras de referencia.</span><span><a href="/">Portada</a> · <a href="/tienda/">La tienda</a> · <a href="/proyecto/">El proyecto</a></span></div></footer>
-<a class="boton fijo" href="#brochure">Descargar el brochure</a>
+<footer><div class="ancho"><span>{NOMBRE} · La Paz, Torreón, Coahuila. Anteproyecto: las imágenes son de la maqueta digital del proyecto, no fotografías; cifras de referencia.</span><span><a href="/proyecto/">Proyecto</a> · <a href="#descargas">Descargas</a> · <a href="/3d/">Recorrido 3D</a> · <a href="/tienda/">La tienda</a></span></div></footer>
+<a class="boton fijo" href="#interes">Quiero vivir aquí</a>
 <dialog class="visor" id="visor" aria-label="Imagen"><figure><img src="" alt=""><figcaption></figcaption></figure><button type="button" class="cerrar">Cerrar ✕</button><button type="button" class="flecha ant" aria-label="Anterior">‹</button><button type="button" class="flecha sig" aria-label="Siguiente">›</button></dialog>
-<script src="/inicio/inicio.js" defer></script>
+<script src="/inicio/inicio.js?v={int(os.path.getmtime(os.path.join(PUB, "inicio", "inicio.js")))}" defer></script>
 </body>
 </html>
 """
-    d = os.path.join(PUB, "inicio"); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+    open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(html)
+    d = os.path.join(PUB, "inicio"); os.makedirs(d, exist_ok=True)              # la dirección vieja sigue sirviendo: lleva al home, con todo y la sección (#…)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write('''<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>La Nogalera</title>
+<link rel="canonical" href="https://nogalera.capitaltorreon.com/"><meta http-equiv="refresh" content="0; url=/">
+<script>location.replace("/" + location.search + location.hash);</script></head><body><p><a href="/">La Nogalera</a></p></body></html>''')
     print("ok inicio")

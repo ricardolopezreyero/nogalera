@@ -65,7 +65,7 @@ def pagina(slug, titulo, ojo, lede, cuerpo, sub=(), mapa=False, head="", script=
   <div class="cabl"><a class="marca" href="/proyecto/"><b>{NOMBRE}</b><span>Fraccionamiento en N6 · La Paz, Torreón</span></a><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-nav">Menú</button></div>
   <p class="estado">{VERSION}</p>
   <p class="estado"><a href="/3d/">Recorrido 3D →</a></p>
-  <p class="estado"><a href="/">La portada →</a></p>
+  <p class="estado"><a href="/">Página del cliente →</a></p>
   <nav id="menu-nav" aria-label="Secciones del proyecto"><ul class="menu">{menu(slug, sub)}</ul></nav>
   <p class="pie"><a href="/tienda/">La tienda: lista de productos</a></p>
   <p class="pie">Anteproyecto. Lindero por confirmar con catastro. Mapas: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
@@ -352,7 +352,7 @@ def resumen():
        ("Venta", mill(MOD["venta_total"]), f"{f0(N)} lotes y {f0(R['predio_comercial_m2'])} m² de comercio, lista +{pct(FI.ESCALON_ETAPA, 0)} por etapa"), ("Obra", mill(OBRA_TOTAL), "urbanización, club, parques, acceso, agua e iluminación"),
        ("Para el dueño del terreno", f"{pct(X_DUENO)} de cada venta", f"{mill(MOD['dueno_total'])} en {MOD['fin_ventas']/12:.1f} años"), ("Operadora", f"${f0(FI.CUOTA_CASA)} · ${f0(FI.CUOTA_LOTE)}", "al mes por casa · por lote, más el agua")])}
 <p class="frase" style="font-size:1.15rem"><b>Recorrido 3D:</b> <a class="boton" href="/3d/">entrar al modelo</a> <span class="nota">se abre con una toma aérea; con las flechas te mueves por todo el desarrollo, a pie, a 10 m o en dron, de día o de noche. Cada casa tiene su interior.</span></p>
-<p class="frase"><b>Así lo ve el cliente:</b> <a href="/">nogalera.capitaltorreon.com</a>. La portada: fotos a pantalla completa, lo que se vive aquí, el recorrido 3D incrustado y el formulario «¿Te interesa vivir en La Nogalera?» para comprar (más de $4 millones) o rentar (desde $30,000 al mes). Cada interesado queda en la base de datos con su presupuesto y para cuándo; se descargan desde <a href="/datos/#prospectos">Datos</a>. Esta parte, el proyecto, es para quien ya quiere ver todo.</p>
+<p class="frase"><b>Así lo ve el cliente:</b> <a href="/">nogalera.capitaltorreon.com</a>. El home es la página de venta: fotos a pantalla completa, la huerta, la casa, las noches, los precios, el recorrido 3D incrustado, el formulario «¿Te interesa vivir en La Nogalera?» para comprar (más de $4 millones) o rentar (desde $30,000 al mes) y el brochure en «Descargas». Cada interesado queda en la base de datos; se descargan desde <a href="/datos/#prospectos">Datos</a>. Esta parte, «Proyecto» en el menú de arriba, es para quien ya quiere ver todo.</p>
 <p class="frase">La propuesta al dueño: <b>${f0(PRECIO_FID)} por m² en fideicomiso: te damos el {pct(X_DUENO)} de cada venta.</b> Aportas el terreno, no pones un peso más, y cobras conforme se vende: {mill(DUENO_TOTAL)} a precio de arranque, {mill(MOD['dueno_total'])} con la lista subiendo por etapa. Cómo opera, en <a href="/numeros/">Números y fideicomiso</a>.</p>
 <h2 id="reglas">Las reglas del juego</h2>
 <p>Quién pone qué y qué recibe cada quien. Cada parte tiene su color, el mismo en todo el sitio. El detalle, mes a mes y año por año, está en <a href="/numeros/">Números y fideicomiso</a>.</p>
@@ -718,9 +718,9 @@ exec(open(os.path.join(AQUI, "sitio_agua.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_acceso.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_renders.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_hojas.py"), encoding="utf-8").read())
+exec(open(os.path.join(AQUI, "sitio_portada.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_inicio.py"), encoding="utf-8").read())
 exec(open(os.path.join(AQUI, "sitio_tienda.py"), encoding="utf-8").read())
-exec(open(os.path.join(AQUI, "sitio_portada.py"), encoding="utf-8").read())
 
 # ======================= NÚMEROS Y FIDEICOMISO =======================
 def esquema_fideicomiso(con=False):
@@ -1121,7 +1121,7 @@ def datos():
 <p>Todo lo que muestra el sitio sale de estos archivos, y estos salen del código en <code>pipeline/</code> del repositorio. Coordenadas en WGS 84 (longitud, latitud). Cifras en pesos de 2026 sin IVA.</p>
 {tabla(filas, ["Archivo", "Qué tiene", "Tamaño"], "spec")}
 <h2 id="prospectos">Prospectos</h2>
-<p>Cada persona que deja sus datos en <a href="/">la portada</a> (comprar o rentar, presupuesto y para cuándo) o en <a href="/inicio/">/inicio/</a> (el brochure) queda guardada en la base de datos del Worker de Cloudflare (un Durable Object con SQLite: no hay nada que crear ni pagar). Se descargan con una clave: mientras no haya secretos en el Worker, la clave es <b>123</b>; cuando pongas el secreto <code>ADMIN_CLAVE</code> (o <code>RENDER_CLAVE</code>), manda ese.</p>
+<p>Cada persona que deja sus datos en <a href="/#interes">el home</a> (comprar o rentar, presupuesto y para cuándo) o en «Descargas» (el brochure) queda guardada en la base de datos del Worker de Cloudflare (un Durable Object con SQLite: no hay nada que crear ni pagar). Se descargan con una clave: mientras no haya secretos en el Worker, la clave es <b>123</b>; cuando pongas el secreto <code>ADMIN_CLAVE</code> (o <code>RENDER_CLAVE</code>), manda ese.</p>
 <ul>
 <li>Excel: <a href="/api/prospectos?clave=123&amp;formato=csv"><code>https://nogalera.capitaltorreon.com/api/prospectos?clave=123&amp;formato=csv</code></a> (abre o descarga un CSV con fecha, si quiere comprar o rentar, su presupuesto, nombre, celular, correo, primera o segunda casa, crédito, rapidez, mensaje, ciudad y página).</li>
 <li>JSON: la misma dirección sin <code>&amp;formato=csv</code>.</li>
@@ -1139,4 +1139,4 @@ def datos():
     pagina("datos", "Datos para descargar", "B · Datos", "Los archivos con los que está hecho el proyecto, para abrirlos en QGIS, Excel o cualquier otro programa.", cuerpo, [("como", "Cómo se hizo")])
 
 if __name__ == "__main__":
-    for fn in (resumen, terreno, plan, calles, acceso, casa, fachadas, renders, servicios, agua, iluminacion, pista, numeros, porque, inversionista, comercializador, etapas, nogaleras, datos, inicio, tienda, portada): fn()
+    for fn in (resumen, terreno, plan, calles, acceso, casa, fachadas, renders, servicios, agua, iluminacion, pista, numeros, porque, inversionista, comercializador, etapas, nogaleras, datos, tienda, inicio): fn()
