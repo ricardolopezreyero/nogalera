@@ -1,6 +1,6 @@
 /* La Nogalera · Worker de Cloudflare: sirve el sitio estático (public/) y expone tres rutas:
      POST /api/render-ia   renders fotorrealistas con el modelo de imágenes de OpenAI (secretos OPENAI_API_KEY y RENDER_CLAVE)
-     POST /api/prospecto   guarda los datos que deja un cliente en /inicio/ (base de datos: Durable Object `Prospectos` con SQLite, sin nada que crear)
+     POST /api/prospecto   guarda los datos que deja un cliente en la portada (/) o en /inicio/ (base de datos: Durable Object `Prospectos` con SQLite, sin nada que crear)
      GET  /api/prospectos  descarga los prospectos (?clave=ADMIN_CLAVE, &formato=csv): la clave es el secreto ADMIN_CLAVE (o RENDER_CLAVE si no hay; sin secretos, "123")
    Opcional: con los secretos RESEND_API_KEY y AVISO_CORREO, cada prospecto nuevo se avisa por correo (API de Resend). */
 import { DurableObject } from "cloudflare:workers";
@@ -32,11 +32,14 @@ export class Prospectos extends DurableObject {
       ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS prospectos (
         id INTEGER PRIMARY KEY AUTOINCREMENT, fecha TEXT NOT NULL, nombre TEXT NOT NULL, celular TEXT NOT NULL, correo TEXT NOT NULL,
         casa TEXT NOT NULL, credito TEXT NOT NULL, rapidez TEXT NOT NULL, mensaje TEXT, origen TEXT, pais TEXT, ciudad TEXT, agente TEXT)`);
+      // columnas que llegaron después (formulario de la portada): se agregan a la tabla que ya existe, sin perder nada
+      const hay = new Set(ctx.storage.sql.exec("PRAGMA table_info(prospectos)").toArray().map(c => c.name));
+      for (const c of ["interes", "presupuesto"]) if (!hay.has(c)) ctx.storage.sql.exec(`ALTER TABLE prospectos ADD COLUMN ${c} TEXT`);
     });
   }
   guardar(p) {
-    this.ctx.storage.sql.exec("INSERT INTO prospectos (fecha, nombre, celular, correo, casa, credito, rapidez, mensaje, origen, pais, ciudad, agente) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-      p.fecha, p.nombre, p.celular, p.correo, p.casa, p.credito, p.rapidez, p.mensaje, p.origen, p.pais, p.ciudad, p.agente);
+    this.ctx.storage.sql.exec("INSERT INTO prospectos (fecha, nombre, celular, correo, casa, credito, rapidez, mensaje, origen, pais, ciudad, agente, interes, presupuesto) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      p.fecha, p.nombre, p.celular, p.correo, p.casa, p.credito, p.rapidez, p.mensaje, p.origen, p.pais, p.ciudad, p.agente, p.interes || "", p.presupuesto || "");
     const r = this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM prospectos").one();
     return r.n;
   }
@@ -49,6 +52,11 @@ export class Prospectos extends DurableObject {
 const CASA = { primera: "Primera casa", segunda: "Segunda casa" };
 const CREDITO = { si: "Sí, más de $4 millones", no: "No", nose: "No lo sé" };
 const RAPIDEZ = { viendo: "Estoy viendo", ya: "Quiero comprar ya" };
+/* formulario de la portada: comprar o rentar, con el presupuesto ya filtrado (comprar: más de $4 millones; rentar: desde $30,000 al mes) */
+const INTERES = { comprar: "Comprar", rentar: "Rentar" };
+const PRESUPUESTO = { comprar: { "4a6": "De $4 a $6 millones", "6a8": "De $6 a $8 millones", "8mas": "Más de $8 millones" },
+                      rentar: { "30a40": "De $30,000 a $40,000 al mes", "40a60": "De $40,000 a $60,000 al mes", "60mas": "Más de $60,000 al mes" } };
+const CUANDO = { ya: "Lo antes posible", "6m": "En los próximos 6 meses", luego: "Más adelante" };
 const limpia = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 
 async function guardarProspecto(request, env, ctx) {
@@ -62,8 +70,12 @@ async function guardarProspecto(request, env, ctx) {
   if (celular.replace(/\D/g, "").length < 10) return json({ error: "El celular necesita 10 dígitos" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return json({ error: "El correo no parece correcto" }, 400);
   const brochure = c.tipo === "brochure";                                     // el formulario corto: solo nombre, celular y correo para recibir el brochure
-  if (!brochure && (!CASA[c.casa] || !CREDITO[c.credito] || !RAPIDEZ[c.rapidez])) return json({ error: "Faltan respuestas" }, 400);
-  const p = { fecha: new Date().toISOString(), nombre, celular, correo, casa: CASA[c.casa] || "—", credito: CREDITO[c.credito] || "—", rapidez: RAPIDEZ[c.rapidez] || (brochure ? "Pidió el brochure" : "—"), mensaje,
+  const interes = c.tipo === "interes";                                       // la portada: comprar o rentar, presupuesto y para cuándo
+  if (interes && (!INTERES[c.interes] || !(PRESUPUESTO[c.interes] || {})[c.presupuesto] || !CUANDO[c.cuando])) return json({ error: "Faltan respuestas" }, 400);
+  if (!brochure && !interes && (!CASA[c.casa] || !CREDITO[c.credito] || !RAPIDEZ[c.rapidez])) return json({ error: "Faltan respuestas" }, 400);
+  const p = { fecha: new Date().toISOString(), nombre, celular, correo, casa: CASA[c.casa] || "—", credito: CREDITO[c.credito] || "—",
+              rapidez: interes ? CUANDO[c.cuando] : (RAPIDEZ[c.rapidez] || (brochure ? "Pidió el brochure" : "—")), mensaje,
+              interes: interes ? INTERES[c.interes] : "", presupuesto: interes ? PRESUPUESTO[c.interes][c.presupuesto] : "",
               origen: limpia(c.origen, 200), pais: request.cf?.country || "", ciudad: request.cf?.city || "", agente: limpia(request.headers.get("user-agent"), 200) };
   const stub = env.PROSPECTOS.get(env.PROSPECTOS.idFromName("todos"));
   const repetido = await stub.repetido(p.celular, p.correo);
@@ -71,32 +83,49 @@ async function guardarProspecto(request, env, ctx) {
   const llave = await secreto(env, "RESEND_API_KEY"), aviso = await secreto(env, "AVISO_CORREO");
   if (llave && aviso) ctx.waitUntil(avisar(env, p, n, repetido, llave, aviso));
   if (llave && brochure && !repetido) ctx.waitUntil(confirmarBrochure(env, p, llave, aviso));
+  if (llave && interes && !repetido) ctx.waitUntil(confirmarInteres(env, p, llave));
   return json({ ok: true, n, repetido, correo: !!llave });
 }
 
 async function avisar(env, p, n, repetido, llave, aviso) {
-  const filas = [["Nombre", p.nombre], ["Celular", p.celular], ["Correo", p.correo], ["Casa", p.casa], ["Crédito de más de $4 millones", p.credito], ["Rapidez", p.rapidez], ["Mensaje", p.mensaje || "—"], ["Desde", [p.ciudad, p.pais].filter(Boolean).join(", ") || "—"], ["Página", p.origen || "—"]];
+  const filas = [...(p.interes ? [["Quiere", p.interes], ["Presupuesto", p.presupuesto]] : []), ["Nombre", p.nombre], ["Celular", p.celular], ["Correo", p.correo], ["Casa", p.casa], ["Crédito de más de $4 millones", p.credito], ["Rapidez", p.rapidez], ["Mensaje", p.mensaje || "—"], ["Desde", [p.ciudad, p.pais].filter(Boolean).join(", ") || "—"], ["Página", p.origen || "—"]];
   const texto = filas.map(([k, v]) => `${k}: ${v}`).join("\n");
   try {
     await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + llave, "content-type": "application/json" },
       body: JSON.stringify({ from: env.AVISO_DESDE || DESDE, to: aviso.split(",").map(s => s.trim()),
-        subject: `Prospecto ${n}: ${p.nombre} · ${p.rapidez}${repetido ? " (ya había escrito)" : ""}`, text: texto + "\n\nTodos: https://nogalera.capitaltorreon.com/api/prospectos?clave=…&formato=csv" }) });
+        subject: `Prospecto ${n}: ${p.nombre} · ${p.interes ? p.interes + " · " + p.presupuesto + " · " : ""}${p.rapidez}${repetido ? " (ya había escrito)" : ""}`, text: texto + "\n\nTodos: https://nogalera.capitaltorreon.com/api/prospectos?clave=…&formato=csv" }) });
   } catch (e) { /* el prospecto ya quedó guardado; el aviso es un extra */ }
 }
 
 /* al que pide el brochure se le contesta en el momento: el brochure se le manda en cuanto esté listo */
 async function confirmarBrochure(env, p, llave, aviso) {
   const nombre = p.nombre.split(" ")[0];
-  const texto = `Hola, ${nombre}.\n\nGracias por tu interés en La Nogalera. Ya tenemos tus datos: en cuanto el brochure esté listo te lo mandamos a este correo, con la lista de precios de la etapa 1, el plano para elegir lote y la cita para recorrer la huerta.\n\nMientras, puedes ver la casa, la huerta y las noches en https://nogalera.capitaltorreon.com/inicio/\n\nSi prefieres que te llamemos, contesta este correo con la hora que te acomode.\n\nLa Nogalera · La Paz, Torreón`;
+  const texto = `Hola, ${nombre}.\n\nGracias por tu interés en La Nogalera. Ya tenemos tus datos: en cuanto el brochure esté listo te lo mandamos a este correo, con la lista de precios de la etapa 1, el plano para elegir lote y la cita para recorrer la huerta.\n\nMientras, puedes ver la casa, la huerta y las noches en https://nogalera.capitaltorreon.com/\n\nSi prefieres que te llamemos, contesta este correo con la hora que te acomode.\n\nLa Nogalera · La Paz, Torreón`;
   const html = `<div style="font-family:Georgia,serif;max-width:36rem;margin:auto;color:#1a1d1a;line-height:1.5"><p style="font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:#c9a65c">La Nogalera · Torreón</p>
 <h1 style="font-weight:600;font-size:1.75rem;margin:0 0 1rem">Gracias, ${nombre}.</h1>
 <p>Ya tenemos tus datos. <b>En cuanto el brochure esté listo te lo mandamos a este correo</b>, con la lista de precios de la etapa 1, el plano para elegir lote y la cita para recorrer la huerta.</p>
-<p>Mientras, puedes ver la casa, la huerta y las noches en <a href="https://nogalera.capitaltorreon.com/inicio/" style="color:#2f5d3a">nogalera.capitaltorreon.com/inicio</a>.</p>
+<p>Mientras, puedes ver la casa, la huerta y las noches en <a href="https://nogalera.capitaltorreon.com/" style="color:#2f5d3a">nogalera.capitaltorreon.com</a>.</p>
 <p>Si prefieres que te llamemos, contesta este correo con la hora que te acomode.</p>
 <p style="font-size:0.8125rem;color:#6b6f68;margin-top:2rem">La Nogalera · La Paz, Torreón, Coahuila. Vivir entre nogales de cuarenta años.</p></div>`;
   try {
     await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + llave, "content-type": "application/json" },
       body: JSON.stringify({ from: env.AVISO_DESDE || DESDE, to: [p.correo], reply_to: "nogalera@capitaltorreon.com", subject: "La Nogalera: te mandamos el brochure en cuanto esté listo", text: texto, html }) });
+  } catch (e) { /* el prospecto ya quedó guardado */ }
+}
+
+/* al que deja sus datos en la portada se le contesta en el momento */
+async function confirmarInteres(env, p, llave) {
+  const nombre = p.nombre.split(" ")[0], renta = p.interes === "Rentar";
+  const texto = `Hola, ${nombre}.\n\nGracias por tu interés en vivir en La Nogalera. Ya estás en la lista para ${renta ? "rentar" : "comprar"} (${p.presupuesto}). Hoy mismo te escribimos con lo que hay disponible para ti.\n\nMientras, puedes entrar al recorrido 3D en https://nogalera.capitaltorreon.com/#recorrido\n\nSi prefieres que te llamemos, contesta este correo con la hora que te acomode.\n\nLa Nogalera · La Paz, Torreón`;
+  const html = `<div style="font-family:Georgia,serif;max-width:36rem;margin:auto;color:#1a1d1a;line-height:1.5"><p style="font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:#c9a65c">La Nogalera · Torreón</p>
+<h1 style="font-weight:600;font-size:1.75rem;margin:0 0 1rem">Gracias, ${nombre}.</h1>
+<p>Ya estás en la lista para <b>${renta ? "rentar" : "comprar"}</b> (${p.presupuesto}). <b>Hoy mismo te escribimos</b> con lo que hay disponible para ti.</p>
+<p>Mientras, entra al <a href="https://nogalera.capitaltorreon.com/#recorrido" style="color:#2f5d3a">recorrido 3D</a> y camina las calles bajo los nogales.</p>
+<p>Si prefieres que te llamemos, contesta este correo con la hora que te acomode.</p>
+<p style="font-size:0.8125rem;color:#6b6f68;margin-top:2rem">La Nogalera · La Paz, Torreón, Coahuila. Vivir entre nogales de cuarenta años.</p></div>`;
+  try {
+    await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + llave, "content-type": "application/json" },
+      body: JSON.stringify({ from: env.AVISO_DESDE || DESDE, to: [p.correo], reply_to: "nogalera@capitaltorreon.com", subject: "La Nogalera: ya estás en la lista", text: texto, html }) });
   } catch (e) { /* el prospecto ya quedó guardado */ }
 }
 
@@ -107,7 +136,7 @@ async function listarProspectos(request, env) {
   const stub = env.PROSPECTOS.get(env.PROSPECTOS.idFromName("todos"));
   const filas = await stub.listar();
   if (url.searchParams.get("formato") === "csv") {
-    const cols = ["id", "fecha", "nombre", "celular", "correo", "casa", "credito", "rapidez", "mensaje", "origen", "pais", "ciudad", "agente"];
+    const cols = ["id", "fecha", "interes", "presupuesto", "nombre", "celular", "correo", "casa", "credito", "rapidez", "mensaje", "origen", "pais", "ciudad", "agente"];
     const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
     const csv = "﻿" + cols.join(",") + "\n" + filas.map(f => cols.map(k => esc(f[k])).join(",")).join("\n");
     return new Response(csv, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="prospectos-nogalera.csv"', "cache-control": "no-store" } });

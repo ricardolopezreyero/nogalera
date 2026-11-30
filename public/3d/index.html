@@ -65,7 +65,7 @@ button, select { font: inherit; color: inherit; }
 </head>
 <body>
 <canvas id="cv" tabindex="0" aria-label="Modelo 3D de La Nogalera"></canvas>
-<div id="marca" class="panel"><a href="/inicio/"><b class="serif">La Nogalera</b></a><span id="lugar">Toma aérea</span></div>
+<div id="marca" class="panel"><a href="/"><b class="serif">La Nogalera</b></a><span id="lugar">Toma aérea</span></div>
 <div id="arriba" class="panel" role="toolbar" aria-label="Hora y opciones">
   <button class="b" data-hora="manana">Mañana</button><button class="b" data-hora="dia">Mediodía</button><button class="b on" data-hora="tarde">Tarde</button><button class="b" data-hora="atardecer">Atardecer</button><button class="b" data-hora="noche">Noche</button>
   <span class="sep"></span>
@@ -296,6 +296,8 @@ function cuadro(t) {
 }
 iniciar().catch(e => { console.error(e); paso("No se pudo cargar el modelo: " + (e.message || e)); });
 window.R3D = { C, motor: () => F, ponModo, ponHora, paseo: () => paseo };
+/* incrustado en la portada: la marca regresa a la portada completa (no dentro del recuadro) */
+if (window.self !== window.top || q.get("incrustado")) { const m = document.querySelector("#marca a"); if (m) { m.href = "/"; m.target = "_top"; } }
 </script>
 </body>
 </html>
